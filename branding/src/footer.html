@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Food Enhancements: footer</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 208px; }
+  .center { position: absolute; left: 0; width: 1600px; top: 28px; text-align: center; }
+  .wordmark { font-size: 96px; --o: 6px; }
+  .sub {
+    position: absolute; left: 0; width: 1600px; top: 132px; text-align: center;
+    font: 500 28px/1 'Pixelify Sans', sans-serif; color: var(--cream);
+  }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="center"><div class="wordmark">
+      <span class="back">Bon app&eacute;tit!</span>
+      <span class="front"><i class="caramel">Bon app&eacute;tit!</i></span>
+    </div></div>
+    <div class="sub px-outline">Save some pie for the rest of the server.</div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, gingham, draw, S, frame, scaled, heights, ready } = PX;
+  const W = 200, H = 26, SCALE = 8;
+  const art = canvas(W, H);
+  const c = art.getContext('2d');
+  vGradient(c, 0, 0, W, H, [C.sky2, C.sky3, C.sky4, C.sky5, C.sky6]);
+  const inside = frame(c, W, H, 3, C.ink, null);
+  const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+
+  // The sun, nearly gone behind the hills on the right.
+  glow(c, 176, 20, 16, [C.sky5, C.sky6, C.sky7], inner);
+  for (let y = 14; y < 26; y++) for (let x = 170; x < 183; x++) {
+    const d = Math.hypot(x + 0.5 - 176.5, y + 0.5 - 20.5);
+    if (d <= 6) px(c, x, y, d > 5 ? C.sunDark : C.sun);
+  }
+
+  // Hills and a strip of picnic blanket along the bottom.
+  const hills = heights(W, 3, 21, 1, 1);
+  for (let x = 1; x < W - 1; x++) for (let y = hills[x]; y < H - 1; y++) if (inner(x, y)) px(c, x, y, y === hills[x] ? C.hillMidTop : C.hillMid);
+  for (let y = 23; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    if (inner(x, y)) px(c, x, y, y === 23 ? C.ink : gingham(x, y - 23, 2, { both: C.tomato, one: '#f39c86', none: C.cream }));
+  }
+
+  // A little spread on each side.
+  draw(c, S.bowl(), 8, 13);
+  draw(c, S.steam(1), 14, 4);
+  draw(c, S.bottle(), 28, 10);
+  draw(c, S.caramelApple(10, { stick: 4 }), 160, 9);
+  draw(c, S.greenApple(), 186, 13);
+  draw(c, S.redApple(), 40, 13);
+
+  frame(c, W, H, 3, C.ink, null);
+  document.getElementById('art').prepend(scaled(art, SCALE));
+  ready();
+</script>
+</body>
+</html>

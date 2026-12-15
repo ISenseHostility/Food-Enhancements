@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Food Enhancements: section header</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 160px; }
+  .title { position: absolute; left: 200px; top: 26px; }
+  .wordmark { font-size: 100px; --o: 6px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back"></span>
+      <span class="front"><i class="cream"></i></span>
+    </div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, gingham, dither, draw, compose, S, frame, scaled, ready, param } = PX;
+  const W = 200, H = 20, SCALE = 8;
+  const title = param('title', 'Section');
+  const iconName = param('icon', 'star');
+  document.querySelector('.back').textContent = title;
+  document.querySelector('.front i').textContent = title;
+
+  document.fonts.ready.then(paint);
+
+  function paint() {
+    const art = canvas(W, H);
+    const c = art.getContext('2d');
+    vGradient(c, 0, 0, W, H, [C.b4, C.b3, C.b2]);
+    const inside = frame(c, W, H, 3, C.ink, null);
+
+    // Bevel: warm light on the top edge, shadow at the bottom.
+    for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.b6); px(c, x, H - 2, C.b1); }
+
+    // A gingham cloth slides in from the right, behind a little apple.
+    const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
+    for (let y = 3; y < H - 3; y++) {
+      for (let x = titleEnd; x < W - 2; x++) {
+        const t = Math.min(1, (x - titleEnd) / 36);
+        if (!inside(x, y) || !dither(x, y, t, false, true)) continue;
+        px(c, x, y, gingham(x, y - 3, 2, { both: C.tomatoDark, one: '#b9574c', none: '#d9b98f' }));
+      }
+    }
+    for (let x = titleEnd; x < W - 2; x++) {
+      const t = Math.min(1, (x - titleEnd) / 36);
+      if (dither(x, 2, t, false, true)) px(c, x, 2, C.ink);
+      if (dither(x, H - 3, t, false, true)) px(c, x, H - 3, C.ink);
+    }
+    draw(c, S.redApple(), W - 19, 4);
+
+    // Icon slot on the left.
+    const icons = {
+      leaf: () => S.leaf(),
+      star: () => S.star(),
+      bowl: () => S.bowl(),
+      sword: () => S.sword(),
+      book: () => S.book(),
+      apple: () => S.caramelApple(9, { stick: 4 }),
+      puzzle: () => S.puzzle(),
+      question: () => S.question(),
+      hammer: () => S.hammer(),
+      bubble: () => S.bubble(),
+      arrow: () => {
+        const a = S.arrow(), t = S.tray();
+        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+      },
+    };
+    const spr = icons[iconName]();
+    const slot = { x: 3, y: 1, w: 18, h: 18 };
+    glow(c, slot.x + slot.w / 2, slot.y + slot.h / 2, 11, [C.b4, C.b5], (x, y) => inside(x, y) && y > 1 && y < H - 2);
+    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.floor((slot.h - spr.h) / 2));
+
+    frame(c, W, H, 3, C.ink, null);
+    document.getElementById('art').prepend(scaled(art, SCALE));
+    ready();
+  }
+</script>
+</body>
+</html>

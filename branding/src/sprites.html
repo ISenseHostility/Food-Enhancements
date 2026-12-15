@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Food Enhancements: sprite sheet (preview only)</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>#art { background: #6a331c; padding: 16px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; width: 1200px; }</style>
+</head>
+<body>
+<div id="art"></div>
+<script>
+  const { S, spriteCanvas, icon, scaled, ready } = PX;
+  const art = document.getElementById('art');
+  const list = [S.caramelApple(12), S.caramelApple(18, { stick: 9 }), S.greenApple(), S.redApple(), S.bowl(), S.steam(), S.bottle(), S.skewer(), S.pie(), S.jelly(),
+    S.sparkle(), S.star(), S.question(), S.puzzle(), S.bubble(), S.hammer(), S.book(), S.sword(), S.leaf(), S.arrow()];
+  list.forEach((s) => art.appendChild(spriteCanvas(s, 6)));
+  art.appendChild(scaled(icon(), 6));
+  ready();
+</script>
+</body>
+</html>

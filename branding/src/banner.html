@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Food Enhancements: banner</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+<style>
+  #art { width: 1600px; height: 512px; }
+  .title { position: absolute; left: 584px; top: 64px; }
+  .wordmark { font-size: 132px; --o: 8px; }
+  .tagline {
+    position: absolute; left: 592px; top: 232px;
+    font: 500 34px/1.3 'Pixelify Sans', sans-serif;
+    color: var(--cream);
+  }
+  .tagline b { color: var(--caramel-light); font-weight: 500; }
+  .chips { position: absolute; left: 592px; top: 360px; display: flex; gap: 16px; }
+  .chip { font-size: 22px; }
+</style>
+</head>
+<body>
+<div id="art">
+  <div class="layer">
+    <div class="title wordmark">
+      <span class="back">Food Enhancements</span>
+      <span class="front"><i class="tomato">Food</i> <i class="cream">Enhancements</i></span>
+    </div>
+    <div class="tagline px-outline">Soups, skewers, sweets and sips,<br><b>made from things you already have.</b></div>
+    <div class="chips"><span class="chip">Fabric</span><span class="chip">Forge</span><span class="chip">NeoForge</span></div>
+  </div>
+</div>
+<script>
+  const { C, canvas, px, vGradient, glow, gingham, draw, S, heights, tree, frame, scaled, rng, ready } = PX;
+  const W = 200, H = 64, SCALE = 8;
+  const art = canvas(W, H);
+  const c = art.getContext('2d');
+
+  // Golden-hour sky: plum overhead, warm gold on the horizon.
+  vGradient(c, 0, 0, W, 52, [C.sky0, C.sky1, C.sky2, C.sky3, C.sky4, C.sky5, C.sky6, C.sky7]);
+  c.fillStyle = C.sky7; c.fillRect(0, 52, W, H - 52);
+  const inside = frame(c, W, H, 4, C.ink, null);
+  const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
+
+  // The setting sun, low over the hills behind the picnic.
+  const sun = { x: 34, y: 39, r: 8 };
+  glow(c, sun.x, sun.y, 30, [C.sky5, C.sky6, C.sky7, '#ffe9a6'], (x, y) => inner(x, y) && y < 52);
+  for (let y = sun.y - sun.r; y <= sun.y + sun.r; y++) {
+    for (let x = sun.x - sun.r; x <= sun.x + sun.r; x++) {
+      const d = Math.hypot(x + 0.5 - sun.x, y + 0.5 - sun.y);
+      if (d <= sun.r) px(c, x, y, d > sun.r - 1.2 ? C.sunDark : (x - sun.x + (y - sun.y) < -6 ? C.sunLight : C.sun));
+    }
+  }
+
+  // Long, thin evening clouds, kept away from the title.
+  function cloud(x, y, w, col, top) {
+    for (let i = 0; i < w; i++) px(c, x + i, y, col);
+    for (let i = 2; i < w - 3; i++) px(c, x + i, y - 1, top);
+    for (let i = 4; i < Math.min(w - 6, 9); i++) px(c, x + i, y - 2, top);
+  }
+  cloud(6, 12, 22, '#b4475f', '#d0606a');
+  cloud(40, 7, 16, '#8f3a5d', '#b04a63');
+  cloud(52, 22, 12, '#d8655e', '#ec8466');
+  cloud(170, 6, 18, '#7d3159', '#9a3d5f');
+  cloud(184, 17, 12, '#a3425e', '#c05866');
+
+  // A few birds heading home.
+  [[60, 14], [65, 12], [69, 15]].forEach(([x, y]) => {
+    px(c, x, y, C.sky0); px(c, x - 1, y - 1, C.sky0); px(c, x + 1, y - 1, C.sky0);
+  });
+
+  // Far hills, hazy in the evening light.
+  const far = heights(W, 11, 47, 3, 2);
+  for (let x = 1; x < W - 1; x++) {
+    for (let y = far[x]; y < H - 1; y++) if (inner(x, y)) px(c, x, y, y === far[x] ? '#b65a6e' : C.hillFar);
+  }
+
+  // The orchard: apple trees and birches on the middle hills.
+  const mid = heights(W, 5, 53, 2, 2, [[2, 70, 54]]);
+  for (let x = 1; x < W - 1; x++) {
+    for (let y = mid[x]; y < H - 1; y++) if (inner(x, y)) px(c, x, y, y === mid[x] ? C.hillMidTop : C.hillMid);
+  }
+  const appleTree = { trunk: C.woodDark, leaf: '#2f6a2a', leafLight: '#4a8a33', leafDark: '#24501f' };
+  const birch = { trunk: '#e9e2d0', trunkDark: '#8d8577', leaf: '#5e9a36', leafLight: '#86bf45', leafDark: '#45772b' };
+  [[80, 4, appleTree, C.apple], [96, 3, birch, C.greenLight], [110, 4, appleTree, C.apple], [131, 3, birch, C.greenLight],
+    [146, 4, appleTree, C.apple], [163, 3, appleTree, C.apple]]
+    .forEach(([x, h, col, fruit], i) => tree(c, x, mid[x], h, col, fruit, i + 3));
+
+  // Near meadow, with room for the picnic on the left and the big tree on the right.
+  const near = heights(W, 23, 58, 2, 1, [[2, 72, 56], [176, 198, 57]]);
+  for (let x = 1; x < W - 1; x++) {
+    for (let y = near[x]; y < H - 1; y++) {
+      if (!inner(x, y)) continue;
+      px(c, x, y, y === near[x] ? C.grassTop : (y === near[x] + 1 ? C.grass : C.grassDeep));
+    }
+  }
+  // Grass tufts.
+  const rand = rng(9);
+  for (let x = 74; x < 176; x += 3 + Math.floor(rand() * 5)) px(c, x, near[x] - 1, C.grassTop);
+
+  // A big birch on the right, dropping a green apple.
+  tree(c, 188, 57, 13, birch, null, 2);
+  [[183, 33], [192, 31], [186, 38], [195, 36], [189, 29]].forEach(([x, y]) => px(c, x, y, C.greenLight));
+  draw(c, S.greenApple(), 177, 51);
+
+  // The picnic blanket: gingham, drawn with a little perspective.
+  const blanket = { x0: 4, x1: 70, y0: 50, y1: 62 };
+  for (let y = blanket.y0; y < blanket.y1; y++) {
+    const t = (y - blanket.y0) / (blanket.y1 - blanket.y0);
+    const l = Math.round(blanket.x0 + 6 * (1 - t)), r = Math.round(blanket.x1 - 4 * (1 - t));
+    for (let x = l; x <= r; x++) {
+      if (!inner(x, y)) continue;
+      const edge = x === l || x === r || y === blanket.y0 || y === blanket.y1 - 1;
+      const u = Math.floor((x - 6 * (1 - t) - blanket.x0) * (0.85 + 0.15 * t));
+      const lit = x + y * 0.5 < 52;
+      px(c, x, y, edge ? C.ink : gingham(u, y - blanket.y0 + 1, 3, lit
+        ? { both: C.tomato, one: '#f39c86', none: C.cream }
+        : { both: C.tomatoDark, one: '#d97a68', none: C.creamDim }));
+    }
+  }
+
+  // The spread: soup, juice, a caramel apple, pie, and a skewer in front.
+  draw(c, S.steam(0), 13, 33);
+  draw(c, S.steam(1), 18, 31);
+  draw(c, S.bowl(), 8, 42);
+  draw(c, S.bottle(), 27, 38);
+  draw(c, S.caramelApple(12), 38, 37);
+  draw(c, S.pie(), 52, 43);
+  draw(c, S.redApple(), 63, 46);
+  draw(c, S.skewer(), 14, 53);
+
+  frame(c, W, H, 4, C.ink, null);
+  document.getElementById('art').prepend(scaled(art, SCALE));
+  ready();
+</script>
+</body>
+</html>

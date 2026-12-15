@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Food Enhancements: icon</title>
+<link rel="stylesheet" href="lib/base.css">
+<script src="lib/pixel.js"></script>
+</head>
+<body>
+<div id="art"></div>
+<script>
+  const { icon, scaled, ready, param } = PX;
+
+  const scale = +param('scale', 16);
+  document.getElementById('art').appendChild(scaled(icon(), scale));
+  ready();
+</script>
+</body>
+</html>
