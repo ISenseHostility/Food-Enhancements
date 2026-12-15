@@ -1,25 +1,33 @@
-# eclipse
+# Gradle
+build
+.gradle
+out
 bin
-*.launch
+
+# Game run directories
+runs
+run
+
+# IntelliJ IDEA
+.idea
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
 .settings
 .metadata
 .classpath
 .project
+*.launch
 
-# idea
-out
-*.ipr
-*.iws
-*.iml
-.idea
+# VS Code
+.vscode
 
-# gradle
-build
-.gradle
+# Branding renderer
+branding/node_modules
+branding/build
 
-# other
-eclipse
-run
-
-# Files from Forge MDK
-forge*changelog.txt
+# OS files
+.DS_Store
+Thumbs.db

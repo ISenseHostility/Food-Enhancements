@@ -1,0 +1,13 @@
+plugins {
+    id 'groovy-gradle-plugin'
+}
+
+repositories {
+    gradlePluginPortal()
+}
+
+dependencies {
+    // Publishing plugins used by the multiloader-publishing convention plugin.
+    implementation 'net.darkhax.curseforgegradle:net.darkhax.curseforgegradle.gradle.plugin:1.1.26'
+    implementation 'com.modrinth.minotaur:com.modrinth.minotaur.gradle.plugin:2.8.10'
+}
