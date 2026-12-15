@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  y",
+    " y ",
+    "x  "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:stick"
+    },
+    "y": {
+      "item": "minecraft:cooked_chicken"
+    }
+  },
+  "result": {
+    "id": "food_enhancements:cooked_chicken_skewer"
+  }
+}

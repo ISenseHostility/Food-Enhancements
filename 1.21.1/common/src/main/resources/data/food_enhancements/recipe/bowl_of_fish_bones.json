@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "food_enhancements:bowl_of_water"
+    },
+    {
+      "item": "food_enhancements:fish_bones"
+    }
+  ],
+  "result": {
+    "id": "food_enhancements:bowl_of_fish_bones"
+  }
+}

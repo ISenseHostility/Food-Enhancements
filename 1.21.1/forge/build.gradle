@@ -1,0 +1,49 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.minecraftforge.gradle'
+    id 'multiloader-publishing'
+}
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+
+    // Forge runs on Mojang's names since 1.20.6, so the jar is used as built.
+    reobf = false
+    copyIdeResources = true
+
+    runs {
+        client {
+            workingDirectory file('runs/client')
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        server {
+            workingDirectory file('runs/server')
+            args '--nogui'
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+apply from: rootProject.file('repositories.gradle')
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation("net.blay09.mods:balm-forge:${balm_version}") { transitive = false }
+    // ForgeGradle needs this exact version to start the game in development.
+    implementation('net.sf.jopt-simple:jopt-simple:5.0.4') { version { strictly '5.0.4' } }
+}
+
+// Forge loads the mod from one folder in development, so classes and resources go to the same place.
+sourceSets.each {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:mushroom_stew"
+    },
+    {
+      "item": "food_enhancements:bat_wing"
+    }
+  ],
+  "result": {
+    "id": "food_enhancements:bat_soup"
+  }
+}

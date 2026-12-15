@@ -1,0 +1,15 @@
+{
+  "type": "food_enhancements:crafting_shapeless_water_bottle",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:potion"
+    }
+  ],
+  "result": {
+    "id": "food_enhancements:bowl_of_water"
+  }
+}
