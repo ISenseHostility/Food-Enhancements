@@ -1,0 +1,50 @@
+name: Build
+
+# Builds every loader for every Minecraft version on each push and pull request,
+# and keeps the jars as workflow artifacts for testing.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Minecraft ${{ matrix.minecraft }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ['1.20.1', '1.21.1']
+    defaults:
+      run:
+        working-directory: ${{ matrix.minecraft }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup JDK 17 and 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: Build
+        run: ./gradlew build
+      - name: Upload jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: food-enhancements-${{ matrix.minecraft }}
+          path: |
+            ${{ matrix.minecraft }}/*/build/libs/*.jar
+            !${{ matrix.minecraft }}/common/build/libs/*.jar
+            !${{ matrix.minecraft }}/build-logic/build/libs/*.jar
+            !${{ matrix.minecraft }}/*/build/libs/*-sources.jar
+            !${{ matrix.minecraft }}/*/build/libs/*-javadoc.jar
+          if-no-files-found: error

@@ -1,0 +1,277 @@
+name: Publish release
+run-name: Release for Minecraft ${{ inputs.minecraft }} (${{ inputs.release_type }})
+
+# Publishes a release to CurseForge and Modrinth.
+#
+# For each chosen Minecraft version: if the version in <version>/gradle.properties has already
+# been released (its v<version> tag exists), the revision is bumped (20.1.0 -> 20.1.1) and
+# committed. Then the version is tagged v<version>, the chosen loaders are built and uploaded to
+# CurseForge and Modrinth, the Modrinth description is synced from modpage.md and a GitHub
+# release is created with the jars. The changelog of each upload is the CHANGELOG.md section whose
+# heading names the version, so add that section before releasing.
+#
+# Needs the repository secrets CURSEFORGE_TOKEN (an API token from your CurseForge author
+# account) and MODRINTH_TOKEN (https://modrinth.com/settings/pats, with the "Create versions" and
+# "Write projects" scopes). A missing token skips that platform with a warning.
+on:
+  workflow_dispatch:
+    inputs:
+      minecraft:
+        description: 'Minecraft version'
+        required: true
+        type: choice
+        options:
+          - all
+          - '1.21.1'
+          - '1.20.1'
+        default: all
+      fabric:
+        description: 'Fabric'
+        required: true
+        type: boolean
+        default: true
+      forge:
+        description: 'Forge'
+        required: true
+        type: boolean
+        default: true
+      neoforge:
+        description: 'NeoForge (1.21.1 only)'
+        required: true
+        type: boolean
+        default: true
+      platforms:
+        description: 'Upload to'
+        required: true
+        type: choice
+        options:
+          - CurseForge and Modrinth
+          - CurseForge only
+          - Modrinth only
+        default: CurseForge and Modrinth
+      release_type:
+        description: 'Release type'
+        required: true
+        type: choice
+        options:
+          - release
+          - beta
+          - alpha
+        default: release
+      bump:
+        description: 'Bump the revision if the current version was already released (turn off to re-publish it, e.g. after a failed upload)'
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Bump, commit and tag
+    runs-on: ubuntu-latest
+    outputs:
+      ref: ${{ steps.commit.outputs.ref }}
+      versions: ${{ steps.bump.outputs.versions }}
+      matrix: ${{ steps.matrix.outputs.result }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Bump versions
+        id: bump
+        shell: bash
+        env:
+          MINECRAFT: ${{ inputs.minecraft }}
+          BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          if [ "$MINECRAFT" = all ]; then dirs="1.20.1 1.21.1"; else dirs="$MINECRAFT"; fi
+          versions=""
+          for dir in $dirs; do
+            version=$(grep -E '^\s*version\s*=' "$dir/gradle.properties" | head -n1 | cut -d= -f2 | tr -d '[:space:]')
+            if [ "$BUMP" = true ] && git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+              version="${version%.*}.$(( ${version##*.} + 1 ))"
+              sed -i -E "s/^(\s*version\s*=\s*).*/\1$version/" "$dir/gradle.properties"
+            fi
+            echo "Minecraft $dir: $version"
+            versions="$versions $dir=$version"
+          done
+          echo "versions=${versions# }" >> "$GITHUB_OUTPUT"
+      - name: Commit and tag
+        id: commit
+        shell: bash
+        env:
+          VERSIONS: ${{ steps.bump.outputs.versions }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git commit -am "Release $(echo "$VERSIONS" | sed -E 's/([^ =]+)=([^ ]+)/\2 (\1)/g; s/ \(/ (/g')"
+            git push origin "HEAD:$BRANCH"
+          fi
+          tags=()
+          for pair in $VERSIONS; do
+            minecraft="${pair%%=*}"; version="${pair##*=}"
+            if git ls-remote --exit-code --tags origin "refs/tags/v$version" > /dev/null; then
+              echo "Tag v$version already exists, leaving it as it is."
+            else
+              git tag -a "v$version" -m "Food Enhancements $version for Minecraft $minecraft"
+              tags+=("v$version")
+            fi
+          done
+          if [ ${#tags[@]} -gt 0 ]; then git push origin "${tags[@]}"; fi
+          echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Prepare build matrix
+        id: matrix
+        uses: actions/github-script@v7
+        env:
+          VERSIONS: ${{ steps.bump.outputs.versions }}
+          LOADERS: ${{ format('fabric={0} forge={1} neoforge={2}', inputs.fabric, inputs.forge, inputs.neoforge) }}
+        with:
+          script: |
+            const fs = require('fs');
+            const selected = Object.fromEntries(process.env.LOADERS.split(' ').map((pair) => pair.split('=')).map(([k, v]) => [k, v === 'true']));
+            const include = [];
+            for (const pair of process.env.VERSIONS.split(' ')) {
+              const [minecraft, version] = pair.split('=');
+              const settings = fs.readFileSync(`${minecraft}/settings.gradle`, 'utf8');
+              const projects = [...settings.matchAll(/^\s*include\s*\(([^)]*)\)/gm)]
+                .flatMap((m) => [...m[1].matchAll(/['"]([^'"]+)['"]/g)].map((x) => x[1]));
+              for (const loader of ['fabric', 'forge', 'neoforge']) {
+                if (selected[loader] && projects.includes(loader)) include.push({ minecraft, version, loader });
+              }
+            }
+            if (include.length === 0) core.setFailed('None of the chosen loaders exist for the chosen Minecraft version.');
+            return { include };
+
+  publish:
+    name: ${{ matrix.loader }} ${{ matrix.minecraft }}
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.minecraft }}
+    env:
+      CURSEFORGE_TOKEN: ${{ inputs.platforms != 'Modrinth only' && secrets.CURSEFORGE_TOKEN || '' }}
+      MODRINTH_TOKEN: ${{ inputs.platforms != 'CurseForge only' && secrets.MODRINTH_TOKEN || '' }}
+    steps:
+      - name: Checkout release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - name: Setup JDK 17 and 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: Build
+        run: ./gradlew :${{ matrix.loader }}:build
+      - name: Upload to CurseForge
+        if: env.CURSEFORGE_TOKEN != ''
+        run: ./gradlew :${{ matrix.loader }}:curseforge -Prelease_type=${{ inputs.release_type }}
+      - name: Upload to Modrinth
+        if: env.MODRINTH_TOKEN != ''
+        run: ./gradlew :${{ matrix.loader }}:modrinth -Prelease_type=${{ inputs.release_type }}
+      - name: Warn about skipped platforms
+        if: env.CURSEFORGE_TOKEN == '' || env.MODRINTH_TOKEN == ''
+        run: |
+          if [ -z "$CURSEFORGE_TOKEN" ] && [ "${{ inputs.platforms }}" != "Modrinth only" ]; then echo "::warning::CURSEFORGE_TOKEN is not set, so nothing was uploaded to CurseForge."; fi
+          if [ -z "$MODRINTH_TOKEN" ] && [ "${{ inputs.platforms }}" != "CurseForge only" ]; then echo "::warning::MODRINTH_TOKEN is not set, so nothing was uploaded to Modrinth."; fi
+      - name: Keep the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.minecraft }}-${{ matrix.loader }}
+          path: |
+            ${{ matrix.minecraft }}/${{ matrix.loader }}/build/libs/*.jar
+            !${{ matrix.minecraft }}/${{ matrix.loader }}/build/libs/*-sources.jar
+            !${{ matrix.minecraft }}/${{ matrix.loader }}/build/libs/*-javadoc.jar
+          if-no-files-found: error
+
+  modrinth-description:
+    name: Sync Modrinth description
+    needs: [prepare, publish]
+    if: ${{ inputs.platforms != 'CurseForge only' }}
+    runs-on: ubuntu-latest
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+    steps:
+      - name: Checkout release commit
+        if: env.MODRINTH_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - name: Setup JDK 21
+        if: env.MODRINTH_TOKEN != ''
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Setup Gradle
+        if: env.MODRINTH_TOKEN != ''
+        uses: gradle/actions/setup-gradle@v4
+      - name: Sync modpage.md to Modrinth
+        if: env.MODRINTH_TOKEN != ''
+        working-directory: '1.21.1'
+        run: chmod +x ./gradlew && ./gradlew :fabric:modrinthSyncBody
+
+  github-release:
+    name: GitHub release
+    needs: [prepare, publish]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.ref }}
+      - name: Download jars
+        uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: dist
+      - name: Create releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSIONS: ${{ needs.prepare.outputs.versions }}
+          PRERELEASE: ${{ inputs.release_type != 'release' }}
+        run: |
+          set -euo pipefail
+          for pair in $VERSIONS; do
+            minecraft="${pair%%=*}"; version="${pair##*=}"
+            shopt -s nullglob
+            jars=(dist/*-"$minecraft"-"$version".jar)
+            shopt -u nullglob
+            if [ ${#jars[@]} -eq 0 ]; then echo "No jars for $version, skipping its release."; continue; fi
+            if gh release view "v$version" > /dev/null 2>&1; then
+              gh release upload "v$version" "${jars[@]}" --clobber
+              continue
+            fi
+            python3 - "$version" > notes.md <<'PY'
+          import re, sys
+          v = re.escape(sys.argv[1])
+          text = open('CHANGELOG.md', encoding='utf-8').read()
+          m = re.search(r'(?ms)^## [^\n]*(?<![\w.])' + v + r'(?![\w.])[^\n]*\n(.*?)(?=^## |\Z)', text)
+          print(m.group(1).strip() if m else 'See CHANGELOG.md.')
+          PY
+            flags=()
+            if [ "$PRERELEASE" = true ]; then flags+=(--prerelease); fi
+            gh release create "v$version" "${jars[@]}" --verify-tag --title "Food Enhancements $version for Minecraft $minecraft" --notes-file notes.md "${flags[@]}"
+          done

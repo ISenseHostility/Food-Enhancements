@@ -1,0 +1,28 @@
+name: Sync Modrinth page
+
+# Pushes modpage.md to the Modrinth project description without publishing a release.
+# Needs the MODRINTH_TOKEN repository secret (scope "Write projects").
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Sync modpage.md to Modrinth
+        working-directory: '1.21.1'
+        run: chmod +x ./gradlew && ./gradlew :fabric:modrinthSyncBody
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
