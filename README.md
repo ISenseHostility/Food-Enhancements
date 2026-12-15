@@ -1,59 +1,321 @@
-<p style="text-align: center;"><img src="https://i.imgur.com/YuHAbBh.png" width="1126" height="188" /><span style="font-size: 18px;"><strong><span style="font-family: arial, helvetica, sans-serif; color: #339966;">What is Food Enhancements?</span></strong></span></p>
-<p style="text-align: center;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Food Enhancements aims to make your eating and cooking experience in Minecraft better, while still being as vanilla-friendly as possible. Food Enhancements currently adds some foods and drinks that should fit into a vanilla+ type of mod. The reason I made this mod is because I feel the current amount of food in vanilla Minecraft is just far too little, and can easily be expanded upon by making some simple foods.</span></span></p>
-<p style="text-align: center;">&nbsp;</p>
-<p style="text-align: center;">&nbsp;</p>
-<p style="text-align: left;"><span style="font-size: 14px; color: #339966;"><em><strong><span style="font-family: arial, helvetica, sans-serif;">New Food</span></strong></em></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Boiled Egg - Made by putting an egg in either a furnace. [furnace]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Grated Carrot - Made by putting a carrot in a crafting table, this gives 2 grated carrots. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Carrot Salad - Made by putting a bowl, a grated carrot and a carrot in crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Green Apple - Made by putting an apple and a lime dye in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Fruit Bowl - Made by putting a bowl, a green apple, a melon slice and sweet berries in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Glistering Fruit Bowl - Made by putting a bowl, a golden apple, a glistering melon slice and chorus fruit in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">(Cooked) Spider Leg - Dropped by regular spiders, can be cooked in either a furnace or a smoker. [mob drop/furnace/smoker/campfire]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">(Cooked) Cave Spider Leg - Dropped by cave spiders, can be cooked in either a furnace or a smoker. [mob drop/furnace/smoker/campfire]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Toast - Made by putting bread in either a furnace or a smoker. [furnace/smoker/campfire]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Honey Toast - Made by putting toast and a honey bottle in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Honeyed Wheat - Made by putting 2 wheat and a honey bottle in a crafting table, this gives 2 honeyed wheat. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Milk and Honey Bread - Made by putting 3 wheat in a row with a milk bucket above in the middle. [shaped crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Honey Roast Chicken -Made by putting a cooked chicken, a honey bottle and spruce leaves in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Seasoned Pork - Made by putting cooked porkchop, oak leaves and birch leaves in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Sweet Berry Pie - Made by putting sweet berries, an egg and a sugar in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Pumpkin Slice - Made by placing a pumpkin in a crafting table. [shaped crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Roasted Pumpkin Seeds - Made by putting pumpkin seeds in either a furnace or a smoker. [furnace/smoker/campfire]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Pumpkin Soup - Made by putting a bowl, a pumpkin slice and roasted pumpkin seeds in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Cooked Mushrooms - Made by putting a brown mushroom in either a furnace or a smoker. [furnace/smoker/campfire]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Cookie Crumbs - Made by putting a cookie in a crafting table, this gives 2 cookie crumbs. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Cake Slice - Made by putting a cake in a crafting table, this gives 9 cake slices. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Golden Berries - Made by putting sweet berries surrounded by gold nuggets in a crafting table. [shaped crafting]</span></span></p>
-<p><span style="color: #808080;">Spider Soup - Made with 2 spider eyes, 2 cooked (cave) spider legs and a bowl. [shapeless crafting]<br /></span></p>
-<p><span style="color: #808080;">Mashed Potatoes - Made with 2 baked potatoes and a bowl. [shapeless crafting]</span></p>
-<p><span style="color: #808080;">Squid Tentacle - Sometimes dropped by squids. [mob drop]</span></p>
-<p><span style="color: #808080;">Cooked Squid Tentacle - Cook a squid tentacle in a furnace, smoker or campfire. [furnace/smoker/campfire]</span></p>
-<p><span style="color: #808080;">Gelatin - Made by smelting bones in either a furnace, smoker or campfire. [furnace/smoker/campfire]</span></p>
-<p><span style="color: #808080;">Illager Flesh - Dropped by all types of illager, with exception of the illusioner. [mob drop]</span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Fried Egg - Made by putting an egg in a smoker. [smoker]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Fish Fillet - Made by putting either a raw cod or a raw salmon in a crafting table. [shapless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Cooked Fish Fillet - Made by putting fish fillet in a furnace or smoker. [furnace/smoker]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Fish Stock - Made by putting a bowl of fish bones in either a furnace or a smoker. [furnace/smoker]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Fish Soup - Made by putting fish stock, cooked fish fillet and kelp in a crafting table. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Bat Wing - Dropped by bats (sometimes). [mob drop]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Bat Soup - Made by putting a bat wing and mushroom stew in a crafting table. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Fiery Stew - Made by putting a bowl, magma cream, blaze powder and nether wart in a crafting table. [shapeless crafting]</span></span></p>
-<p style="text-align: left;">&nbsp;</p>
-<p style="text-align: left;"><span style="font-size: 14px; color: #339966;"><strong><em><span style="font-family: arial, helvetica, sans-serif;">New Drinks</span></em></strong></span><span style="font-size: 12px; color: #339966;"><span style="font-family: arial, helvetica, sans-serif;"><br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Sweet Berry Wine - Made by putting a glass bottle, 2 sweet berries and a sugar in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Apple Cider - Made by putting an apple or green apple in a crafting table with 2 glass bottles, this gives 2 apple cider. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Golden Apple Cider - Made by putting a golden apple in a crafting table with 2 glass bottles, this gives 2 golden apple cider. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Chorus Juice - Made by putting a chorus fruit in a crafting table with 2 glass bottles, this gives 2 chorus juice. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Cactus Sap - Made by putting a cactus in a crafting table with 2 glass bottles, this gives 2 cactus sap. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Suspicious Substance - Made with 2 gelatin and a glass bottle. Can be made into 2 slime balls. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Melon Juice - Made by putting a glass bottle, a melon slice and sugar in a crafting table. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Glistering Melon Juice - Made by putting a glass bottle and a glistering melon slice in a scrafting table. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Pumpkin Juice - Made by putting a glass bottle, a pumpkin slice and sugar in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Milk Bottle - Made by putting a milk bucket and three glass bottles in a crafting table. [shapeless crafting]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Chocolate Milk Bottle - Made by putting a milk bottle and cocoa beans in a crafting table. [shapeless crafting]</span></span></p>
-<p style="text-align: left;">&nbsp;</p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;"><span style="color: #339966;"><em><strong>New Items</strong></em></span></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Bowl of Water - Made by putting a bowl and a water bottle in a crafting table. [shapeless crafting]<br /></span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Fish Bones - Made by putting any fish, cooked or raw, in a blast furnace. [blast furnace]</span></span></p>
-<p style="text-align: left;"><span style="font-size: 12px; color: #808080;"><span style="font-family: arial, helvetica, sans-serif;">Bowl of Fish Bones - Made by putting a bowl of water and fish bones in a crafting table [shapeless crafting]</span></span></p>
+<div align="center">
+
+<img src="branding/banner.png" alt="Food Enhancements" width="100%">
+
+[![CurseForge downloads](https://img.shields.io/curseforge/dt/430471?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=200f0b&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/food-enhancements)
+[![Modrinth downloads](https://img.shields.io/modrinth/dt/FVU2XlAa?style=for-the-badge&logo=modrinth&logoColor=white&label=Modrinth&labelColor=200f0b&color=1bb35f)](https://modrinth.com/mod/FVU2XlAa)
+[![Latest release](https://img.shields.io/github/v/tag/ISenseHostility/Food-Enhancements?style=for-the-badge&label=Release&labelColor=200f0b&color=e39a34)](https://github.com/ISenseHostility/Food-Enhancements/releases)
+[![Minecraft 1.20.1 and 1.21.1](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1-e0483b?style=for-the-badge&labelColor=200f0b)](https://modrinth.com/mod/FVU2XlAa/versions)
+
+<a href="https://www.curseforge.com/minecraft/mc-mods/food-enhancements"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
+<a href="https://modrinth.com/mod/FVU2XlAa"><img src="branding/badges/modrinth.png" alt="Download on Modrinth" height="40"></a>
+<br>
+<a href="https://fabricmc.net/use/"><img src="branding/badges/fabric.png" alt="Runs on Fabric" height="40"></a>
+<a href="https://files.minecraftforge.net/"><img src="branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
+<a href="https://neoforged.net/"><img src="branding/badges/neoforge.png" alt="Runs on NeoForge" height="40"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/balm"><img src="branding/badges/requires-balm.png" alt="Requires Balm" height="40"></a>
+<a href="https://modrinth.com/mod/FVU2XlAa/versions"><img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1 and 1.21.1" height="40"></a>
+
+[Features](#features) · [The menu](#the-menu) · [Ingredients](#finding-ingredients) · [Recipes](#recipes) · [Installation](#installation) · [FAQ](#faq) · [Building](#building-from-source) · [Support](#support)
+
+</div>
+
+<a name="about"></a>
+<img src="branding/headers/about.png" alt="About" width="100%">
+
+**Food Enhancements** fills out Minecraft's menu with **over 80 new foods, drinks and ingredients** that feel like they could have shipped with the game. Everything is made from things you already have: berries, pumpkins, honey, eggs, and the spider legs and bones piling up in your chests. There are no new crops, blocks or machines to learn, just new things to do with your crafting table, furnace, smoker and campfire.
+
+<a name="features"></a>
+<img src="branding/headers/features.png" alt="Features" width="100%">
+
+- **🍲 A full menu:** soups, stews, salads, skewers, pies, juices, ciders, wines, caramel treats, jelly, toast and more, each with its own pixel-art texture.
+- **🕷️ Mob drops worth keeping:** spiders, cave spiders, squid, bats and illagers drop ingredients that turn into proper meals once cooked.
+- **🍏 Green apples:** birch leaves now drop green apples now and then, just like oak leaves drop red ones.
+- **🍬 Treats that change with the recipe:** a caramel apple shows which apple is under the coat, and jelly takes on the colour of its flavour.
+- **🔥 Every cooking block matters:** a smoker fries an egg while a furnace boils it, a campfire toasts a marshmallow while a furnace burns it, and a blast furnace strips fish down to the bones.
+- **🥣 You keep your dishes:** bowls, glass bottles and sticks come back when you finish eating, and drinks can be had even when you're full.
+- **♻️ Handy extras:** turn green apples into golden apples, nine pumpkin slices back into a pumpkin, and a suspicious substance into slime balls.
+- **🤝 Plays nicely:** new drops are added to the vanilla loot tables instead of replacing them, so datapacks and other mods keep their changes.
+- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1, all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
+
+<a name="the-menu"></a>
+<img src="branding/headers/the-menu.png" alt="The menu" width="100%">
+
+<img src="branding/menu.png" alt="Every food in the mod, laid out on a wooden menu board" width="100%">
+
+Every item, what it does and how to make it. Hunger is in drumsticks, the way it shows on your hunger bar; saturation is the hidden bonus that keeps you full for longer (a steak gives 12.8). Click a course to open it.
+
+<details open>
+<summary><b>🍲 Soups, stews & salads</b> (12 items)</summary>
+
+Served in a bowl, and you get the bowl back.
+
+| Item | 🍗 Hunger | Saturation | Effects | How to get it |
+| --- | :-: | :-: | --- | --- |
+| <img src="branding/items/pumpkin_soup.png" alt="" width="32" height="32"> **Pumpkin Soup** | 2½ | 12.0 | – | Pumpkin Slice + Roasted Pumpkin Seeds + Bowl |
+| <img src="branding/items/fish_soup.png" alt="" width="32" height="32"> **Fish Soup** | 4½ | 14.4 | – | Fish Stock + Cooked Fish Fillet + Kelp |
+| <img src="branding/items/spider_soup.png" alt="" width="32" height="32"> **Spider Soup** | 5½ | 22.0 | Hunger (0:15)<br>Weakness (0:10), 20% chance | 2× any cooked spider leg + 2× Spider Eye + Bowl |
+| <img src="branding/items/bat_soup.png" alt="" width="32" height="32"> **Bat Soup** | 4 | 30.4 | Nausea (0:10), 30% chance<br>Poison (0:10), 10% chance | Mushroom Stew + Bat Wing |
+| <img src="branding/items/fiery_stew.png" alt="" width="32" height="32"> **Fiery Stew** | 3 | 14.4 | Fire Resistance (1:00), 70% chance | Bowl + Magma Cream + Blaze Powder + Nether Wart |
+| <img src="branding/items/fish_stock.png" alt="" width="32" height="32"> **Fish Stock** | 1 | 4.0 | – | Cook Bowl of Fish Bones (Furnace, Smoker) |
+| <img src="branding/items/mashed_potatoes.png" alt="" width="32" height="32"> **Mashed Potatoes** | 4½ | 22.0 | – | 2× Baked Potato + Bowl |
+| <img src="branding/items/carrot_salad.png" alt="" width="32" height="32"> **Carrot Salad** | 4½ | 11.9 | – | Carrot + Grated Carrot + Bowl |
+| <img src="branding/items/golden_carrot_salad.png" alt="" width="32" height="32"> **Golden Carrot Salad** | 4½ | 11.9 | Night Vision (2:00) | Golden Carrot + Grated Golden Carrot + Bowl |
+| <img src="branding/items/fruit_bowl.png" alt="" width="32" height="32"> **Fruit Bowl** | 3½ | 14.0 | – | Green Apple + Bowl + Sweet Berries + Melon Slice |
+| <img src="branding/items/glistering_fruit_bowl.png" alt="" width="32" height="32"> **Glistering Fruit Bowl** | 3½ | 14.0 | Absorption (2:00)<br>Regeneration II (0:20)<br>Resistance II (0:20) | Golden Apple + Bowl + Chorus Fruit + Glistering Melon Slice |
+| <img src="branding/items/bowl_of_water.png" alt="" width="32" height="32"> **Bowl of Water** | – | – | – | Bowl + Water Bottle |
+
+</details>
+
+<details>
+<summary><b>🧃 Drinks</b> (13 items)</summary>
+
+Bottled, so you get the glass bottle back, and you can drink them even when you are full.
+
+| Item | 🍗 Hunger | Saturation | Effects | How to get it |
+| --- | :-: | :-: | --- | --- |
+| <img src="branding/items/apple_cider.png" alt="" width="32" height="32"> **Apple Cider** | 1½ | 2.0 | – | Apple + Sugar + 2× Glass Bottle → 2<br>Green Apple + Sugar + 2× Glass Bottle → 2 |
+| <img src="branding/items/golden_apple_cider.png" alt="" width="32" height="32"> **Golden Apple Cider** | 1½ | 2.0 | Absorption (1:00)<br>Regeneration (0:10) | Golden Apple + Sugar + 2× Glass Bottle → 2 |
+| <img src="branding/items/melon_juice.png" alt="" width="32" height="32"> **Melon Juice** | 1½ | 2.0 | – | Melon Slice + 2× Glass Bottle + Sugar → 2 |
+| <img src="branding/items/glistering_melon_juice.png" alt="" width="32" height="32"> **Glistering Melon Juice** | 2 | 2.0 | Absorption (0:20), 70% chance | Glistering Melon Slice + Sugar + 2× Glass Bottle → 2 |
+| <img src="branding/items/pumpkin_juice.png" alt="" width="32" height="32"> **Pumpkin Juice** | 1½ | 2.0 | – | Pumpkin Slice + 2× Glass Bottle + Sugar → 2 |
+| <img src="branding/items/cactus_sap.png" alt="" width="32" height="32"> **Cactus Sap** | 1½ | 2.0 | – | Cactus + Sugar + 2× Glass Bottle → 2 |
+| <img src="branding/items/milk_bottle.png" alt="" width="32" height="32"> **Milk Bottle** | 1 | 2.0 | – | Milk Bucket + 3× Glass Bottle → 3 |
+| <img src="branding/items/chocolate_milk_bottle.png" alt="" width="32" height="32"> **Chocolate Milk Bottle** | 1½ | 3.0 | Instant Health<br>Health Boost (0:20) | Milk Bottle + Cocoa Beans |
+| <img src="branding/items/sweet_berry_wine.png" alt="" width="32" height="32"> **Sweet Berry Wine** | 1½ | 2.0 | Nausea II (0:10) | 2× Glass Bottle + Sugar + Sweet Berries → 2 |
+| <img src="branding/items/glow_berry_wine.png" alt="" width="32" height="32"> **Glow Berry Wine** | 1½ | 2.0 | Nausea II (0:10)<br>Glowing (0:40) | Glow Berries + Sugar + 2× Glass Bottle → 2 |
+| <img src="branding/items/golden_berry_wine.png" alt="" width="32" height="32"> **Golden Berry Wine** | 1½ | 2.0 | Nausea II (0:10)<br>Absorption II (0:20) | Golden Berries + Sugar + 2× Glass Bottle → 2 |
+| <img src="branding/items/chorus_juice.png" alt="" width="32" height="32"> **Chorus Juice** | 1 | 2.0 | Teleports you, like chorus fruit | Chorus Fruit + Sugar + 2× Glass Bottle → 2 |
+| <img src="branding/items/suspicious_substance.png" alt="" width="32" height="32"> **Suspicious Substance** | 2 | 4.0 | Absorption (0:30), 40% chance<br>Weakness (0:20), 30% chance | 2× Gelatin + Glass Bottle |
+
+</details>
+
+<details>
+<summary><b>🍢 Skewers & sticks</b> (14 items)</summary>
+
+Two pieces of meat on a stick fill you up for longer, and the stick comes back.
+
+| Item | 🍗 Hunger | Saturation | Effects | How to get it |
+| --- | :-: | :-: | --- | --- |
+| <img src="branding/items/steak_skewer.png" alt="" width="32" height="32"> **Steak Skewer** | 4½ | 16.2 | – | 2× Steak + Stick |
+| <img src="branding/items/cooked_chicken_skewer.png" alt="" width="32" height="32"> **Chicken Skewer** | 3½ | 12.6 | – | 2× Cooked Chicken + Stick |
+| <img src="branding/items/cooked_porkchop_skewer.png" alt="" width="32" height="32"> **Pork Skewer** | 4½ | 16.2 | – | 2× Cooked Porkchop + Stick |
+| <img src="branding/items/cooked_mutton_skewer.png" alt="" width="32" height="32"> **Mutton Skewer** | 3½ | 12.6 | – | 2× Cooked Mutton + Stick |
+| <img src="branding/items/cooked_rabbit_skewer.png" alt="" width="32" height="32"> **Rabbit Skewer** | 3½ | 12.6 | – | 2× Cooked Rabbit + Stick |
+| <img src="branding/items/honey_roasted_chicken_skewer.png" alt="" width="32" height="32"> **Honey Roasted Chicken Skewer** | 7½ | 27.0 | Health Boost (0:30) | 2× Honey Roasted Chicken + Stick |
+| <img src="branding/items/seasoned_pork_skewer.png" alt="" width="32" height="32"> **Seasoned Pork Skewer** | 5½ | 19.8 | – | 2× Seasoned Pork + Stick |
+| <img src="branding/items/mixed_grill_skewer.png" alt="" width="32" height="32"> **Mixed Grill Skewer** | 6½ | 23.4 | – | Cooked Mutton + Honey Roasted Chicken + Stick |
+| <img src="branding/items/squid_tentacle_skewer.png" alt="" width="32" height="32"> **Squid Tentacle Skewer** | 4½ | 14.9 | – | 2× Cooked Squid Tentacle + Stick |
+| <img src="branding/items/spider_leg_skewer.png" alt="" width="32" height="32"> **Spider Leg Skewer** | 4 | 9.6 | – | 2× Cooked Spider Leg + Stick |
+| <img src="branding/items/cave_spider_leg_skewer.png" alt="" width="32" height="32"> **Cave Spider Leg Skewer** | 4 | 9.6 | – | 2× Cooked Cave Spider Leg + Stick |
+| <img src="branding/items/marshmallow_on_a_stick.png" alt="" width="32" height="32"> **Marshmallow on a Stick** | 1½ | 8.0 | – | Marshmallow + Stick |
+| <img src="branding/items/smoldering_marshmallow.png" alt="" width="32" height="32"> **Smoldering Marshmallow** | 2½ | 8.0 | – | Cook Marshmallow on a Stick (Smoker, Campfire) |
+| <img src="branding/items/burnt_marshmallow_on_a_stick.png" alt="" width="32" height="32"> **Burnt Marshmallow on a Stick** | ½ | 0.7 | Blindness (0:05) | Burnt Marshmallow + Stick<br>Cook Marshmallow on a Stick (Furnace) |
+
+</details>
+
+<details>
+<summary><b>🍰 Sweets</b> (17 items)</summary>
+
+Caramel, jelly, pies and other treats.
+
+| Item | 🍗 Hunger | Saturation | Effects | How to get it |
+| --- | :-: | :-: | --- | --- |
+| <img src="branding/items/caramel.png" alt="" width="32" height="32"> **Caramel** | 1 | 2.6 | – | Cook Sugar (Furnace, Smoker) |
+| <img src="branding/items/caramel_apple.png" alt="" width="32" height="32"> **Caramel Apple** | 3 | 7.9 | – | Caramel + any apple (red or green, the coat shows which) |
+| <img src="branding/items/caramel_sweet_berries.png" alt="" width="32" height="32"> **Caramel Sweet Berries** | 2 | 5.3 | – | Sweet Berries + Caramel |
+| <img src="branding/items/caramel_glow_berries.png" alt="" width="32" height="32"> **Caramel Glow Berries** | 2 | 5.3 | – | Glow Berries + Caramel |
+| <img src="branding/items/caramel_melon.png" alt="" width="32" height="32"> **Caramel Melon** | 2 | 5.3 | – | Melon Slice + Caramel |
+| <img src="branding/items/caramel_pumpkin.png" alt="" width="32" height="32"> **Caramel Pumpkin** | 2 | 5.3 | – | Pumpkin Slice + Caramel |
+| <img src="branding/items/caramel_chocolate.png" alt="" width="32" height="32"> **Caramel Chocolate** | 2 | 5.3 | – | Cocoa Beans + Caramel |
+| <img src="branding/items/caramel_chorus.png" alt="" width="32" height="32"> **Caramel Chorus** | 3 | 7.9 | Teleports you, like chorus fruit | Chorus Fruit + Caramel |
+| <img src="branding/items/jelly.png" alt="" width="32" height="32"> **Jelly** | 3½ | 9.2 | – | Sugar + 2 Gelatin + a flavour (the jelly takes its colour) |
+| <img src="branding/items/marshmallow.png" alt="" width="32" height="32"> **Marshmallow** | 1½ | 8.0 | – | 2× Sugar + Gelatin |
+| <img src="branding/items/burnt_marshmallow.png" alt="" width="32" height="32"> **Burnt Marshmallow** | ½ | 0.7 | Blindness (0:05) | Cook Marshmallow (Furnace, Smoker, Campfire) |
+| <img src="branding/items/sweet_berry_pie.png" alt="" width="32" height="32"> **Sweet Berry Pie** | 3½ | 14.8 | – | Sweet Berries + Egg + Sugar |
+| <img src="branding/items/glow_berry_pie.png" alt="" width="32" height="32"> **Glow Berry Pie** | 3½ | 14.8 | Glowing (0:30) | Glow Berries + Egg + Sugar |
+| <img src="branding/items/golden_berry_pie.png" alt="" width="32" height="32"> **Golden Berry Pie** | 3½ | 14.8 | Absorption II (0:30) | Golden Berries + Egg + Sugar |
+| <img src="branding/items/golden_berries.png" alt="" width="32" height="32"> **Golden Berries** | 1 | 4.0 | Haste (0:10) | 8× Gold Nugget + Sweet Berries |
+| <img src="branding/items/cake_slice.png" alt="" width="32" height="32"> **Cake Slice** | 1 | 6.0 | – | Cake → 9 |
+| <img src="branding/items/cookie_crumbs.png" alt="" width="32" height="32"> **Cookie Crumbs** | ½ | 2.0 | – | Cookie → 2 |
+
+</details>
+
+<details>
+<summary><b>🍳 Snacks & mains</b> (19 items)</summary>
+
+Breakfast, roasts and everything that comes out of the furnace.
+
+| Item | 🍗 Hunger | Saturation | Effects | How to get it |
+| --- | :-: | :-: | --- | --- |
+| <img src="branding/items/toast.png" alt="" width="32" height="32"> **Toast** | 3 | 10.0 | – | Cook Bread (Furnace, Smoker, Campfire) |
+| <img src="branding/items/honey_toast.png" alt="" width="32" height="32"> **Honey Toast** | 4 | 16.0 | – | Toast + Honey Bottle |
+| <img src="branding/items/creamy_honey_toast.png" alt="" width="32" height="32"> **Creamy Honey Toast** | 4½ | 18.0 | – | Cook Milk and Honey Bread (Furnace, Smoker) |
+| <img src="branding/items/milk_and_honey_bread.png" alt="" width="32" height="32"> **Milk and Honey Bread** | 3½ | 16.9 | – | Milk Bucket + 3× Honeyed Wheat |
+| <img src="branding/items/fried_egg.png" alt="" width="32" height="32"> **Fried Egg** | 2 | 10.0 | – | Cook Egg (Smoker) |
+| <img src="branding/items/boiled_egg.png" alt="" width="32" height="32"> **Boiled Egg** | 1½ | 8.0 | – | Cook Egg (Furnace) |
+| <img src="branding/items/honey_roasted_chicken.png" alt="" width="32" height="32"> **Honey Roasted Chicken** | 5 | 26.0 | – | Honey Bottle + Cooked Chicken + Spruce Leaves |
+| <img src="branding/items/seasoned_pork.png" alt="" width="32" height="32"> **Seasoned Pork** | 4½ | 21.6 | – | Oak Leaves + Cooked Porkchop + Birch Leaves |
+| <img src="branding/items/cooked_fish_fillet.png" alt="" width="32" height="32"> **Cooked Fish Fillet** | 3 | 7.9 | – | Cook Fish Fillet (Furnace, Smoker, Campfire) |
+| <img src="branding/items/cooked_spider_leg.png" alt="" width="32" height="32"> **Cooked Spider Leg** | 2½ | 6.0 | – | Cook Spider Leg (Furnace, Smoker, Campfire) |
+| <img src="branding/items/cooked_cave_spider_leg.png" alt="" width="32" height="32"> **Cooked Cave Spider Leg** | 2½ | 6.0 | – | Cook Cave Spider Leg (Furnace, Smoker, Campfire) |
+| <img src="branding/items/cooked_squid_tentacle.png" alt="" width="32" height="32"> **Cooked Squid Tentacle** | 3 | 7.9 | – | Cook Squid Tentacle (Furnace, Smoker, Campfire) |
+| <img src="branding/items/cooked_bat_wing.png" alt="" width="32" height="32"> **Cooked Bat Wing** | 2½ | 6.0 | Nausea (0:10), 30% chance | Cook Bat Wing (Furnace, Smoker, Campfire) |
+| <img src="branding/items/cooked_mushroom.png" alt="" width="32" height="32"> **Cooked Mushroom** | 1 | 2.0 | – | Cook Brown Mushroom (Furnace, Smoker, Campfire) |
+| <img src="branding/items/roasted_pumpkin_seeds.png" alt="" width="32" height="32"> **Roasted Pumpkin Seeds** | 1 | 2.0 | – | Cook Pumpkin Seeds (Furnace, Smoker, Campfire) |
+| <img src="branding/items/green_apple.png" alt="" width="32" height="32"> **Green Apple** | 2 | 8.0 | – | Rare drop from birch leaves (more with Fortune) |
+| <img src="branding/items/pumpkin_slice.png" alt="" width="32" height="32"> **Pumpkin Slice** | 1 | 2.0 | – | Pumpkin → 9 |
+| <img src="branding/items/grated_carrot.png" alt="" width="32" height="32"> **Grated Carrot** | 1 | 2.0 | – | Carrot → 2 |
+| <img src="branding/items/grated_golden_carrot.png" alt="" width="32" height="32"> **Grated Golden Carrot** | 1½ | 3.0 | Night Vision (0:20) | Golden Carrot → 2 |
+
+</details>
+
+<details>
+<summary><b>🥩 Raw ingredients</b> (10 items)</summary>
+
+Edible in a pinch, but much better cooked or crafted into something.
+
+| Item | 🍗 Hunger | Saturation | Effects | How to get it |
+| --- | :-: | :-: | --- | --- |
+| <img src="branding/items/spider_leg.png" alt="" width="32" height="32"> **Spider Leg** | 1 | 1.0 | Poison (0:10) | Dropped by spiders |
+| <img src="branding/items/cave_spider_leg.png" alt="" width="32" height="32"> **Cave Spider Leg** | 1 | 1.0 | Poison II (0:10)<br>Nausea (0:20) | Dropped by cave spiders |
+| <img src="branding/items/squid_tentacle.png" alt="" width="32" height="32"> **Squid Tentacle** | 1½ | 5.0 | Blindness II (0:05) | Dropped by squid |
+| <img src="branding/items/bat_wing.png" alt="" width="32" height="32"> **Bat Wing** | 1 | 1.0 | Nausea (0:10), 70% chance<br>Poison (0:10), 40% chance | Dropped by bats |
+| <img src="branding/items/illager_flesh.png" alt="" width="32" height="32"> **Illager Flesh** | 2 | 3.0 | Hunger (0:15), 70% chance | Dropped by pillagers, vindicators, evokers and other illagers |
+| <img src="branding/items/fish_fillet.png" alt="" width="32" height="32"> **Fish Fillet** | 1 | 2.0 | – | raw cod or salmon |
+| <img src="branding/items/gelatin.png" alt="" width="32" height="32"> **Gelatin** | 1 | 2.0 | – | Cook Bone (Furnace, Smoker, Campfire) |
+| <img src="branding/items/honeyed_wheat.png" alt="" width="32" height="32"> **Honeyed Wheat** | – | – | – | 2× Wheat + Honey Bottle → 2 |
+| <img src="branding/items/fish_bones.png" alt="" width="32" height="32"> **Fish Bones** | – | – | – | Cook any fish (Blast Furnace) |
+| <img src="branding/items/bowl_of_fish_bones.png" alt="" width="32" height="32"> **Bowl of Fish Bones** | – | – | – | Bowl of Water + Fish Bones |
+
+</details>
+
+<a name="finding-ingredients"></a>
+<img src="branding/headers/ingredients.png" alt="Finding ingredients" width="100%">
+
+A few ingredients come from the world rather than the crafting table:
+
+| Source | Drops | Notes |
+| --- | --- | --- |
+| <img src="branding/items/spider_leg.png" alt="" width="24" height="24"> Spider | 0–3 Spider Legs | Looting adds up to one more per level |
+| <img src="branding/items/cave_spider_leg.png" alt="" width="24" height="24"> Cave spider | 0–2 Cave Spider Legs | Looting adds up to one more per level |
+| <img src="branding/items/squid_tentacle.png" alt="" width="24" height="24"> Squid | 0–2 Squid Tentacles | Looting adds up to one more per level |
+| <img src="branding/items/bat_wing.png" alt="" width="24" height="24"> Bat | 0–1 Bat Wing | Looting adds up to one more per level |
+| <img src="branding/items/illager_flesh.png" alt="" width="24" height="24"> Pillager, vindicator, evoker | 0–3 Illager Flesh | Looting adds up to one more per level |
+| <img src="branding/items/green_apple.png" alt="" width="24" height="24"> Birch leaves | Green Apple | Same odds as apples from oak leaves (½%, more with Fortune). Shears and Silk Touch give you the leaves instead |
+
+These drops are added on top of the mob's normal loot, so spiders still drop string and spider eyes.
+
+<a name="recipes"></a>
+<img src="branding/headers/recipes.png" alt="Recipes" width="100%">
+
+**Caramel apples.** Melt sugar into caramel in a furnace or smoker, then craft it with an apple. Use a red apple or a green apple and you'll see which one is under the coat. Caramel also coats sweet berries, glow berries, melon, pumpkin, chorus fruit and cocoa beans.
+
+**Jelly.** Craft sugar and two gelatin (cooked bones) with a flavour. The jelly takes the colour of whatever you flavoured it with:
+
+| Jelly | Flavour |
+| --- | --- |
+| <img src="branding/items/jelly_red.png" alt="" width="32" height="32"> Red | Apple, Sweet Berries, Melon Slice, Glistering Melon Slice |
+| <img src="branding/items/jelly_green.png" alt="" width="32" height="32"> Green | Green Apple |
+| <img src="branding/items/jelly_yellow.png" alt="" width="32" height="32"> Yellow | Golden Apple, Enchanted Golden Apple, Glow Berries, Honey Bottle, Golden Berries |
+| <img src="branding/items/jelly_orange.png" alt="" width="32" height="32"> Orange | Cookie Crumbs, Caramel, Pumpkin Slice |
+| <img src="branding/items/jelly_purple.png" alt="" width="32" height="32"> Purple | Chorus Fruit |
+| <img src="branding/items/jelly_white.png" alt="" width="32" height="32"> White | Milk Bottle, Marshmallow |
+| <img src="branding/items/jelly_brown.png" alt="" width="32" height="32"> Brown | Cocoa Beans |
+| <img src="branding/items/jelly_fiery.png" alt="" width="32" height="32"> Fiery | Blaze Powder, Magma Cream |
+
+**Fish soup, step by step.**
+
+1. Cook any fish in a **blast furnace** to get <img src="branding/items/fish_bones.png" alt="" width="16" height="16"> fish bones.
+2. Craft a bowl with a water bottle for a <img src="branding/items/bowl_of_water.png" alt="" width="16" height="16"> bowl of water, then add the fish bones.
+3. Cook the <img src="branding/items/bowl_of_fish_bones.png" alt="" width="16" height="16"> bowl of fish bones in a furnace or smoker to get <img src="branding/items/fish_stock.png" alt="" width="16" height="16"> fish stock.
+4. Craft a raw cod or salmon into a fish fillet and cook it.
+5. Craft the fish stock with the <img src="branding/items/cooked_fish_fillet.png" alt="" width="16" height="16"> cooked fish fillet and some kelp: <img src="branding/items/fish_soup.png" alt="" width="16" height="16"> **fish soup**.
+
+**Marshmallows.** Craft sugar, gelatin and sugar in a row for a marshmallow and put it on a stick. Hold it over a **campfire** or put it in a **smoker** for a smoldering marshmallow; a furnace burns it.
+
+**Handy extras.**
+
+| Recipe | Result |
+| --- | --- |
+| Green Apple surrounded by 8 Gold Ingots | Golden Apple |
+| 9 Pumpkin Slices | Pumpkin |
+| Pumpkin Slice | Pumpkin Seeds |
+| Suspicious Substance | 2 Slime Balls |
+
+All recipes are ordinary data files under `data/food_enhancements`, so a datapack can change any of them. The flavours jelly accepts come from the `food_enhancements:jelly_ingredients` item tag.
+
+<a name="installation"></a>
+<img src="branding/headers/installation.png" alt="Installation" width="100%">
+
+Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/food-enhancements) or [Modrinth](https://modrinth.com/mod/FVU2XlAa) and put it in your `mods` folder together with its dependencies:
+
+| Loader | Minecraft | Also needs |
+| --- | --- | --- |
+| [Fabric](https://fabricmc.net/use/) | 1.20.1, 1.21.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm), [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
+| [Forge](https://files.minecraftforge.net/) | 1.20.1, 1.21.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
+| [NeoForge](https://neoforged.net/) | 1.21.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
+
+For multiplayer, install it on the server and on every client. The mod only adds items, recipes and drops, so it's safe to add to an existing world.
+
+<a name="compatibility"></a>
+<img src="branding/headers/compatibility.png" alt="Compatibility" width="100%">
+
+- **Loot:** the new mob and leaf drops are added through each loader's loot table event, on top of whatever is already there. On Fabric they're only added to vanilla's own tables, so a datapack that replaces a table keeps full control of it.
+- **Wolves:** the meaty foods count as meat, so you can feed them to your dog.
+- **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them.
+- **Datapacks:** every recipe, loot table and tag can be overridden with a datapack.
+
+Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Food-Enhancements/issues).
+
+<a name="faq"></a>
+<img src="branding/headers/faq.png" alt="FAQ" width="100%">
+
+**Where do I get green apples?**
+From birch leaves, the same way red apples come from oak leaves. Break the leaves by hand or with a tool (shears and Silk Touch give you the leaves instead); Fortune helps.
+
+**Why can't I eat my bowl of water?**
+You can, it just doesn't fill you up. It's an ingredient for fish stock.
+
+**Chorus juice teleported me!**
+Like chorus fruit, chorus juice and caramel chorus teleport you a short distance when you eat them.
+
+**Is there a version for Minecraft 1.19.2 or older?**
+The older releases are still on CurseForge and Modrinth. New features and fixes go into 1.20.1 and 1.21.1.
+
+<a name="building-from-source"></a>
+<img src="branding/headers/building.png" alt="Building from source" width="100%">
+
+Each Minecraft version is its own Gradle project in this repository. You'll need JDK 17 for 1.20.1 and JDK 21 for 1.21.1.
+
+```bash
+git clone https://github.com/ISenseHostility/Food-Enhancements.git
+cd Food-Enhancements/1.21.1
+./gradlew build
+```
+
+The jars end up in `<loader>/build/libs`, for example `1.21.1/neoforge/build/libs`. `./gradlew :fabric:runClient` (or `:forge:`, `:neoforge:`) starts the game with the mod in it.
+
+**Project layout**
+
+| Path | What's in it |
+| --- | --- |
+| [`1.20.1/`](1.20.1) | The 1.20.1 build: `common`, `fabric` and `forge` |
+| [`1.21.1/`](1.21.1) | The 1.21.1 build: `common`, `fabric`, `forge` and `neoforge` |
+| `<version>/common/` | Shared code (items, recipes, loot), plus recipes, loot tables and tags in the format of that Minecraft version |
+| `<version>/<loader>/` | The entrypoints for each loader, plus the odd recipe that needs a loader-specific ingredient |
+| [`shared/resources/`](shared/resources) | Textures, models, translations and the mod icon, used by every version |
+| [`branding/`](branding) | Logo, banner, headers, badges and item icons, rendered from code |
+
+**Releasing**
+
+Releases are published by the **Publish release** workflow in the Actions tab. Add a section for the new version to [`CHANGELOG.md`](CHANGELOG.md) (one heading can name several versions, like `## 21.1.1 · 20.1.1`), then run the workflow and pick the Minecraft versions, loaders, platforms and release type. It bumps the revision if the current version was already released, tags the commit, builds the jars, uploads them to CurseForge and Modrinth with that changelog section, and creates a GitHub release. It needs two repository secrets: `CURSEFORGE_TOKEN` (an API token from your CurseForge author account) and `MODRINTH_TOKEN` (a [Modrinth personal access token](https://modrinth.com/settings/pats) with the *Create versions* and *Write projects* scopes). The **Sync Modrinth page** workflow copies [`modpage.md`](modpage.md) to the Modrinth description; the CurseForge description is [`curseforge.html`](curseforge.html), pasted into the project's description editor in HTML mode.
+
+<a name="support"></a>
+<img src="branding/headers/support.png" alt="Support" width="100%">
+
+Bugs, crashes and ideas go to the [issue tracker](https://github.com/ISenseHostility/Food-Enhancements/issues). Please include your Minecraft version, mod loader and a log if something crashed.
+
+Food Enhancements is made by ISenseHostility. See [LICENSE](LICENSE) for the licence terms.
+
+<img src="branding/footer.png" alt="Bon appétit!" width="100%">
