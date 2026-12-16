@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "minecraft:egg",
+  "result": {
+    "id": "food_enhancements:fried_egg"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

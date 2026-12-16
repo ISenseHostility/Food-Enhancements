@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " y ",
+    "xxx"
+  ],
+  "key": {
+    "x": "food_enhancements:honeyed_wheat",
+    "y": "minecraft:milk_bucket"
+  },
+  "result": {
+    "id": "food_enhancements:milk_and_honey_bread"
+  }
+}

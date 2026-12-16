@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:melon_slice",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "food_enhancements:melon_juice",
+    "count": 2
+  }
+}

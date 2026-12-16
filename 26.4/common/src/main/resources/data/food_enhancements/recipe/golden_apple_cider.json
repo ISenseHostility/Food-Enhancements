@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:golden_apple",
+    "minecraft:sugar",
+    "minecraft:glass_bottle",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "food_enhancements:golden_apple_cider",
+    "count": 2
+  }
+}

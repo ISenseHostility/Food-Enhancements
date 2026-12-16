@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  y",
+    " y ",
+    "x  "
+  ],
+  "key": {
+    "x": "minecraft:stick",
+    "y": "minecraft:cooked_mutton"
+  },
+  "result": {
+    "id": "food_enhancements:cooked_mutton_skewer"
+  }
+}

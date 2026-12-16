@@ -1,0 +1,48 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.minecraftforge.gradle'
+    id 'multiloader-publishing'
+}
+
+minecraft {
+    mappings channel: 'official', version: minecraft_version
+
+    runs {
+        configureEach {
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        register('client') {
+            workingDir.convention layout.projectDirectory.dir('runs/client')
+        }
+        register('server') {
+            workingDir.convention layout.projectDirectory.dir('runs/server')
+            args '--nogui'
+        }
+    }
+}
+
+apply from: rootProject.file('repositories.gradle')
+
+repositories {
+    maven minecraft.mavenizer
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
+    // The full Balm jar, as players install it. Balm's Gradle metadata points at a "slim" jar without the
+    // libraries Balm bundles, and Forge refuses to start when those are missing.
+    implementation "net.blay09.mods:balm-forge:${balm_version}@jar"
+}
+
+// Forge loads the mod from one folder in development, so classes and resources go to the same place.
+sourceSets.each {
+    def dir = layout.buildDirectory.dir("sourcesSets/$it.name")
+    it.output.resourcesDir = dir
+    it.java.destinationDirectory = dir
+}

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/roasted_pumpkin_seeds"
+    "layer0": "food_enhancements:item/roasted_pumpkin_seeds"
   }
 }

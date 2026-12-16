@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:magma_cream",
+    "minecraft:blaze_powder",
+    "minecraft:nether_wart"
+  ],
+  "result": {
+    "id": "food_enhancements:fiery_stew"
+  }
+}

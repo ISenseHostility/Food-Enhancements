@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:carrot",
+    "food_enhancements:grated_carrot",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "food_enhancements:carrot_salad"
+  }
+}

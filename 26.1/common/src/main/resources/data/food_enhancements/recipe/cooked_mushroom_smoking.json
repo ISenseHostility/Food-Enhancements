@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "minecraft:brown_mushroom",
+  "result": {
+    "id": "food_enhancements:cooked_mushroom"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

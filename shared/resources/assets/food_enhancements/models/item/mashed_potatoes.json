@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/mashed_potatoes"
+    "layer0": "food_enhancements:item/mashed_potatoes"
   }
 }

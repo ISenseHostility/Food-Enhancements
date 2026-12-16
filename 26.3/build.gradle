@@ -1,0 +1,14 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2' apply(false)
+    id 'net.neoforged.moddev' version '2.0.150' apply(false)
+    id 'net.minecraftforge.gradle' version '[7.0.42,8)' apply(false)
+}
+
+subprojects {
+    configurations.configureEach {
+        resolutionStrategy {
+            cacheChangingModulesFor 60, 'seconds'
+            cacheDynamicVersionsFor 60, 'seconds'
+        }
+    }
+}

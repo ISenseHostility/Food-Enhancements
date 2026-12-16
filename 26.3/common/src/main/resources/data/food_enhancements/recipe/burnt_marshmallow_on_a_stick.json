@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "x",
+    "y"
+  ],
+  "key": {
+    "x": "food_enhancements:burnt_marshmallow",
+    "y": "minecraft:stick"
+  },
+  "result": {
+    "id": "food_enhancements:burnt_marshmallow_on_a_stick"
+  }
+}

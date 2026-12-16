@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "food_enhancements:pumpkin_slice"
+  ],
+  "result": {
+    "id": "minecraft:pumpkin_seeds"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/boiled_egg"
+    "layer0": "food_enhancements:item/boiled_egg"
   }
 }

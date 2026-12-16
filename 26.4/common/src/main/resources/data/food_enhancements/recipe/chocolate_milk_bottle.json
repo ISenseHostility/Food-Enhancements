@@ -1,0 +1,10 @@
+{
+  "type": "food_enhancements:crafting_shapeless_no_remainder",
+  "ingredients": [
+    "food_enhancements:milk_bottle",
+    "minecraft:cocoa_beans"
+  ],
+  "result": {
+    "id": "food_enhancements:chocolate_milk_bottle"
+  }
+}

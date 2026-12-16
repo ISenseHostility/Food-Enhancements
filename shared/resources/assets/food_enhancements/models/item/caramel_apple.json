@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/caramel_red_apple"
+    "layer0": "food_enhancements:item/caramel_red_apple"
   },
   "overrides": [
     {

@@ -1,0 +1,120 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+// The project root is the Minecraft version folder; the repository root sits one level above it.
+def repositoryRoot = rootProject.file('..')
+
+// The folder names the Minecraft versions the jar is for (26.1 covers 26.1 to 26.1.2), so the jar is named after it.
+def minecraftLabel = rootProject.projectDir.name
+
+base {
+    archivesName = "${mod_id}-${project.name}-${minecraftLabel}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+    withSourcesJar()
+    withJavadocJar()
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Sponge'
+                url = 'https://repo.spongepowered.org/repository/maven-public'
+            }
+        }
+        filter { includeGroupAndSubgroups('org.spongepowered') }
+    }
+}
+
+['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements'].each { variant ->
+    publishing.publications.configureEach {
+        suppressPomMetadataWarningsFor(variant)
+    }
+}
+
+sourcesJar {
+    from(new File(repositoryRoot, 'LICENSE')) {
+        rename { "${it}_${mod_name}" }
+    }
+}
+
+jar {
+    from(new File(repositoryRoot, 'LICENSE')) {
+        rename { "${it}_${mod_name}" }
+    }
+
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_name,
+                'Specification-Vendor'  : mod_author,
+                'Specification-Version' : project.jar.archiveVersion,
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor' : mod_author,
+                'Built-On-Minecraft'    : minecraft_version
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+javadoc {
+    // Javadoc would fail on the Minecraft and loader classes it cannot see; the jar is only a courtesy.
+    failOnError = false
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+processResources {
+    def expandProps = [
+            'version'                   : version,
+            'group'                     : project.group, // Else we target the task's group.
+            'minecraft_version'         : minecraft_version,
+            'minecraft_version_range'   : minecraft_version_range,
+            'fabric_minecraft_version_range': project.findProperty('fabric_minecraft_version_range') ?: minecraft_version,
+            'forge_version'             : project.findProperty('forge_version') ?: '',
+            'forge_version_range'       : project.findProperty('forge_version_range') ?: '',
+            'forge_loader_version_range': project.findProperty('forge_loader_version_range') ?: '',
+            'neoforge_version'          : project.findProperty('neoforge_version') ?: '',
+            'neoforge_version_range'    : project.findProperty('neoforge_version_range') ?: '',
+            'neoforge_loader_version_range': project.findProperty('neoforge_loader_version_range') ?: '',
+            'fabric_version'            : project.findProperty('fabric_version') ?: '',
+            'fabric_loader_version'     : project.findProperty('fabric_loader_version') ?: '',
+            'mod_name'                  : mod_name,
+            'mod_author'                : mod_author,
+            'mod_id'                    : mod_id,
+            'license'                   : license,
+            'description'               : project.description,
+            'credits'                   : credits,
+            'java_version'              : java_version,
+            'homepage'                  : homepage,
+            'issues'                    : issues,
+            'sources'                   : sources,
+            'balm_version'              : balm_version.split('\\+')[0],
+            'balm_version_range'        : balm_version_range,
+            // The lower end of balm_version_range, for fabric.mod.json: [26.1.0,) gives 26.1.0.
+            'balm_min_version'          : balm_version_range.replaceAll(/^\[([^,]*),.*$/, '$1'),
+    ]
+
+    filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml', 'pack.mcmeta', 'fabric.mod.json']) {
+        expand expandProps
+    }
+
+    inputs.properties(expandProps)
+}
+
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = "${mod_id.replace('_', '-')}-${project.name}"
+            from components.java
+        }
+    }
+}

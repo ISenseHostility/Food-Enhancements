@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/cooked_fish_fillet"
+    "layer0": "food_enhancements:item/cooked_fish_fillet"
   }
 }

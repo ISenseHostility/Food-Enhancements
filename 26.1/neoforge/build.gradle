@@ -1,0 +1,32 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+    id 'multiloader-publishing'
+}
+
+neoForge {
+    version = neoforge_version
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = project.file('runs/server')
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+apply from: rootProject.file('repositories.gradle')
+
+dependencies {
+    implementation("net.blay09.mods:balm-neoforge:${balm_version}") { transitive = false }
+}

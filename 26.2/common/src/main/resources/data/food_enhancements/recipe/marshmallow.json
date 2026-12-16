@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xyx"
+  ],
+  "key": {
+    "x": "minecraft:sugar",
+    "y": "food_enhancements:gelatin"
+  },
+  "result": {
+    "id": "food_enhancements:marshmallow"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "food_enhancements:fish_stock",
+    "food_enhancements:cooked_fish_fillet",
+    "minecraft:kelp"
+  ],
+  "result": {
+    "id": "food_enhancements:fish_soup"
+  }
+}

@@ -1,0 +1,347 @@
+package com.isensehostility.food_enhancements.init;
+
+import net.blay09.mods.balm.world.item.BalmItemRegistrar;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
+import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.UnaryOperator;
+
+public class ItemRegistry {
+
+    // Regular food
+    public static Holder<Item> BOILED_EGG;
+    public static Holder<Item> ROASTED_PUMPKIN_SEEDS;
+    public static Holder<Item> PUMPKIN_SLICE;
+    public static Holder<Item> SWEET_BERRY_PIE;
+    public static Holder<Item> GREEN_APPLE;
+    public static Holder<Item> GRATED_CARROT;
+    public static Holder<Item> HONEY_ROASTED_CHICKEN;
+    public static Holder<Item> HONEY_TOAST;
+    public static Holder<Item> SEASONED_PORK;
+    public static Holder<Item> TOAST;
+    public static Holder<Item> MILK_AND_HONEY_BREAD;
+    public static Holder<Item> SPIDER_LEG;
+    public static Holder<Item> COOKED_SPIDER_LEG;
+    public static Holder<Item> CAVE_SPIDER_LEG;
+    public static Holder<Item> COOKED_CAVE_SPIDER_LEG;
+    public static Holder<Item> GOLDEN_BERRIES;
+    public static Holder<Item> CAKE_SLICE;
+    public static Holder<Item> COOKIE_CRUMBS;
+    public static Holder<Item> COOKED_MUSHROOM;
+    public static Holder<Item> SQUID_TENTACLE;
+    public static Holder<Item> COOKED_SQUID_TENTACLE;
+    public static Holder<Item> GELATIN;
+    public static Holder<Item> ILLAGER_FLESH;
+    public static Holder<Item> FISH_FILLET;
+    public static Holder<Item> FRIED_EGG;
+    public static Holder<Item> COOKED_FISH_FILLET;
+    public static Holder<Item> BAT_WING;
+    public static Holder<Item> COOKED_BAT_WING;
+    public static Holder<Item> GRATED_GOLDEN_CARROT;
+    public static Holder<Item> GOLDEN_BERRY_PIE;
+    public static Holder<Item> CREAMY_HONEY_TOAST;
+    public static Holder<Item> GLOW_BERRY_PIE;
+    public static Holder<Item> MARSHMALLOW;
+    public static Holder<Item> BURNT_MARSHMALLOW;
+    public static Holder<Item> CARAMEL;
+    public static Holder<Item> CARAMEL_APPLE;
+    public static Holder<Item> JELLY;
+    public static Holder<Item> CARAMEL_MELON;
+    public static Holder<Item> CARAMEL_CHORUS;
+    public static Holder<Item> CARAMEL_PUMPKIN;
+    public static Holder<Item> CARAMEL_CHOCOLATE;
+    public static Holder<Item> CARAMEL_GLOW_BERRIES;
+    public static Holder<Item> CARAMEL_SWEET_BERRIES;
+
+    // Bowl food
+    public static Holder<Item> FRUIT_BOWL;
+    public static Holder<Item> GLISTERING_FRUIT_BOWL;
+    public static Holder<Item> PUMPKIN_SOUP;
+    public static Holder<Item> CARROT_SALAD;
+    public static Holder<Item> MASHED_POTATOES;
+    public static Holder<Item> SPIDER_SOUP;
+    public static Holder<Item> BOWL_OF_WATER;
+    public static Holder<Item> FISH_SOUP;
+    public static Holder<Item> FISH_STOCK;
+    public static Holder<Item> BAT_SOUP;
+    public static Holder<Item> FIERY_STEW;
+    public static Holder<Item> GOLDEN_CARROT_SALAD;
+
+    // Drinks
+    public static Holder<Item> SWEET_BERRY_WINE;
+    public static Holder<Item> CACTUS_SAP;
+    public static Holder<Item> CHORUS_JUICE;
+    public static Holder<Item> APPLE_CIDER;
+    public static Holder<Item> GOLDEN_APPLE_CIDER;
+    public static Holder<Item> SUSPICIOUS_SUBSTANCE;
+    public static Holder<Item> MELON_JUICE;
+    public static Holder<Item> GLISTERING_MELON_JUICE;
+    public static Holder<Item> MILK_BOTTLE;
+    public static Holder<Item> CHOCOLATE_MILK_BOTTLE;
+    public static Holder<Item> PUMPKIN_JUICE;
+    public static Holder<Item> GOLDEN_BERRY_WINE;
+    public static Holder<Item> GLOW_BERRY_WINE;
+
+    // Food on a stick
+    public static Holder<Item> MARSHMALLOW_ON_A_STICK;
+    public static Holder<Item> BURNT_MARSHMALLOW_ON_A_STICK;
+    public static Holder<Item> SMOLDERING_MARSHMALLOW;
+    public static Holder<Item> COOKED_CHICKEN_SKEWER;
+    public static Holder<Item> COOKED_PORKCHOP_SKEWER;
+    public static Holder<Item> COOKED_MUTTON_SKEWER;
+    public static Holder<Item> STEAK_SKEWER;
+    public static Holder<Item> COOKED_RABBIT_SKEWER;
+    public static Holder<Item> HONEY_ROASTED_CHICKEN_SKEWER;
+    public static Holder<Item> MIXED_GRILL_SKEWER;
+    public static Holder<Item> SEASONED_PORK_SKEWER;
+    public static Holder<Item> SQUID_TENTACLE_SKEWER;
+    public static Holder<Item> SPIDER_LEG_SKEWER;
+    public static Holder<Item> CAVE_SPIDER_LEG_SKEWER;
+
+    // Ingredients
+    public static Holder<Item> HONEYED_WHEAT;
+    public static Holder<Item> FISH_BONES;
+    public static Holder<Item> BOWL_OF_FISH_BONES;
+
+    private static final List<Holder<Item>> ALL = new ArrayList<>();
+    private static BalmItemRegistrar items;
+
+    /** Every item of the mod, in the order the creative tab lists them. */
+    public static List<Holder<Item>> all() {
+        return Collections.unmodifiableList(ALL);
+    }
+
+    public static void initialize(BalmItemRegistrar registrar) {
+        items = registrar;
+
+        // Regular food
+        BOILED_EGG = food("boiled_egg", food(3, 1.33F), 16);
+        ROASTED_PUMPKIN_SEEDS = food("roasted_pumpkin_seeds", food(2, 0.5F));
+        PUMPKIN_SLICE = food("pumpkin_slice", food(2, 0.5F));
+        SWEET_BERRY_PIE = food("sweet_berry_pie", food(7, 1.06F));
+        GREEN_APPLE = food("green_apple", food(4, 1.0F));
+        GRATED_CARROT = food("grated_carrot", food(2, 0.5F));
+        HONEY_ROASTED_CHICKEN = food("honey_roasted_chicken", food(10, 1.3F));
+        HONEY_TOAST = food("honey_toast", food(8, 1.0F));
+        SEASONED_PORK = food("seasoned_pork", food(9, 1.2F));
+        TOAST = food("toast", food(6, 0.83F));
+        MILK_AND_HONEY_BREAD = food("milk_and_honey_bread", food(7, 1.21F));
+        SPIDER_LEG = food("spider_leg", food(2, 0.25F)
+                .effect(MobEffects.POISON, 200, 0, 1.0F));
+        COOKED_SPIDER_LEG = food("cooked_spider_leg", food(5, 0.6F));
+        CAVE_SPIDER_LEG = food("cave_spider_leg", food(2, 0.25F)
+                .effect(MobEffects.POISON, 200, 1, 1.0F)
+                .effect(MobEffects.NAUSEA, 400, 0, 1.0F));
+        COOKED_CAVE_SPIDER_LEG = food("cooked_cave_spider_leg", food(5, 0.6F));
+        GOLDEN_BERRIES = food("golden_berries", food(2, 1.0F)
+                .effect(MobEffects.HASTE, 200, 0, 1.0F));
+        CAKE_SLICE = food("cake_slice", food(2, 1.5F), 16);
+        COOKIE_CRUMBS = food("cookie_crumbs", food(1, 1.0F));
+        COOKED_MUSHROOM = food("cooked_mushroom", food(2, 0.5F));
+        SQUID_TENTACLE = food("squid_tentacle", food(3, 0.83F)
+                .effect(MobEffects.BLINDNESS, 100, 1, 1.0F));
+        COOKED_SQUID_TENTACLE = food("cooked_squid_tentacle", food(6, 0.66F));
+        GELATIN = food("gelatin", food(2, 0.5F));
+        ILLAGER_FLESH = food("illager_flesh", food(4, 0.37F)
+                .effect(MobEffects.HUNGER, 300, 0, 0.7F));
+        FISH_FILLET = food("fish_fillet", food(2, 0.5F));
+        FRIED_EGG = food("fried_egg", food(4, 1.25F));
+        COOKED_FISH_FILLET = food("cooked_fish_fillet", food(6, 0.66F));
+        BAT_WING = food("bat_wing", food(2, 0.25F)
+                .effect(MobEffects.NAUSEA, 200, 0, 0.7F)
+                .effect(MobEffects.POISON, 200, 0, 0.4F));
+        COOKED_BAT_WING = food("cooked_bat_wing", food(5, 0.6F)
+                .effect(MobEffects.NAUSEA, 200, 0, 0.3F));
+        GRATED_GOLDEN_CARROT = food("grated_golden_carrot", food(3, 0.5F)
+                .effect(MobEffects.NIGHT_VISION, 400, 0, 1.0F));
+        GOLDEN_BERRY_PIE = food("golden_berry_pie", food(7, 1.06F)
+                .effect(MobEffects.ABSORPTION, 600, 1, 1.0F));
+        CREAMY_HONEY_TOAST = food("creamy_honey_toast", food(9, 1.0F));
+        GLOW_BERRY_PIE = food("glow_berry_pie", food(7, 1.06F)
+                .effect(MobEffects.GLOWING, 600, 0, 1.0F));
+        MARSHMALLOW = food("marshmallow", food(3, 1.33F));
+        BURNT_MARSHMALLOW = food("burnt_marshmallow", food(1, 0.33F)
+                .effect(MobEffects.BLINDNESS, 100, 0, 1.0F));
+        CARAMEL = food("caramel", food(2, 0.66F));
+        CARAMEL_APPLE = food("caramel_apple", food(6, 0.66F));
+        JELLY = food("jelly", food(7, 0.66F));
+        CARAMEL_MELON = food("caramel_melon", food(4, 0.66F));
+        // Teleports like a chorus fruit, with the same cooldown.
+        CARAMEL_CHORUS = register("caramel_chorus", properties -> food(6, 0.66F).teleport()
+                .apply(properties, Consumables.defaultFood())
+                .useCooldown(1.0F));
+        CARAMEL_PUMPKIN = food("caramel_pumpkin", food(4, 0.66F));
+        CARAMEL_CHOCOLATE = food("caramel_chocolate", food(4, 0.66F));
+        CARAMEL_GLOW_BERRIES = food("caramel_glow_berries", food(4, 0.66F));
+        CARAMEL_SWEET_BERRIES = food("caramel_sweet_berries", food(4, 0.66F));
+
+        // Bowl food: hands the bowl back when eaten
+        FRUIT_BOWL = bowl("fruit_bowl", food(7, 1.0F));
+        GLISTERING_FRUIT_BOWL = bowl("glistering_fruit_bowl", food(7, 1.0F)
+                .effect(MobEffects.ABSORPTION, 2400, 0, 1.0F)
+                .effect(MobEffects.REGENERATION, 400, 1, 1.0F)
+                .effect(MobEffects.RESISTANCE, 400, 1, 1.0F));
+        PUMPKIN_SOUP = bowl("pumpkin_soup", food(5, 1.2F));
+        CARROT_SALAD = bowl("carrot_salad", food(9, 0.66F));
+        MASHED_POTATOES = bowl("mashed_potatoes", food(9, 1.22F));
+        SPIDER_SOUP = bowl("spider_soup", food(11, 1.0F)
+                .effect(MobEffects.HUNGER, 300, 0, 1.0F)
+                .effect(MobEffects.WEAKNESS, 200, 0, 0.2F));
+        BOWL_OF_WATER = bowl("bowl_of_water", food(0, 0.0F));
+        FISH_SOUP = bowl("fish_soup", food(9, 0.8F));
+        FISH_STOCK = bowl("fish_stock", food(2, 1.0F));
+        BAT_SOUP = bowl("bat_soup", food(8, 1.9F)
+                .effect(MobEffects.NAUSEA, 200, 0, 0.3F)
+                .effect(MobEffects.POISON, 200, 0, 0.1F));
+        FIERY_STEW = bowl("fiery_stew", food(6, 1.2F)
+                .effect(MobEffects.FIRE_RESISTANCE, 1200, 0, 0.7F));
+        GOLDEN_CARROT_SALAD = bowl("golden_carrot_salad", food(9, 0.66F)
+                .effect(MobEffects.NIGHT_VISION, 2400, 0, 1.0F));
+
+        // Drinks: hand the glass bottle back when drunk
+        SWEET_BERRY_WINE = drink("sweet_berry_wine", food(3, 0.33F)
+                .effect(MobEffects.NAUSEA, 200, 1, 1.0F));
+        CACTUS_SAP = drink("cactus_sap", food(3, 0.33F));
+        CHORUS_JUICE = register("chorus_juice", properties -> drink(properties, food(2, 0.5F).teleport())
+                .useCooldown(1.0F)
+                .rarity(Rarity.UNCOMMON));
+        APPLE_CIDER = drink("apple_cider", food(3, 0.33F));
+        GOLDEN_APPLE_CIDER = drink("golden_apple_cider", food(3, 0.33F)
+                .effect(MobEffects.ABSORPTION, 1200, 0, 1.0F)
+                .effect(MobEffects.REGENERATION, 200, 0, 1.0F));
+        SUSPICIOUS_SUBSTANCE = drink("suspicious_substance", food(4, 0.5F)
+                .effect(MobEffects.ABSORPTION, 600, 0, 0.4F)
+                .effect(MobEffects.WEAKNESS, 400, 0, 0.3F));
+        MELON_JUICE = drink("melon_juice", food(3, 0.33F));
+        GLISTERING_MELON_JUICE = drink("glistering_melon_juice", food(4, 0.25F)
+                .effect(MobEffects.ABSORPTION, 400, 0, 0.7F));
+        MILK_BOTTLE = drink("milk_bottle", food(2, 0.5F));
+        CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
+                .effect(MobEffects.INSTANT_HEALTH, 1, 0, 1.0F)
+                .effect(MobEffects.HEALTH_BOOST, 400, 0, 1.0F));
+        PUMPKIN_JUICE = drink("pumpkin_juice", food(3, 0.33F));
+        GOLDEN_BERRY_WINE = drink("golden_berry_wine", food(3, 0.33F)
+                .effect(MobEffects.NAUSEA, 200, 1, 1.0F)
+                .effect(MobEffects.ABSORPTION, 400, 1, 1.0F));
+        GLOW_BERRY_WINE = drink("glow_berry_wine", food(3, 0.33F)
+                .effect(MobEffects.NAUSEA, 200, 1, 1.0F)
+                .effect(MobEffects.GLOWING, 800, 0, 1.0F));
+
+        // Food on a stick: hands the stick back when eaten
+        MARSHMALLOW_ON_A_STICK = stick("marshmallow_on_a_stick", food(3, 1.33F));
+        BURNT_MARSHMALLOW_ON_A_STICK = stick("burnt_marshmallow_on_a_stick", food(1, 0.33F)
+                .effect(MobEffects.BLINDNESS, 100, 0, 1.0F));
+        SMOLDERING_MARSHMALLOW = stick("smoldering_marshmallow", food(5, 0.8F));
+        COOKED_CHICKEN_SKEWER = stick("cooked_chicken_skewer", food(7, 0.9F));
+        COOKED_PORKCHOP_SKEWER = stick("cooked_porkchop_skewer", food(9, 0.9F));
+        COOKED_MUTTON_SKEWER = stick("cooked_mutton_skewer", food(7, 0.9F));
+        STEAK_SKEWER = stick("steak_skewer", food(9, 0.9F));
+        COOKED_RABBIT_SKEWER = stick("cooked_rabbit_skewer", food(7, 0.9F));
+        HONEY_ROASTED_CHICKEN_SKEWER = stick("honey_roasted_chicken_skewer", food(15, 0.9F)
+                .effect(MobEffects.HEALTH_BOOST, 600, 0, 1.0F));
+        MIXED_GRILL_SKEWER = stick("mixed_grill_skewer", food(13, 0.9F));
+        SEASONED_PORK_SKEWER = stick("seasoned_pork_skewer", food(11, 0.9F));
+        SQUID_TENTACLE_SKEWER = stick("squid_tentacle_skewer", food(9, 0.83F));
+        SPIDER_LEG_SKEWER = stick("spider_leg_skewer", food(8, 0.6F));
+        CAVE_SPIDER_LEG_SKEWER = stick("cave_spider_leg_skewer", food(8, 0.6F));
+
+        // Ingredients
+        HONEYED_WHEAT = register("honeyed_wheat", properties -> properties);
+        FISH_BONES = register("fish_bones", properties -> properties);
+        BOWL_OF_FISH_BONES = register("bowl_of_fish_bones", properties -> properties.stacksTo(16));
+    }
+
+    private static Holder<Item> register(String name, UnaryOperator<Item.Properties> properties) {
+        Holder<Item> item = items.register(name, Item::new, properties).asHolder();
+        ALL.add(item);
+        return item;
+    }
+
+    private static Holder<Item> food(String name, Food food) {
+        return register(name, properties -> food.apply(properties, Consumables.defaultFood()));
+    }
+
+    private static Holder<Item> food(String name, Food food, int maxStackSize) {
+        return register(name, properties -> food.apply(properties, Consumables.defaultFood()).stacksTo(maxStackSize));
+    }
+
+    /**
+     * Bowl food has no crafting remainder on purpose: recipes that use it (such as the fish soup)
+     * keep the bowl in their result, so giving one back in the grid would duplicate bowls.
+     */
+    private static Holder<Item> bowl(String name, Food food) {
+        return register(name, properties -> food.apply(properties, Consumables.defaultFood())
+                .stacksTo(16)
+                .usingConvertsTo(Items.BOWL));
+    }
+
+    private static Holder<Item> drink(String name, Food food) {
+        return register(name, properties -> drink(properties, food));
+    }
+
+    private static Item.Properties drink(Item.Properties properties, Food food) {
+        return food.alwaysEdible().apply(properties, Consumables.defaultDrink())
+                .stacksTo(16)
+                .craftRemainder(Items.GLASS_BOTTLE)
+                .usingConvertsTo(Items.GLASS_BOTTLE);
+    }
+
+    private static Holder<Item> stick(String name, Food food) {
+        return register(name, properties -> food.apply(properties, Consumables.defaultFood())
+                .stacksTo(16)
+                .usingConvertsTo(Items.STICK));
+    }
+
+    private static Food food(int nutrition, float saturation) {
+        return new Food(nutrition, saturation);
+    }
+
+    /**
+     * How filling a food is and what eating it does. The game keeps the two apart: hunger and saturation
+     * in the food component, effects (each with its own chance) in the consumable component.
+     */
+    private static final class Food {
+
+        private final FoodProperties.Builder food;
+        private final List<ConsumeEffect> effects = new ArrayList<>();
+
+        private Food(int nutrition, float saturation) {
+            this.food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation);
+        }
+
+        private Food effect(Holder<MobEffect> effect, int duration, int amplifier, float probability) {
+            effects.add(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(effect, duration, amplifier), probability));
+            return this;
+        }
+
+        private Food alwaysEdible() {
+            food.alwaysEdible();
+            return this;
+        }
+
+        /** Teleports whoever eats it, like a chorus fruit. */
+        private Food teleport() {
+            effects.add(new TeleportRandomlyConsumeEffect());
+            return this;
+        }
+
+        private Item.Properties apply(Item.Properties properties, Consumable.Builder consumable) {
+            effects.forEach(consumable::onConsume);
+            return properties.food(food.build(), consumable.build());
+        }
+    }
+}

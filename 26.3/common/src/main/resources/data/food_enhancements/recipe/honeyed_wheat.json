@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "food_enhancements:honeyed_wheat",
+    "count": 2
+  }
+}

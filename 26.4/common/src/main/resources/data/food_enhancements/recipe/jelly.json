@@ -1,0 +1,12 @@
+{
+  "type": "food_enhancements:jelly",
+  "ingredients": [
+    "minecraft:sugar",
+    "food_enhancements:gelatin",
+    "food_enhancements:gelatin",
+    "#food_enhancements:jelly_ingredients"
+  ],
+  "result": {
+    "id": "food_enhancements:jelly"
+  }
+}

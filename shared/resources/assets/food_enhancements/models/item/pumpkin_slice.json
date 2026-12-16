@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/pumpkin_slice"
+    "layer0": "food_enhancements:item/pumpkin_slice"
   }
 }

@@ -22,6 +22,10 @@ on:
         type: choice
         options:
           - all
+          - '26.4'
+          - '26.3'
+          - '26.2'
+          - '26.1'
           - '1.21.1'
           - '1.20.1'
         default: all
@@ -31,12 +35,12 @@ on:
         type: boolean
         default: true
       forge:
-        description: 'Forge'
+        description: 'Forge (not on 26.2)'
         required: true
         type: boolean
         default: true
       neoforge:
-        description: 'NeoForge (1.21.1 only)'
+        description: 'NeoForge (1.21.1 and 26.x)'
         required: true
         type: boolean
         default: true
@@ -90,7 +94,7 @@ jobs:
           BUMP: ${{ inputs.bump }}
         run: |
           set -euo pipefail
-          if [ "$MINECRAFT" = all ]; then dirs="1.20.1 1.21.1"; else dirs="$MINECRAFT"; fi
+          if [ "$MINECRAFT" = all ]; then dirs="1.20.1 1.21.1 26.1 26.2 26.3 26.4"; else dirs="$MINECRAFT"; fi
           versions=""
           for dir in $dirs; do
             version=$(grep -E '^\s*version\s*=' "$dir/gradle.properties" | head -n1 | cut -d= -f2 | tr -d '[:space:]')
@@ -169,13 +173,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.prepare.outputs.ref }}
-      - name: Setup JDK 17 and 21
+      - name: Setup JDK 17, 21 and 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: |
             17
             21
+            25
+      - name: Run Gradle on the Java version Minecraft needs
+        shell: bash
+        # Minecraft 26.1 and later need Java 25, which only Gradle 9 runs on; the older versions keep Gradle 8 on Java 21.
+        run: |
+          java=$(grep -E '^\s*java_version\s*=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          if [ "$java" -lt 21 ]; then java=21; fi
+          echo "JAVA_HOME=$(printenv "JAVA_HOME_${java}_X64")" >> "$GITHUB_ENV"
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Make gradle wrapper executable

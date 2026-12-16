@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/fiery_stew"
+    "layer0": "food_enhancements:item/fiery_stew"
   }
 }

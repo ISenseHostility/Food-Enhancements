@@ -1,7 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/jelly/jelly_white"
+    "layer0": "food_enhancements:item/jelly/jelly_white"
   },
   "overrides": [
     {

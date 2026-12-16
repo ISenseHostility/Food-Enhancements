@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "food_enhancements:items/green_apple"
+    "layer0": "food_enhancements:item/green_apple"
   }
 }

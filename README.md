@@ -5,7 +5,7 @@
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/430471?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=200f0b&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/food-enhancements)
 [![Modrinth downloads](https://img.shields.io/modrinth/dt/FVU2XlAa?style=for-the-badge&logo=modrinth&logoColor=white&label=Modrinth&labelColor=200f0b&color=1bb35f)](https://modrinth.com/mod/FVU2XlAa)
 [![Latest release](https://img.shields.io/github/v/tag/ISenseHostility/Food-Enhancements?style=for-the-badge&label=Release&labelColor=200f0b&color=e39a34)](https://github.com/ISenseHostility/Food-Enhancements/releases)
-[![Minecraft 1.20.1 and 1.21.1](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1-e0483b?style=for-the-badge&labelColor=200f0b)](https://modrinth.com/mod/FVU2XlAa/versions)
+[![Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1%20%C2%B7%2026.1%E2%80%9326.4-e0483b?style=for-the-badge&labelColor=200f0b)](https://modrinth.com/mod/FVU2XlAa/versions)
 
 <a href="https://www.curseforge.com/minecraft/mc-mods/food-enhancements"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
 <a href="https://modrinth.com/mod/FVU2XlAa"><img src="branding/badges/modrinth.png" alt="Download on Modrinth" height="40"></a>
@@ -14,7 +14,7 @@
 <a href="https://files.minecraftforge.net/"><img src="branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
 <a href="https://neoforged.net/"><img src="branding/badges/neoforge.png" alt="Runs on NeoForge" height="40"></a>
 <a href="https://www.curseforge.com/minecraft/mc-mods/balm"><img src="branding/badges/requires-balm.png" alt="Requires Balm" height="40"></a>
-<a href="https://modrinth.com/mod/FVU2XlAa/versions"><img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1 and 1.21.1" height="40"></a>
+<a href="https://modrinth.com/mod/FVU2XlAa/versions"><img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4" height="40"></a>
 
 [Features](#features) · [The menu](#the-menu) · [Ingredients](#finding-ingredients) · [Recipes](#recipes) · [Installation](#installation) · [FAQ](#faq) · [Building](#building-from-source) · [Support](#support)
 
@@ -36,7 +36,7 @@
 - **🥣 You keep your dishes:** bowls, glass bottles and sticks come back when you finish eating, and drinks can be had even when you're full.
 - **♻️ Handy extras:** turn green apples into golden apples, nine pumpkin slices back into a pumpkin, and a suspicious substance into slime balls.
 - **🤝 Plays nicely:** new drops are added to the vanilla loot tables instead of replacing them, so datapacks and other mods keep their changes.
-- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1, all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
+- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and 26.1 to 26.4 (no Forge on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm).
 
 <a name="the-menu"></a>
 <img src="branding/headers/the-menu.png" alt="The menu" width="100%">
@@ -252,9 +252,11 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 | Loader | Minecraft | Also needs |
 | --- | --- | --- |
-| [Fabric](https://fabricmc.net/use/) | 1.20.1, 1.21.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm), [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
-| [Forge](https://files.minecraftforge.net/) | 1.20.1, 1.21.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
-| [NeoForge](https://neoforged.net/) | 1.21.1 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
+| [Fabric](https://fabricmc.net/use/) | 1.20.1, 1.21.1, 26.1, 26.2, 26.3, 26.4 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm), [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
+| [Forge](https://files.minecraftforge.net/) | 1.20.1, 1.21.1, 26.1, 26.3, 26.4 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
+| [NeoForge](https://neoforged.net/) | 1.21.1, 26.1, 26.2, 26.3, 26.4 | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
+
+The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes and drops, so it's safe to add to an existing world.
 
@@ -281,12 +283,12 @@ You can, it just doesn't fill you up. It's an ingredient for fish stock.
 Like chorus fruit, chorus juice and caramel chorus teleport you a short distance when you eat them.
 
 **Is there a version for Minecraft 1.19.2 or older?**
-The older releases are still on CurseForge and Modrinth. New features and fixes go into 1.20.1 and 1.21.1.
+The older releases are still on CurseForge and Modrinth. New features and fixes go into 1.20.1, 1.21.1 and 26.1 to 26.4.
 
 <a name="building-from-source"></a>
 <img src="branding/headers/building.png" alt="Building from source" width="100%">
 
-Each Minecraft version is its own Gradle project in this repository. You'll need JDK 17 for 1.20.1 and JDK 21 for 1.21.1.
+Each Minecraft version is its own Gradle project in this repository. You'll need JDK 17 for 1.20.1, JDK 21 for 1.21.1 and JDK 25 for 26.1 and later (their Gradle runs on Java 25 too).
 
 ```bash
 git clone https://github.com/ISenseHostility/Food-Enhancements.git
@@ -302,6 +304,7 @@ The jars end up in `<loader>/build/libs`, for example `1.21.1/neoforge/build/lib
 | --- | --- |
 | [`1.20.1/`](1.20.1) | The 1.20.1 build: `common`, `fabric` and `forge` |
 | [`1.21.1/`](1.21.1) | The 1.21.1 build: `common`, `fabric`, `forge` and `neoforge` |
+| [`26.1/`](26.1), [`26.2/`](26.2), [`26.3/`](26.3), [`26.4/`](26.4) | One build per Minecraft 26 drop: `common`, `fabric`, `forge` (not on 26.2) and `neoforge`. `26.1/` covers 26.1, 26.1.1 and 26.1.2 |
 | `<version>/common/` | Shared code (items, recipes, loot), plus recipes, loot tables and tags in the format of that Minecraft version |
 | `<version>/<loader>/` | The entrypoints for each loader, plus the odd recipe that needs a loader-specific ingredient |
 | [`shared/resources/`](shared/resources) | Textures, models, translations and the mod icon, used by every version |

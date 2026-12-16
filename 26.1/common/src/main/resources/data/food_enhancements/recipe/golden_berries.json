@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "key": {
+    "x": "minecraft:gold_nugget",
+    "y": "minecraft:sweet_berries"
+  },
+  "result": {
+    "id": "food_enhancements:golden_berries"
+  }
+}

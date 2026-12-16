@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "food_enhancements:green_apple",
+    "minecraft:bowl",
+    "minecraft:sweet_berries",
+    "minecraft:melon_slice"
+  ],
+  "result": {
+    "id": "food_enhancements:fruit_bowl"
+  }
+}

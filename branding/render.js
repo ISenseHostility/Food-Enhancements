@@ -36,17 +36,17 @@ const badges = [
   ['neoforge', 'loader', { loader: 'neoforge' }],
   ['requires-balm', 'requires', { name: 'Balm' }],
   ['requires-fabric-api', 'requires', { name: 'Fabric API' }],
-  ['minecraft', 'minecraft', { versions: '1.20.1 · 1.21.1' }],
+  ['minecraft', 'minecraft', { versions: '1.20.1 · 1.21.1 · 26.1–26.4' }],
 ];
 
 // Every item gets a 64 px icon for the tables on the mod pages. Items whose model shows another
 // texture (variants, shared textures) are mapped here.
-const TEXTURES = path.join(REPO, 'shared/resources/assets/food_enhancements/textures/items');
+const TEXTURES = path.join(REPO, 'shared/resources/assets/food_enhancements/textures/item');
 const MODELS = path.join(REPO, 'shared/resources/assets/food_enhancements/models/item');
 const items = fs.readdirSync(MODELS).filter((f) => f.endsWith('.json')).map((f) => {
   const model = JSON.parse(fs.readFileSync(path.join(MODELS, f), 'utf8'));
   const layer = (model.textures && model.textures.layer0) || '';
-  return [f.slice(0, -5), layer.replace(/^food_enhancements:items\//, '')];
+  return [f.slice(0, -5), layer.replace(/^food_enhancements:item\//, '')];
 }).filter(([, texture]) => texture && fs.existsSync(path.join(TEXTURES, texture + '.png')));
 // Jelly comes in a colour per flavour: one icon each for the recipe section.
 for (const f of fs.readdirSync(path.join(TEXTURES, 'jelly'))) {

@@ -1,6 +1,26 @@
 # Changelog
 
-Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
+Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
+
+## 26.4.0 · 26.3.0 · 26.2.0 · 26.1.0
+
+Food Enhancements comes to the year-numbered Minecraft versions: **26.1** (with 26.1.1 and 26.1.2), **26.2**, **26.3** and **26.4**.
+
+### New
+
+- **Fabric**, **Forge** and **NeoForge** builds for Minecraft 26.1, 26.3 and 26.4, and **Fabric** and **NeoForge** builds for 26.2. There's no Forge build for 26.2, because Balm was never released for Forge on that version.
+- Every food, drink, recipe and drop from the 1.21.1 version, with the same values. Balm for the same Minecraft version is required on every loader, and Fabric also needs Fabric API.
+- On 26.3 and 26.4, smoking and blasting recipes follow Minecraft's new cooking times, so smokers and blast furnaces still cook the mod's food twice as fast as a furnace.
+
+### Fixed
+
+- Items show their textures. In 20.1.0 and 21.1.0 every item had the purple-and-black missing texture.
+
+## 21.1.1 · 20.1.1
+
+### Fixed
+
+- Every item showed the purple-and-black missing texture, because the textures were in a folder Minecraft stopped reading in 1.19.3. They've been moved to where Minecraft looks for them.
 
 ## 21.1.0 · 20.1.0
 

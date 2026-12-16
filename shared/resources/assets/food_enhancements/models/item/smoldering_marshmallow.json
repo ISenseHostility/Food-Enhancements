@@ -1,6 +1,6 @@
 {
   "parent": "item/handheld",
   "textures": {
-    "layer0": "food_enhancements:items/smoldering_marshmallow"
+    "layer0": "food_enhancements:item/smoldering_marshmallow"
   }
 }

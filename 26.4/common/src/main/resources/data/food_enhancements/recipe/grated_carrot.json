@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:carrot"
+  ],
+  "result": {
+    "id": "food_enhancements:grated_carrot",
+    "count": 2
+  }
+}
