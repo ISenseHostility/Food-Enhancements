@@ -14,7 +14,8 @@ plugins {
 
 def loaderNames = [fabric: 'Fabric', forge: 'Forge', neoforge: 'NeoForge']
 def loaderName = loaderNames[project.name] ?: project.name.capitalize()
-def gameVersions = minecraft_versions.split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+// Not named gameVersions: inside `modrinth { }` that name would mean this variable, not Minotaur's setting.
+def minecraftVersions = minecraft_versions.split(',').collect { it.trim() }.findAll { !it.isEmpty() }
 def releaseType = (findProperty('release_type') ?: 'release').toString()
 def requirements = ['balm'] + (project.name == 'fabric' ? ['fabric-api'] : [])
 def displayName = "${mod_name} ${version} for ${loaderName} ${minecraft_version}"
@@ -56,7 +57,7 @@ tasks.register('curseforge', TaskPublishCurseForge) {
         mainFile.releaseType = releaseType
         mainFile.addModLoader(loaderName)
         mainFile.addJavaVersion("Java ${java_version}")
-        gameVersions.each { mainFile.addGameVersion(it) }
+        minecraftVersions.each { mainFile.addGameVersion(it) }
         requirements.each { mainFile.addRequirement(it) }
         findProperty('curseforge_environments')?.split(',')?.each { mainFile.addEnvironment(it.trim()) }
     }
@@ -69,7 +70,7 @@ modrinth {
     versionNumber = "${version}+${project.name}-${minecraft_version}"
     versionType = releaseType
     changelog = changelogText
-    gameVersions = gameVersions
+    gameVersions = minecraftVersions
     loaders = [project.name]
     syncBodyFrom = providers.provider { rootProject.file('../modpage.md').getText('UTF-8') }
     dependencies {
