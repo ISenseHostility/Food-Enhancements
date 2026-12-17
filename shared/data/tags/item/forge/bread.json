@@ -1,0 +1,11 @@
+{
+  "$versions": [
+    "1.20.1"
+  ],
+  "values": [
+    "food_enhancements:toast",
+    "food_enhancements:honey_toast",
+    "food_enhancements:creamy_honey_toast",
+    "food_enhancements:milk_and_honey_bread"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#food_enhancements:pumpkin_slices",
+    "food_enhancements:roasted_pumpkin_seeds",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "food_enhancements:pumpkin_soup"
+  }
+}

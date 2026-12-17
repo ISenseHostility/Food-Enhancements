@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:oak_leaves",
+    "minecraft:cooked_porkchop",
+    "minecraft:birch_leaves"
+  ],
+  "result": {
+    "id": "food_enhancements:seasoned_pork"
+  }
+}

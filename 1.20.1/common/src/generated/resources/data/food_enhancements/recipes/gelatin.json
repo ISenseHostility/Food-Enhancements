@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "result": "food_enhancements:gelatin",
+  "experience": 0.35,
+  "cookingtime": 600
+}

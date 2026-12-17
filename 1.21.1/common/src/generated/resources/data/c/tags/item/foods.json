@@ -1,0 +1,32 @@
+{
+  "replace": false,
+  "values": [
+    "food_enhancements:boiled_egg",
+    "food_enhancements:fried_egg",
+    "food_enhancements:roasted_pumpkin_seeds",
+    "food_enhancements:cake_slice",
+    "food_enhancements:cookie_crumbs",
+    "food_enhancements:cooked_mushroom",
+    "food_enhancements:gelatin",
+    "food_enhancements:fruit_bowl",
+    "food_enhancements:carrot_salad",
+    "food_enhancements:golden_carrot_salad",
+    "food_enhancements:mashed_potatoes",
+    "food_enhancements:glistering_fruit_bowl",
+    "food_enhancements:bowl_of_water",
+    "food_enhancements:marshmallow_on_a_stick",
+    "food_enhancements:burnt_marshmallow_on_a_stick",
+    "food_enhancements:smoldering_marshmallow",
+    "food_enhancements:cooked_chicken_skewer",
+    "food_enhancements:cooked_porkchop_skewer",
+    "food_enhancements:cooked_mutton_skewer",
+    "food_enhancements:steak_skewer",
+    "food_enhancements:cooked_rabbit_skewer",
+    "food_enhancements:honey_roasted_chicken_skewer",
+    "food_enhancements:mixed_grill_skewer",
+    "food_enhancements:seasoned_pork_skewer",
+    "food_enhancements:squid_tentacle_skewer",
+    "food_enhancements:spider_leg_skewer",
+    "food_enhancements:cave_spider_leg_skewer"
+  ]
+}

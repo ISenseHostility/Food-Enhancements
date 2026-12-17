@@ -2,6 +2,32 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
 
+## 26.4.1 · 26.1.1 · 21.1.2 · 20.1.2
+
+Minecraft **1.20.1**, **1.21.1**, **26.1** and **26.4** are now the mod's long-term support (LTS) versions: they get new features and fixes from now on. 26.2 and 26.3 stay on 26.2.0 and 26.3.0.
+
+### New
+
+- Tooltips show what each food does when you eat it: every effect with its level, duration and chance, plus the teleport of chorus foods and the cure of milk bottles.
+- Milk bottles clear your status effects, like a bucket of milk.
+- Composters take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms and cake slices.
+- Illusioners drop illager flesh too, and so do illagers from other mods: on 1.21.1 and newer, every mob in the `#minecraft:illager` entity tag. The list is the `#food_enhancements:drops_illager_flesh` entity tag, so data packs can change it.
+- Piglins love the golden foods: golden berries, golden berry pie, golden berry wine, golden apple cider, grated golden carrot, golden carrot salad, glistering melon juice and the glistering fruit bowl.
+- Better compatibility with other mods:
+  - The mod's food is in the common tags other mods read: `c:foods/raw_meat`, `c:foods/cooked_meat`, `c:foods/raw_fish`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/candy`, `c:foods/golden`, `c:foods/food_poisoning`, `c:drinks/juice`, `c:drinks/milk`, `c:drink_containing/bottle` and more on 1.21.1 and newer, and `c:foods` and the `forge:` food tags on 1.20.1.
+  - Recipes take eggs, milk bottles and pumpkin slices from other mods (such as Farmer's Delight's milk bottle and pumpkin slice), and shears from other mods.
+
+### Changed
+
+- Pumpkin slices are cut with shears: a pumpkin and shears in the crafting grid give 9 slices, and the shears lose one point of durability. Minecraft's own recipe for pumpkin seeds (a pumpkin on its own) works again; the mod used to replace it with one that made seeds from a pumpkin slice.
+- On 26.1 and 26.4, the boiled egg, fried egg and the berry pies can be made with blue and brown eggs.
+- Cooked foods are listed under food in the furnace and smoker recipe books.
+- The mod's drops are added to every loot table on every loader, including tables that a data pack or another mod replaces. On Fabric they used to be added only to Minecraft's own tables.
+
+### Fixed
+
+- Recipes now show up in the recipe book: each one unlocks when you pick up one of its ingredients. With the `doLimitedCrafting` game rule on, the mod's recipes could not be crafted at all.
+
 ## 26.4.0 · 26.3.0 · 26.2.0 · 26.1.0
 
 Food Enhancements comes to the year-numbered Minecraft versions: **26.1** (with 26.1.1 and 26.1.2), **26.2**, **26.3** and **26.4**.

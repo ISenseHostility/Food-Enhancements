@@ -1,0 +1,14 @@
+{
+  "$recipe_elsewhere": [
+    "1.20.1"
+  ],
+  "type": "food_enhancements:crafting_shapeless_water_bottle",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:potion"
+  ],
+  "result": {
+    "id": "food_enhancements:bowl_of_water"
+  }
+}

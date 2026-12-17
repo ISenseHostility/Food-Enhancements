@@ -20,9 +20,10 @@
 - **🍬 Treats that change with the recipe:** a caramel apple shows which apple is under the coat, and jelly takes on the colour of its flavour.
 - **🔥 Every cooking block matters:** a smoker fries an egg while a furnace boils it, a campfire toasts a marshmallow while a furnace burns it, and a blast furnace strips fish down to the bones.
 - **🥣 You keep your dishes:** bowls, glass bottles and sticks come back when you finish eating, and drinks can be had even when you're full.
-- **♻️ Handy extras:** turn green apples into golden apples, nine pumpkin slices back into a pumpkin, and a suspicious substance into slime balls.
-- **🤝 Plays nicely:** new drops are added to the vanilla loot tables instead of replacing them, so datapacks and other mods keep their changes.
-- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and 26.1 to 26.4 (no Forge on 26.2), powered by Balm.
+- **♻️ Handy extras:** turn green apples into golden apples, nine pumpkin slices back into a pumpkin and a suspicious substance into slime balls, drink a milk bottle to clear your effects, and compost the scraps.
+- **🔎 Know what you're eating:** a food's tooltip lists the effects it gives, how long they last and the chance of getting them.
+- **🤝 Plays nicely:** new drops are added to loot tables instead of replacing them, so datapacks and other mods keep their changes, and the food is in the common tags other mods read.
+- **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and 26.1 to 26.4 (no Forge on 26.2), powered by Balm. 1.20.1, 1.21.1, 26.1 and 26.4 are long-term support versions.
 
 ![The menu](https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/headers/the-menu.png)
 
@@ -65,7 +66,7 @@ Bottled, so you get the glass bottle back, and you can drink them even when you 
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/glistering_melon_juice.png" alt="" width="32" height="32"> **Glistering Melon Juice** | 2 | 2.0 | Absorption (0:20), 70% chance | Glistering Melon Slice + Sugar + 2× Glass Bottle → 2 |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/pumpkin_juice.png" alt="" width="32" height="32"> **Pumpkin Juice** | 1½ | 2.0 | – | Pumpkin Slice + 2× Glass Bottle + Sugar → 2 |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/cactus_sap.png" alt="" width="32" height="32"> **Cactus Sap** | 1½ | 2.0 | – | Cactus + Sugar + 2× Glass Bottle → 2 |
-| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/milk_bottle.png" alt="" width="32" height="32"> **Milk Bottle** | 1 | 2.0 | – | Milk Bucket + 3× Glass Bottle → 3 |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/milk_bottle.png" alt="" width="32" height="32"> **Milk Bottle** | 1 | 2.0 | Clears all effects, like a bucket of milk | Milk Bucket + 3× Glass Bottle → 3 |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/chocolate_milk_bottle.png" alt="" width="32" height="32"> **Chocolate Milk Bottle** | 1½ | 3.0 | Instant Health<br>Health Boost (0:20) | Milk Bottle + Cocoa Beans |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/sweet_berry_wine.png" alt="" width="32" height="32"> **Sweet Berry Wine** | 1½ | 2.0 | Nausea II (0:10) | 2× Glass Bottle + Sugar + Sweet Berries → 2 |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/glow_berry_wine.png" alt="" width="32" height="32"> **Glow Berry Wine** | 1½ | 2.0 | Nausea II (0:10)<br>Glowing (0:40) | Glow Berries + Sugar + 2× Glass Bottle → 2 |
@@ -149,7 +150,7 @@ Breakfast, roasts and everything that comes out of the furnace.
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/cooked_mushroom.png" alt="" width="32" height="32"> **Cooked Mushroom** | 1 | 2.0 | – | Cook Brown Mushroom (Furnace, Smoker, Campfire) |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/roasted_pumpkin_seeds.png" alt="" width="32" height="32"> **Roasted Pumpkin Seeds** | 1 | 2.0 | – | Cook Pumpkin Seeds (Furnace, Smoker, Campfire) |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/green_apple.png" alt="" width="32" height="32"> **Green Apple** | 2 | 8.0 | – | Rare drop from birch leaves (more with Fortune) |
-| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/pumpkin_slice.png" alt="" width="32" height="32"> **Pumpkin Slice** | 1 | 2.0 | – | Pumpkin → 9 |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/pumpkin_slice.png" alt="" width="32" height="32"> **Pumpkin Slice** | 1 | 2.0 | – | Pumpkin + Shears → 9 (the shears lose 1 durability) |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/grated_carrot.png" alt="" width="32" height="32"> **Grated Carrot** | 1 | 2.0 | – | Carrot → 2 |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/grated_golden_carrot.png" alt="" width="32" height="32"> **Grated Golden Carrot** | 1½ | 3.0 | Night Vision (0:20) | Golden Carrot → 2 |
 
@@ -166,7 +167,7 @@ Edible in a pinch, but much better cooked or crafted into something.
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/cave_spider_leg.png" alt="" width="32" height="32"> **Cave Spider Leg** | 1 | 1.0 | Poison II (0:10)<br>Nausea (0:20) | Dropped by cave spiders |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/squid_tentacle.png" alt="" width="32" height="32"> **Squid Tentacle** | 1½ | 5.0 | Blindness II (0:05) | Dropped by squid |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/bat_wing.png" alt="" width="32" height="32"> **Bat Wing** | 1 | 1.0 | Nausea (0:10), 70% chance<br>Poison (0:10), 40% chance | Dropped by bats |
-| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/illager_flesh.png" alt="" width="32" height="32"> **Illager Flesh** | 2 | 3.0 | Hunger (0:15), 70% chance | Dropped by pillagers, vindicators, evokers and other illagers |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/illager_flesh.png" alt="" width="32" height="32"> **Illager Flesh** | 2 | 3.0 | Hunger (0:15), 70% chance | Dropped by pillagers, vindicators, evokers, illusioners and illagers from other mods |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/fish_fillet.png" alt="" width="32" height="32"> **Fish Fillet** | 1 | 2.0 | – | raw cod or salmon |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/gelatin.png" alt="" width="32" height="32"> **Gelatin** | 1 | 2.0 | – | Cook Bone (Furnace, Smoker, Campfire) |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/honeyed_wheat.png" alt="" width="32" height="32"> **Honeyed Wheat** | – | – | – | 2× Wheat + Honey Bottle → 2 |
@@ -185,7 +186,7 @@ A few ingredients come from the world rather than the crafting table:
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/cave_spider_leg.png" alt="" width="24" height="24"> Cave spider | 0–2 Cave Spider Legs | Looting adds up to one more per level |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/squid_tentacle.png" alt="" width="24" height="24"> Squid | 0–2 Squid Tentacles | Looting adds up to one more per level |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/bat_wing.png" alt="" width="24" height="24"> Bat | 0–1 Bat Wing | Looting adds up to one more per level |
-| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/illager_flesh.png" alt="" width="24" height="24"> Pillager, vindicator, evoker | 0–3 Illager Flesh | Looting adds up to one more per level |
+| <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/illager_flesh.png" alt="" width="24" height="24"> Pillager, vindicator, evoker, illusioner and illagers from other mods | 0–3 Illager Flesh | Looting adds up to one more per level |
 | <img src="https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/items/green_apple.png" alt="" width="24" height="24"> Birch leaves | Green Apple | Same odds as apples from oak leaves (½%, more with Fortune). Shears and Silk Touch give you the leaves instead |
 
 These drops are added on top of the mob's normal loot, so spiders still drop string and spider eyes.
@@ -223,7 +224,6 @@ These drops are added on top of the mob's normal loot, so spiders still drop str
 | --- | --- |
 | Green Apple surrounded by 8 Gold Ingots | Golden Apple |
 | 9 Pumpkin Slices | Pumpkin |
-| Pumpkin Slice | Pumpkin Seeds |
 | Suspicious Substance | 2 Slime Balls |
 
 ![Installation](https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/headers/installation.png)
@@ -233,13 +233,20 @@ These drops are added on top of the mob's normal loot, so spiders still drop str
 3. Put Food Enhancements and its dependencies in your `mods` folder.
 4. Playing multiplayer? Install it on the server and on every client.
 
+**Long-term support:** 1.20.1, 1.21.1, 26.1 and 26.4 are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes from 26.4.1, 26.1.1, 21.1.2 and 20.1.2: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, and milk bottles, composting, the tooltips and the tags below are as they were.
+
 The mod only adds items, recipes and drops, so it's safe to add to an existing world.
 
 ![Compatibility](https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/headers/compatibility.png)
 
-- **Loot:** the new mob and leaf drops are added through each loader's loot table event, on top of whatever is already there. On Fabric they're only added to vanilla's own tables, so a datapack that replaces a table keeps full control of it.
+- **Loot:** the new mob and leaf drops are added through each loader's loot table event, on top of whatever is already there, including tables that a datapack or another mod replaces.
 - **Wolves:** the meaty foods count as meat, so you can feed them to your dog.
-- **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them.
+- **Common tags:** the food is in the `c:` tags other mods read, such as `c:foods/raw_meat`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/golden` and `c:drinks/milk` (`c:foods` and the `forge:` food tags on 1.20.1).
+- **Ingredients from other mods:** recipes take eggs, milk bottles and pumpkin slices from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices` and `shears` item tags.
+- **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
+- **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
+- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms and cake slices.
+- **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Each one unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
 - **Datapacks:** every recipe, loot table and tag can be overridden with a datapack. The flavours jelly accepts come from the `food_enhancements:jelly_ingredients` item tag.
 
 ![FAQ](https://raw.githubusercontent.com/ISenseHostility/Food-Enhancements/HEAD/branding/headers/faq.png)
@@ -250,11 +257,14 @@ From birch leaves, the same way red apples come from oak leaves. Break the leave
 **Why can't I eat my bowl of water?**
 You can, it just doesn't fill you up. It's an ingredient for fish stock.
 
+**How do I get pumpkin slices?**
+Craft a pumpkin with shears: you get 9 slices and the shears lose one point of durability. A pumpkin on its own still crafts into 4 pumpkin seeds, as in vanilla.
+
 **Chorus juice teleported me!**
 Like chorus fruit, chorus juice and caramel chorus teleport you a short distance when you eat them.
 
 **Is there a version for Minecraft 1.19.2 or older?**
-The older releases are still available in the versions list. New features and fixes go into 1.20.1, 1.21.1 and 26.1 to 26.4.
+The older releases are still available in the versions list. New features and fixes go into the long-term support versions: 1.20.1, 1.21.1, 26.1 and 26.4.
 
 **Why is there no Forge version for 26.2?**
 The mod needs Balm, and Balm was never released for Forge on 26.2. Use Fabric or NeoForge there, or Forge on 26.1, 26.3 or 26.4.

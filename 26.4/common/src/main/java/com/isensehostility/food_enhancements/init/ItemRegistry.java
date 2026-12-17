@@ -15,12 +15,17 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
@@ -122,6 +127,7 @@ public class ItemRegistry {
     public static Supplier<Item> BOWL_OF_FISH_BONES;
 
     private static final List<Supplier<Item>> ALL = new ArrayList<>();
+    private static final Set<String> NAMES = new HashSet<>();
     private static BalmRegistrar.Scoped<Item> items;
 
     /** Every item of the mod, in the order the creative tab lists them. */
@@ -233,7 +239,8 @@ public class ItemRegistry {
         MELON_JUICE = drink("melon_juice", food(3, 0.33F));
         GLISTERING_MELON_JUICE = drink("glistering_melon_juice", food(4, 0.25F)
                 .effect(MobEffects.ABSORPTION, 400, 0, 0.7F));
-        MILK_BOTTLE = drink("milk_bottle", food(2, 0.5F));
+        // Clears status effects, like a bucket of milk.
+        MILK_BOTTLE = drink("milk_bottle", food(2, 0.5F).clearEffects());
         CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
                 .effect(MobEffects.INSTANT_HEALTH, 1, 0, 1.0F)
                 .effect(MobEffects.HEALTH_BOOST, 400, 0, 1.0F));
@@ -267,6 +274,11 @@ public class ItemRegistry {
         HONEYED_WHEAT = register("honeyed_wheat", properties -> properties);
         FISH_BONES = register("fish_bones", properties -> properties);
         BOWL_OF_FISH_BONES = register("bowl_of_fish_bones", properties -> properties.stacksTo(16));
+
+        if (!NAMES.containsAll(Compostables.CHANCES.keySet())) {
+            throw new IllegalStateException("Compostable items that are not registered: " + Compostables.CHANCES.keySet().stream()
+                    .filter(name -> !NAMES.contains(name)).toList());
+        }
     }
 
     /**
@@ -275,10 +287,29 @@ public class ItemRegistry {
      * asks for the item's holder straight away) crashes there on Minecraft 26.3 and 26.4.
      */
     private static Supplier<Item> register(String name, UnaryOperator<Item.Properties> properties) {
-        Supplier<Item> item = items.register(name, id ->
-                new Item(properties.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))))).asSupplier();
+        Supplier<Item> item = items.register(name, id -> new Item(compostable(name,
+                properties.apply(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)))))).asSupplier();
         ALL.add(item);
+        NAMES.add(name);
         return item;
+    }
+
+    /** Lets a composter take the item, with the chance shared/data/compostables.json gives it. */
+    private static Item.Properties compostable(String name, Item.Properties properties) {
+        Float chance = Compostables.CHANCES.get(name);
+        return chance == null ? properties : properties.compostable(compostChance(name, chance));
+    }
+
+    /** The game's composter chances are presets; tools/generate_data.py only allows these. */
+    private static ResourceKey<ContextIntProvider> compostChance(String name, float chance) {
+        return switch (Math.round(chance * 100.0F)) {
+            case 30 -> ContextIntProviders.COMPOSTABLE_LOW;
+            case 50 -> ContextIntProviders.COMPOSTABLE_LOW_MEDIUM;
+            case 65 -> ContextIntProviders.COMPOSTABLE_MEDIUM;
+            case 85 -> ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH;
+            case 100 -> ContextIntProviders.COMPOSTABLE_ALWAYS_ADD_ONE;
+            default -> throw new IllegalArgumentException("No composter preset for " + name + "'s chance " + chance);
+        };
     }
 
     private static Supplier<Item> food(String name, Food food) {
@@ -340,6 +371,12 @@ public class ItemRegistry {
 
         private Food alwaysEdible() {
             food.alwaysEdible();
+            return this;
+        }
+
+        /** Clears the status effects of whoever drinks it, like a bucket of milk. */
+        private Food clearEffects() {
+            effects.add(ClearAllStatusEffectsConsumeEffect.INSTANCE);
             return this;
         }
 

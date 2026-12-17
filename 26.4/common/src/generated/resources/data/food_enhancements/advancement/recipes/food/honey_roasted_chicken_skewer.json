@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_honey_roasted_chicken": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:honey_roasted_chicken"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "food_enhancements:honey_roasted_chicken_skewer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_honey_roasted_chicken"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:honey_roasted_chicken_skewer"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "food_enhancements:fish_fillet"
+  },
+  "result": {
+    "id": "food_enhancements:cooked_fish_fillet"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

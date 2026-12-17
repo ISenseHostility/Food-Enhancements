@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_apples": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#food_enhancements:apples"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_caramel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:caramel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "food_enhancements:caramel_apple"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_apples",
+      "has_caramel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:caramel_apple"
+    ]
+  }
+}

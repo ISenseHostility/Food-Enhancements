@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_seasoned_pork": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "food_enhancements:seasoned_pork"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:seasoned_pork_skewer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_seasoned_pork"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:seasoned_pork_skewer"
+    ]
+  },
+  "sends_telemetry_event": false
+}

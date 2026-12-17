@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "food_enhancements:spider_leg"
+  },
+  "result": {
+    "id": "food_enhancements:cooked_spider_leg"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:honey_bottle",
+    "minecraft:cooked_chicken",
+    "minecraft:spruce_leaves"
+  ],
+  "result": {
+    "id": "food_enhancements:honey_roasted_chicken"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "food_enhancements:fish_fillet",
+  "result": {
+    "id": "food_enhancements:cooked_fish_fillet"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

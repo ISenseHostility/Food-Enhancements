@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "result": {
+    "id": "food_enhancements:gelatin"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

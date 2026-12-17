@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "food_enhancements:apple_cider",
+    "food_enhancements:golden_apple_cider",
+    "food_enhancements:melon_juice",
+    "food_enhancements:glistering_melon_juice",
+    "food_enhancements:pumpkin_juice",
+    "food_enhancements:cactus_sap",
+    "food_enhancements:chorus_juice"
+  ]
+}

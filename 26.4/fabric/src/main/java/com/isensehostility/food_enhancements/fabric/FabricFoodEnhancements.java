@@ -15,10 +15,10 @@ public class FabricFoodEnhancements implements ModInitializer {
     public void onInitialize() {
         Balm.initializeMod(FoodEnhancements.MOD_ID, FabricLoadContext.INSTANCE, new FoodEnhancements(FabricCreativeModeTab::builder));
 
+        // Every table, including ones a mod or data pack supplies, the same as on Forge and NeoForge.
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            // Only the game's own tables: a data pack that replaces one stays in full control of it.
-            if (source.isBuiltin()) {
-                LootInjections.poolFor(key.identifier(), registries.lookupOrThrow(Registries.LOOT_TABLE)).ifPresent(tableBuilder::withPool);
+            for (var injection : LootInjections.injectionsFor(key.identifier())) {
+                tableBuilder.withPool(LootInjections.pool(injection, registries.lookupOrThrow(Registries.LOOT_TABLE)));
             }
         });
     }

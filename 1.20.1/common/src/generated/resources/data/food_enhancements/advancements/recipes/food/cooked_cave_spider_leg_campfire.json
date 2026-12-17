@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cave_spider_leg": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "food_enhancements:cave_spider_leg"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:cooked_cave_spider_leg_campfire"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cave_spider_leg"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:cooked_cave_spider_leg_campfire"
+    ]
+  },
+  "sends_telemetry_event": false
+}

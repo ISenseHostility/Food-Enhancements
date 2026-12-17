@@ -10,6 +10,8 @@ run-name: Release for Minecraft ${{ inputs.minecraft }} (${{ inputs.release_type
 # release is created with the jars. The changelog of each upload is the CHANGELOG.md section whose
 # heading names the version, so add that section before releasing.
 #
+# "LTS" releases the long-term support versions together: 1.20.1, 1.21.1, 26.1 and 26.4.
+#
 # Needs the repository secrets CURSEFORGE_TOKEN (an API token from your CurseForge author
 # account) and MODRINTH_TOKEN (https://modrinth.com/settings/pats, with the "Create versions" and
 # "Write projects" scopes). A missing token skips that platform with a warning.
@@ -22,6 +24,7 @@ on:
         type: choice
         options:
           - all
+          - LTS
           - '26.4'
           - '26.3'
           - '26.2'
@@ -94,7 +97,11 @@ jobs:
           BUMP: ${{ inputs.bump }}
         run: |
           set -euo pipefail
-          if [ "$MINECRAFT" = all ]; then dirs="1.20.1 1.21.1 26.1 26.2 26.3 26.4"; else dirs="$MINECRAFT"; fi
+          case "$MINECRAFT" in
+            all) dirs="1.20.1 1.21.1 26.1 26.2 26.3 26.4" ;;
+            LTS) dirs="1.20.1 1.21.1 26.1 26.4" ;;
+            *) dirs="$MINECRAFT" ;;
+          esac
           versions=""
           for dir in $dirs; do
             version=$(grep -E '^\s*version\s*=' "$dir/gradle.properties" | head -n1 | cut -d= -f2 | tr -d '[:space:]')

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "food_enhancements:bat_wing",
+  "result": {
+    "id": "food_enhancements:cooked_bat_wing"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

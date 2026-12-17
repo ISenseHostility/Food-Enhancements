@@ -1,0 +1,29 @@
+{
+  "values": [
+    {
+      "id": "minecraft:egg",
+      "$versions": [
+        "1.20.1",
+        "1.21.1"
+      ]
+    },
+    {
+      "id": "#minecraft:eggs",
+      "$versions": [
+        "26.1",
+        "26.4"
+      ]
+    },
+    {
+      "id": "#c:eggs",
+      "required": false
+    },
+    {
+      "id": "#forge:eggs",
+      "required": false,
+      "$versions": [
+        "1.20.1"
+      ]
+    }
+  ]
+}

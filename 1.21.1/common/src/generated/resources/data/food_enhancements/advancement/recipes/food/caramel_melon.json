@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_melon_slice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:melon_slice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_caramel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:caramel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:caramel_melon"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_melon_slice",
+      "has_caramel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:caramel_melon"
+    ]
+  }
+}

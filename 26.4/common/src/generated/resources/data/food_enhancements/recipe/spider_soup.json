@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#food_enhancements:cooked_spider_legs",
+    "#food_enhancements:cooked_spider_legs",
+    "minecraft:spider_eye",
+    "minecraft:spider_eye",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "food_enhancements:spider_soup"
+  }
+}

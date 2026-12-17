@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_milk_and_honey_bread": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:milk_and_honey_bread"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:creamy_honey_toast_smoker"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_milk_and_honey_bread"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:creamy_honey_toast_smoker"
+    ]
+  }
+}

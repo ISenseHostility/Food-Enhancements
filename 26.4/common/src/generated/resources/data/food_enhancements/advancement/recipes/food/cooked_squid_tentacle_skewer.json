@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cooked_squid_tentacle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:cooked_squid_tentacle"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "food_enhancements:cooked_squid_tentacle_skewer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cooked_squid_tentacle"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:cooked_squid_tentacle_skewer"
+    ]
+  }
+}

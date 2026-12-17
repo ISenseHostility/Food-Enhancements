@@ -4,6 +4,15 @@
     {
       "rolls": 1.0,
       "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "type": "#food_enhancements:drops_illager_flesh"
+          }
+        }
+      ],
       "entries": [
         {
           "type": "minecraft:item",

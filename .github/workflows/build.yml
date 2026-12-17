@@ -1,7 +1,9 @@
 name: Build
 
 # Builds every loader for every Minecraft version on each push and pull request,
-# and keeps the jars as workflow artifacts for testing.
+# and keeps the jars as workflow artifacts for testing. For the LTS versions it also
+# checks that the generated data is up to date and starts a server on every loader
+# to check that the mod's data loads and works in game.
 on:
   push:
   pull_request:
@@ -11,13 +13,33 @@ permissions:
   contents: read
 
 jobs:
+  generated-data:
+    name: Generated data is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check the files tools/generate_data.py writes
+        # Recipes, recipe advancements, tags and compost values come from shared/data.
+        # Run `python3 tools/generate_data.py` after changing it and commit the result.
+        run: python3 tools/generate_data.py --check
+
   build:
-    name: Minecraft ${{ matrix.minecraft }}
+    name: Minecraft ${{ matrix.minecraft }}${{ matrix.lts && ' (LTS)' || '' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         minecraft: ['1.20.1', '1.21.1', '26.1', '26.2', '26.3', '26.4']
+        include:
+          - minecraft: '1.20.1'
+            lts: true
+          - minecraft: '1.21.1'
+            lts: true
+          - minecraft: '26.1'
+            lts: true
+          - minecraft: '26.4'
+            lts: true
     defaults:
       run:
         working-directory: ${{ matrix.minecraft }}
@@ -45,6 +67,25 @@ jobs:
         run: chmod +x ./gradlew
       - name: Build
         run: ./gradlew build
+      - name: Smoke test a server on every loader
+        if: matrix.lts
+        shell: bash
+        # Fails on errors loading recipes, advancements, tags or loot tables, and on in-game
+        # checks of drops, composting, the shears recipe and tags. See tools/smoke_test_server.sh.
+        run: |
+          failed=0
+          for loader in fabric forge neoforge; do
+            [ -d "$loader" ] || continue
+            ../tools/smoke_test_server.sh "${{ matrix.minecraft }}" "$loader" || failed=1
+          done
+          exit $failed
+      - name: Upload smoke test logs
+        if: matrix.lts && failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-logs-${{ matrix.minecraft }}
+          path: ${{ matrix.minecraft }}/*/build/smoke-test.log
+          if-no-files-found: ignore
       - name: Upload jars
         uses: actions/upload-artifact@v4
         with:

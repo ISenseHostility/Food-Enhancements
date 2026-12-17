@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "food_enhancements:gelatin",
+    "food_enhancements:gelatin",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "food_enhancements:suspicious_substance"
+  }
+}

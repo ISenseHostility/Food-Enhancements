@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cooked_spider_leg": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:cooked_spider_leg"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "food_enhancements:cooked_spider_leg_skewer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cooked_spider_leg"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:cooked_spider_leg_skewer"
+    ]
+  }
+}

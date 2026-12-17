@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "food_enhancements:caramel"
+    }
+  ],
+  "result": {
+    "item": "food_enhancements:caramel_chocolate"
+  }
+}

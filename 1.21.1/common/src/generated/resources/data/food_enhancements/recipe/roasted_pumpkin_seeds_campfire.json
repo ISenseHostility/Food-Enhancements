@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:pumpkin_seeds"
+  },
+  "result": {
+    "id": "food_enhancements:roasted_pumpkin_seeds"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

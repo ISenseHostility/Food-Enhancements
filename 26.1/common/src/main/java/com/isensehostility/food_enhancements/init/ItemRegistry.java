@@ -12,6 +12,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffect;
 import net.minecraft.world.item.consume_effects.ConsumeEffect;
 import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
 
@@ -229,7 +230,8 @@ public class ItemRegistry {
         MELON_JUICE = drink("melon_juice", food(3, 0.33F));
         GLISTERING_MELON_JUICE = drink("glistering_melon_juice", food(4, 0.25F)
                 .effect(MobEffects.ABSORPTION, 400, 0, 0.7F));
-        MILK_BOTTLE = drink("milk_bottle", food(2, 0.5F));
+        // Clears status effects, like a bucket of milk.
+        MILK_BOTTLE = drink("milk_bottle", food(2, 0.5F).clearEffects());
         CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
                 .effect(MobEffects.INSTANT_HEALTH, 1, 0, 1.0F)
                 .effect(MobEffects.HEALTH_BOOST, 400, 0, 1.0F));
@@ -330,6 +332,12 @@ public class ItemRegistry {
 
         private Food alwaysEdible() {
             food.alwaysEdible();
+            return this;
+        }
+
+        /** Clears the status effects of whoever drinks it, like a bucket of milk. */
+        private Food clearEffects() {
+            effects.add(ClearAllStatusEffectsConsumeEffect.INSTANCE);
             return this;
         }
 

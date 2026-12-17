@@ -5,7 +5,9 @@ import com.isensehostility.food_enhancements.loot.LootInjections;
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.neoforge.platform.runtime.NeoForgeLoadContext;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -22,7 +24,10 @@ public class NeoForgeFoodEnhancements {
     }
 
     private void onLootTableLoad(LootTableLoadEvent event) {
-        LootInjections.poolFor(event.getName(), event.getRegistries().lookupOrThrow(Registries.LOOT_TABLE)).ifPresent(pool ->
-                event.getTable().addPool(pool.name(FoodEnhancements.MOD_ID + ":inject").build()));
+        for (ResourceKey<LootTable> injection : LootInjections.injectionsFor(event.getName())) {
+            // Pool names must be unique within a table, so each injection is named after its table.
+            event.getTable().addPool(LootInjections.pool(injection, event.getRegistries().lookupOrThrow(Registries.LOOT_TABLE))
+                    .name(injection.identifier().toString()).build());
+        }
     }
 }

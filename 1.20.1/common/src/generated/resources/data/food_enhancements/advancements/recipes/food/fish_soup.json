@@ -1,0 +1,61 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fish_stock": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "food_enhancements:fish_stock"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cooked_fish_fillet": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "food_enhancements:cooked_fish_fillet"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_kelp": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:kelp"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:fish_soup"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fish_stock",
+      "has_cooked_fish_fillet",
+      "has_kelp"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:fish_soup"
+    ]
+  },
+  "sends_telemetry_event": false
+}

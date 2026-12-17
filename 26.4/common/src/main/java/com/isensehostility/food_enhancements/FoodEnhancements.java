@@ -1,8 +1,10 @@
 package com.isensehostility.food_enhancements;
 
+import com.isensehostility.food_enhancements.client.FoodTooltips;
 import com.isensehostility.food_enhancements.init.ItemRegistry;
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
 import net.blay09.mods.balm.core.BalmRegistrar;
+import net.blay09.mods.balm.platform.event.callback.ItemCallback;
 import net.blay09.mods.balm.platform.module.BalmModule;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -49,5 +51,11 @@ public class FoodEnhancements implements BalmModule {
                 .icon(() -> new ItemStack(ItemRegistry.SQUID_TENTACLE.get()))
                 .displayItems((parameters, output) -> ItemRegistry.all().forEach(item -> output.accept(item.get())))
                 .build());
+    }
+
+    @Override
+    public void initialize() {
+        // Only ever fired on the client; the handler touches no client-only classes.
+        ItemCallback.Tooltip.EVENT.register((stack, lines, flag) -> FoodTooltips.addTo(stack, lines));
     }
 }

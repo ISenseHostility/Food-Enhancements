@@ -3,6 +3,7 @@ package com.isensehostility.food_enhancements.init;
 import com.isensehostility.food_enhancements.FoodEnhancements;
 import com.isensehostility.food_enhancements.recipe.CaramelAppleRecipe;
 import com.isensehostility.food_enhancements.recipe.CustomShapelessRecipe;
+import com.isensehostility.food_enhancements.recipe.DamageToolShapelessRecipe;
 import com.isensehostility.food_enhancements.recipe.JellyRecipe;
 import com.isensehostility.food_enhancements.recipe.NoRemainderShapelessRecipe;
 import com.isensehostility.food_enhancements.recipe.WaterBottleShapelessRecipe;
@@ -21,6 +22,7 @@ public class RecipeRegistry {
     public static final RecipeSerializer<ShapelessRecipe> JELLY = CustomShapelessRecipe.serializer(JellyRecipe::new);
     public static final RecipeSerializer<ShapelessRecipe> NO_REMAINDER = CustomShapelessRecipe.serializer(NoRemainderShapelessRecipe::new);
     public static final RecipeSerializer<ShapelessRecipe> WATER_BOTTLE = CustomShapelessRecipe.serializer(WaterBottleShapelessRecipe::new);
+    public static final RecipeSerializer<ShapelessRecipe> DAMAGE_TOOL = CustomShapelessRecipe.serializer(DamageToolShapelessRecipe::new);
 
     public static void initialize(BalmRegistrar registrar) {
         BalmRegistrar.Scoped<RecipeSerializer<?>> serializers = registrar.scoped(Registries.RECIPE_SERIALIZER, FoodEnhancements.MOD_ID);
@@ -28,5 +30,6 @@ public class RecipeRegistry {
         serializers.register("jelly", id -> JELLY);
         serializers.register("crafting_shapeless_no_remainder", id -> NO_REMAINDER);
         serializers.register("crafting_shapeless_water_bottle", id -> WATER_BOTTLE);
+        serializers.register("crafting_shapeless_damage_tool", id -> DAMAGE_TOOL);
     }
 }

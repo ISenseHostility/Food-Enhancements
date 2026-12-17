@@ -2,6 +2,8 @@ package com.isensehostility.food_enhancements.client;
 
 import com.isensehostility.food_enhancements.init.ItemRegistry;
 import com.isensehostility.food_enhancements.item.FoodVariants;
+import net.blay09.mods.balm.api.Balm;
+import net.blay09.mods.balm.api.event.client.ItemTooltipEvent;
 import net.minecraft.client.renderer.item.ClampedItemPropertyFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -17,6 +19,8 @@ public class FoodEnhancementsClient {
     }
 
     public static void initialize() {
+        Balm.getEvents().onEvent(ItemTooltipEvent.class,
+                event -> FoodTooltips.addTo(event.getItemStack(), event.getPlayer(), event.getToolTip()));
     }
 
     /**

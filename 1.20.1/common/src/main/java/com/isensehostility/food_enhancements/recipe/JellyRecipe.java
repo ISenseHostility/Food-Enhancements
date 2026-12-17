@@ -3,6 +3,7 @@ package com.isensehostility.food_enhancements.recipe;
 import com.isensehostility.food_enhancements.init.ItemRegistry;
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
 import com.isensehostility.food_enhancements.item.FoodVariants;
+import com.isensehostility.food_enhancements.tag.ModTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -37,9 +38,9 @@ public class JellyRecipe extends VariantShapelessRecipe {
             put(map, RED, Items.APPLE, Items.SWEET_BERRIES, Items.MELON_SLICE, Items.GLISTERING_MELON_SLICE);
             put(map, GREEN, ItemRegistry.GREEN_APPLE.get());
             put(map, YELLOW, Items.GOLDEN_APPLE, Items.ENCHANTED_GOLDEN_APPLE, Items.GLOW_BERRIES, Items.HONEY_BOTTLE, ItemRegistry.GOLDEN_BERRIES.get());
-            put(map, ORANGE, ItemRegistry.COOKIE_CRUMBS.get(), ItemRegistry.CARAMEL.get(), ItemRegistry.PUMPKIN_SLICE.get());
+            put(map, ORANGE, ItemRegistry.COOKIE_CRUMBS.get(), ItemRegistry.CARAMEL.get());
             put(map, PURPLE, Items.CHORUS_FRUIT);
-            put(map, WHITE, ItemRegistry.MILK_BOTTLE.get(), ItemRegistry.MARSHMALLOW.get());
+            put(map, WHITE, ItemRegistry.MARSHMALLOW.get());
             put(map, BROWN, Items.COCOA_BEANS);
             put(map, FIERY, Items.BLAZE_POWDER, Items.MAGMA_CREAM);
             flavours = map;
@@ -60,6 +61,13 @@ public class JellyRecipe extends VariantShapelessRecipe {
 
     @Override
     protected int variantOf(ItemStack ingredient) {
+        // Tags, so milk bottles and pumpkin slices from other mods colour the jelly too.
+        if (ingredient.is(ModTags.MILK_BOTTLES)) {
+            return WHITE;
+        }
+        if (ingredient.is(ModTags.PUMPKIN_SLICES)) {
+            return ORANGE;
+        }
         return flavours().getOrDefault(ingredient.getItem(), 0);
     }
 

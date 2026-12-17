@@ -2,6 +2,7 @@ package com.isensehostility.food_enhancements.init;
 
 import com.isensehostility.food_enhancements.item.ChorusFoodItem;
 import com.isensehostility.food_enhancements.item.ContainerFoodItem;
+import com.isensehostility.food_enhancements.item.MilkBottleItem;
 import net.blay09.mods.balm.api.DeferredObject;
 import net.blay09.mods.balm.api.item.BalmItems;
 import net.minecraft.world.effect.MobEffect;
@@ -219,7 +220,7 @@ public class ItemRegistry {
         MELON_JUICE = drink("melon_juice", food(3, 0.33F));
         GLISTERING_MELON_JUICE = drink("glistering_melon_juice", food(4, 0.25F)
                 .effect(effect(MobEffects.ABSORPTION, 400, 0), 0.7F));
-        MILK_BOTTLE = drink("milk_bottle", food(2, 0.5F));
+        MILK_BOTTLE = register("milk_bottle", () -> new MilkBottleItem(drinkProperties(food(2, 0.5F)), Items.GLASS_BOTTLE));
         CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
                 .effect(effect(MobEffects.HEAL, 1, 0), 1.0F)
                 .effect(effect(MobEffects.HEALTH_BOOST, 400, 0), 1.0F));
@@ -276,10 +277,14 @@ public class ItemRegistry {
     }
 
     private static DeferredObject<Item> drink(String name, FoodProperties.Builder food) {
-        return register(name, () -> new ContainerFoodItem(new Item.Properties()
+        return register(name, () -> new ContainerFoodItem(drinkProperties(food), Items.GLASS_BOTTLE, true));
+    }
+
+    private static Item.Properties drinkProperties(FoodProperties.Builder food) {
+        return new Item.Properties()
                 .food(food.alwaysEat().build())
                 .stacksTo(16)
-                .craftRemainder(Items.GLASS_BOTTLE), Items.GLASS_BOTTLE, true));
+                .craftRemainder(Items.GLASS_BOTTLE);
     }
 
     private static DeferredObject<Item> stick(String name, FoodProperties.Builder food) {

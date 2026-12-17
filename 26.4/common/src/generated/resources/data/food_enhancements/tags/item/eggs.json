@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:eggs"
+    },
+    {
+      "id": "#c:eggs",
+      "required": false
+    }
+  ]
+}

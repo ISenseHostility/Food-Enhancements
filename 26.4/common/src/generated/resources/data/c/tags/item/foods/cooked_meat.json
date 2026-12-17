@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "food_enhancements:cooked_spider_leg",
+    "food_enhancements:cooked_cave_spider_leg",
+    "food_enhancements:cooked_bat_wing",
+    "food_enhancements:cooked_squid_tentacle",
+    "food_enhancements:honey_roasted_chicken",
+    "food_enhancements:seasoned_pork"
+  ]
+}

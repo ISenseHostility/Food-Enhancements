@@ -1,0 +1,9 @@
+{
+  "values": [
+    "food_enhancements:pumpkin_slice",
+    {
+      "id": "farmersdelight:pumpkin_slice",
+      "required": false
+    }
+  ]
+}

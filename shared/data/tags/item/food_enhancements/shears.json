@@ -1,0 +1,28 @@
+{
+  "values": [
+    "minecraft:shears",
+    {
+      "id": "#c:tools/shear",
+      "required": false,
+      "$versions": [
+        "1.21.1",
+        "26.1",
+        "26.4"
+      ]
+    },
+    {
+      "id": "#c:shears",
+      "required": false,
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "#forge:shears",
+      "required": false,
+      "$versions": [
+        "1.20.1"
+      ]
+    }
+  ]
+}

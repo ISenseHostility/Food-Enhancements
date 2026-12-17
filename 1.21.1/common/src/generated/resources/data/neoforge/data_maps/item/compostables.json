@@ -1,0 +1,31 @@
+{
+  "values": {
+    "food_enhancements:green_apple": {
+      "chance": 0.65
+    },
+    "food_enhancements:pumpkin_slice": {
+      "chance": 0.5
+    },
+    "food_enhancements:grated_carrot": {
+      "chance": 0.5
+    },
+    "food_enhancements:cookie_crumbs": {
+      "chance": 0.5
+    },
+    "food_enhancements:toast": {
+      "chance": 0.85
+    },
+    "food_enhancements:roasted_pumpkin_seeds": {
+      "chance": 0.3
+    },
+    "food_enhancements:honeyed_wheat": {
+      "chance": 0.65
+    },
+    "food_enhancements:cooked_mushroom": {
+      "chance": 0.65
+    },
+    "food_enhancements:cake_slice": {
+      "chance": 0.85
+    }
+  }
+}

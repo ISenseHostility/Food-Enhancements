@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": "food_enhancements:marshmallow_on_a_stick",
+  "result": {
+    "id": "food_enhancements:smoldering_marshmallow"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

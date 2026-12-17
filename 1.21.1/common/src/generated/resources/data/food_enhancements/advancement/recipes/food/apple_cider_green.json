@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_green_apple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:green_apple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:apple_cider_green"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_green_apple"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:apple_cider_green"
+    ]
+  }
+}

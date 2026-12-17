@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:brown_mushroom"
+  },
+  "result": "food_enhancements:cooked_mushroom",
+  "experience": 0.35,
+  "cookingtime": 600
+}

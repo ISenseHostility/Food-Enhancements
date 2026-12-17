@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bowl_of_fish_bones": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:bowl_of_fish_bones"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "food_enhancements:fish_stock"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bowl_of_fish_bones"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:fish_stock"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$versions": [
+    "1.21.1",
+    "26.1",
+    "26.4"
+  ],
+  "values": [
+    "food_enhancements:fish_fillet"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:illager",
+      "$versions": [
+        "1.21.1",
+        "26.1",
+        "26.4"
+      ]
+    },
+    {
+      "id": "minecraft:evoker",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "minecraft:illusioner",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "minecraft:pillager",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "minecraft:vindicator",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "#minecraft:illager",
+      "required": false,
+      "$versions": [
+        "1.20.1"
+      ]
+    }
+  ]
+}

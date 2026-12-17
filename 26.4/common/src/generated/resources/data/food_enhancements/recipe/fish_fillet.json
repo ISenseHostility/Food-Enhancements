@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#food_enhancements:raw_fish"
+  ],
+  "result": {
+    "id": "food_enhancements:fish_fillet"
+  }
+}

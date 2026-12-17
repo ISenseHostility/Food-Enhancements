@@ -1,5 +1,8 @@
 {
   "itemGroup.food_enhancements.food_enhancements": "Food Enhancements",
+  "tooltip.food_enhancements.chance": "%s (%s%% chance)",
+  "tooltip.food_enhancements.teleports": "Teleports you randomly",
+  "tooltip.food_enhancements.clears_effects": "Clears all effects",
 
   "item.food_enhancements.boiled_egg": "Boiled Egg",
   "item.food_enhancements.fruit_bowl": "Fruit Bowl",

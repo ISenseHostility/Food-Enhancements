@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "food_enhancements:golden_berries"
+    },
+    {
+      "tag": "food_enhancements:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "food_enhancements:golden_berry_pie"
+  }
+}

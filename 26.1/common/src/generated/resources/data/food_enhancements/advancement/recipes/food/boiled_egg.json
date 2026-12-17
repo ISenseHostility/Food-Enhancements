@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_eggs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#food_enhancements:eggs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:boiled_egg"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_eggs"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:boiled_egg"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "food_enhancements:milk_bottle",
+    {
+      "id": "farmersdelight:milk_bottle",
+      "required": false
+    }
+  ]
+}

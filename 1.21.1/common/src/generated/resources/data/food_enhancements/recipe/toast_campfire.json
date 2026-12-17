@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:bread"
+  },
+  "result": {
+    "id": "food_enhancements:toast"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

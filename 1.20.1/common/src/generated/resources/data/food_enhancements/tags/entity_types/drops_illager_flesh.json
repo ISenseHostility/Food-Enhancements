@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:evoker"
+    },
+    {
+      "id": "minecraft:illusioner"
+    },
+    {
+      "id": "minecraft:pillager"
+    },
+    {
+      "id": "minecraft:vindicator"
+    },
+    {
+      "id": "#minecraft:illager",
+      "required": false
+    }
+  ]
+}

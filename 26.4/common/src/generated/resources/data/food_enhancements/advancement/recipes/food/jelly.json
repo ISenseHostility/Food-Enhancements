@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gelatin": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:gelatin"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_jelly_ingredients": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#food_enhancements:jelly_ingredients"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "food_enhancements:jelly"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_gelatin",
+      "has_jelly_ingredients"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:jelly"
+    ]
+  }
+}

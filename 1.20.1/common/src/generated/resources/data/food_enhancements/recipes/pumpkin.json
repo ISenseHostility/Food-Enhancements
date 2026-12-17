@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "xxx",
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "food_enhancements:pumpkin_slice"
+    }
+  },
+  "result": {
+    "item": "minecraft:pumpkin"
+  }
+}

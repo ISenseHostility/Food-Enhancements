@@ -3,6 +3,13 @@
   "pools": [
     {
       "rolls": 1,
+      "condition": {
+        "type": "minecraft:entity_properties",
+        "entity": "this",
+        "predicate": {
+          "minecraft:entity_type": "#food_enhancements:drops_illager_flesh"
+        }
+      },
       "entries": [
         {
           "type": "minecraft:item",

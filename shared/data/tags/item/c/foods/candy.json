@@ -1,0 +1,20 @@
+{
+  "$versions": [
+    "1.21.1",
+    "26.1",
+    "26.4"
+  ],
+  "values": [
+    "food_enhancements:caramel",
+    "food_enhancements:marshmallow",
+    "food_enhancements:burnt_marshmallow",
+    "food_enhancements:jelly",
+    "food_enhancements:caramel_apple",
+    "food_enhancements:caramel_melon",
+    "food_enhancements:caramel_chorus",
+    "food_enhancements:caramel_pumpkin",
+    "food_enhancements:caramel_chocolate",
+    "food_enhancements:caramel_glow_berries",
+    "food_enhancements:caramel_sweet_berries"
+  ]
+}
