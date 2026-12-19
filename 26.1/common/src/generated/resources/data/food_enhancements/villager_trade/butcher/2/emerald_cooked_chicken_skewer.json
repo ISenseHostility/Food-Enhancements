@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "count": 4,
+    "id": "food_enhancements:cooked_chicken_skewer"
+  },
+  "max_uses": 16,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 5
+}

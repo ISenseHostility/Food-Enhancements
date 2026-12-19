@@ -1,0 +1,20 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    "food_enhancements:fish_bones",
+    "#food_enhancements:cooked_fish_fillets",
+    "minecraft:kelp"
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "id": "food_enhancements:fish_soup"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

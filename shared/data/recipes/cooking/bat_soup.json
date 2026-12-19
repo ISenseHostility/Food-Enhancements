@@ -1,0 +1,23 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "$unlocked_by": [
+    "food_enhancements:bat_wing"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    "food_enhancements:bat_wing",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom"
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "id": "food_enhancements:bat_soup"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

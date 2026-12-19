@@ -1,13 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_pumpkin_slice": {
+    "has_pumpkin_slices": {
       "conditions": {
         "items": [
           {
-            "items": [
-              "food_enhancements:pumpkin_slice"
-            ]
+            "tag": "food_enhancements:pumpkin_slices"
           }
         ]
       },
@@ -23,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_pumpkin_slice"
+      "has_pumpkin_slices"
     ]
   ],
   "rewards": {

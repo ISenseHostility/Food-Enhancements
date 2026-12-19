@@ -1,0 +1,13 @@
+{
+  "values": [
+    "food_enhancements:cooked_fish_fillet",
+    {
+      "id": "farmersdelight:cooked_cod_slice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cooked_salmon_slice",
+      "required": false
+    }
+  ]
+}

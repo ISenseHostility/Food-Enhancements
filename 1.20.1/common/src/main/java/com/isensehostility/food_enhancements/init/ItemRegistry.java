@@ -41,6 +41,8 @@ public class ItemRegistry {
     public static DeferredObject<Item> COOKED_MUSHROOM;
     public static DeferredObject<Item> SQUID_TENTACLE;
     public static DeferredObject<Item> COOKED_SQUID_TENTACLE;
+    public static DeferredObject<Item> GLOW_SQUID_TENTACLE;
+    public static DeferredObject<Item> COOKED_GLOW_SQUID_TENTACLE;
     public static DeferredObject<Item> GELATIN;
     public static DeferredObject<Item> ILLAGER_FLESH;
     public static DeferredObject<Item> FISH_FILLET;
@@ -106,6 +108,7 @@ public class ItemRegistry {
     public static DeferredObject<Item> MIXED_GRILL_SKEWER;
     public static DeferredObject<Item> SEASONED_PORK_SKEWER;
     public static DeferredObject<Item> SQUID_TENTACLE_SKEWER;
+    public static DeferredObject<Item> GLOW_SQUID_TENTACLE_SKEWER;
     public static DeferredObject<Item> SPIDER_LEG_SKEWER;
     public static DeferredObject<Item> CAVE_SPIDER_LEG_SKEWER;
 
@@ -140,12 +143,17 @@ public class ItemRegistry {
         COOKED_CAVE_SPIDER_LEG = food("cooked_cave_spider_leg", food(5, 0.6F).meat());
         GOLDEN_BERRIES = food("golden_berries", food(2, 1.0F)
                 .effect(effect(MobEffects.DIG_SPEED, 200, 0), 1.0F));
-        CAKE_SLICE = food("cake_slice", food(2, 1.5F), 16);
+        // A cake cuts into 7 slices, one per bite of a placed cake, and each fills you up as much as a bite.
+        CAKE_SLICE = food("cake_slice", food(2, 0.1F), 16);
         COOKIE_CRUMBS = food("cookie_crumbs", food(1, 1.0F));
         COOKED_MUSHROOM = food("cooked_mushroom", food(2, 0.5F));
         SQUID_TENTACLE = food("squid_tentacle", food(3, 0.83F).meat()
                 .effect(effect(MobEffects.BLINDNESS, 100, 1), 1.0F));
         COOKED_SQUID_TENTACLE = food("cooked_squid_tentacle", food(6, 0.66F).meat());
+        GLOW_SQUID_TENTACLE = food("glow_squid_tentacle", food(3, 0.83F).meat()
+                .effect(effect(MobEffects.GLOWING, 200, 0), 1.0F));
+        COOKED_GLOW_SQUID_TENTACLE = food("cooked_glow_squid_tentacle", food(6, 0.66F).meat()
+                .effect(effect(MobEffects.NIGHT_VISION, 600, 0), 1.0F));
         GELATIN = food("gelatin", food(2, 0.5F));
         ILLAGER_FLESH = food("illager_flesh", food(4, 0.37F).meat()
                 .effect(effect(MobEffects.HUNGER, 300, 0), 0.7F));
@@ -193,7 +201,7 @@ public class ItemRegistry {
         BOWL_OF_WATER = bowl("bowl_of_water", new FoodProperties.Builder());
         FISH_SOUP = bowl("fish_soup", food(9, 0.8F));
         FISH_STOCK = bowl("fish_stock", food(2, 1.0F));
-        BAT_SOUP = bowl("bat_soup", food(8, 1.9F)
+        BAT_SOUP = bowl("bat_soup", food(8, 0.6F)
                 .effect(effect(MobEffects.CONFUSION, 200, 0), 0.3F)
                 .effect(effect(MobEffects.POISON, 200, 0), 0.1F));
         FIERY_STEW = bowl("fiery_stew", food(6, 1.2F)
@@ -242,11 +250,13 @@ public class ItemRegistry {
         COOKED_MUTTON_SKEWER = stick("cooked_mutton_skewer", food(7, 0.9F));
         STEAK_SKEWER = stick("steak_skewer", food(9, 0.9F));
         COOKED_RABBIT_SKEWER = stick("cooked_rabbit_skewer", food(7, 0.9F));
-        HONEY_ROASTED_CHICKEN_SKEWER = stick("honey_roasted_chicken_skewer", food(15, 0.9F)
+        HONEY_ROASTED_CHICKEN_SKEWER = stick("honey_roasted_chicken_skewer", food(11, 0.9F)
                 .effect(effect(MobEffects.HEALTH_BOOST, 600, 0), 1.0F));
         MIXED_GRILL_SKEWER = stick("mixed_grill_skewer", food(13, 0.9F));
         SEASONED_PORK_SKEWER = stick("seasoned_pork_skewer", food(11, 0.9F));
         SQUID_TENTACLE_SKEWER = stick("squid_tentacle_skewer", food(9, 0.83F));
+        GLOW_SQUID_TENTACLE_SKEWER = stick("glow_squid_tentacle_skewer", food(9, 0.83F)
+                .effect(effect(MobEffects.NIGHT_VISION, 1200, 0), 1.0F));
         SPIDER_LEG_SKEWER = stick("spider_leg_skewer", food(8, 0.6F));
         CAVE_SPIDER_LEG_SKEWER = stick("cave_spider_leg_skewer", food(8, 0.6F));
 

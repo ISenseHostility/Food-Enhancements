@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "food_enhancements:glow_squid_tentacle"
+  },
+  "result": {
+    "id": "food_enhancements:cooked_glow_squid_tentacle"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -7,6 +7,14 @@ repositories {
         }
     }
 
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup 'mezz.jei'
+        }
+    }
+
     exclusiveContent {
         forRepository {
             maven {

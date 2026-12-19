@@ -1,0 +1,21 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    "#food_enhancements:cooked_spider_legs",
+    "#food_enhancements:cooked_spider_legs",
+    "minecraft:spider_eye",
+    "minecraft:spider_eye"
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "id": "food_enhancements:spider_soup"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

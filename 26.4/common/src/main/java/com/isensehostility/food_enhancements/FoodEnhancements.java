@@ -3,6 +3,7 @@ package com.isensehostility.food_enhancements;
 import com.isensehostility.food_enhancements.client.FoodTooltips;
 import com.isensehostility.food_enhancements.init.ItemRegistry;
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
+import com.isensehostility.food_enhancements.item.FoodVariants;
 import net.blay09.mods.balm.core.BalmRegistrar;
 import net.blay09.mods.balm.platform.event.callback.ItemCallback;
 import net.blay09.mods.balm.platform.module.BalmModule;
@@ -49,7 +50,9 @@ public class FoodEnhancements implements BalmModule {
         registrar.scoped(Registries.CREATIVE_MODE_TAB, MOD_ID).register(MOD_ID, id -> tabBuilder.get()
                 .title(Component.translatable("itemGroup." + MOD_ID + "." + MOD_ID))
                 .icon(() -> new ItemStack(ItemRegistry.SQUID_TENTACLE.get()))
-                .displayItems((parameters, output) -> ItemRegistry.all().forEach(item -> output.accept(item.get())))
+                // Caramel Apples and Jelly are listed once per variant, so recipe viewers show every colour.
+                .displayItems((parameters, output) -> ItemRegistry.all().forEach(
+                        item -> output.acceptAll(FoodVariants.creativeTabStacks(item.get()))))
                 .build());
     }
 

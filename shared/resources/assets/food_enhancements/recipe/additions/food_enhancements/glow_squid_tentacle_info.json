@@ -1,0 +1,9 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:food_enhancements:glow_squid_tentacle"
+  ],
+  "text": [
+    "info.food_enhancements.glow_squid_tentacle"
+  ]
+}

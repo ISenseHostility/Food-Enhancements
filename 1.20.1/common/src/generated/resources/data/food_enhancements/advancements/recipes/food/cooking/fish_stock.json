@@ -1,0 +1,49 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fish_bones": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "food_enhancements:fish_bones"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:cooking/fish_stock"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fish_bones"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:cooking/fish_stock"
+    ]
+  },
+  "sends_telemetry_event": false
+}

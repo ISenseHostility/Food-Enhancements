@@ -38,6 +38,8 @@ dependencies {
     // The full Balm jar, as players install it. Balm's Gradle metadata points at a "slim" jar without the
     // libraries Balm bundles, and Forge refuses to start when those are missing.
     implementation "net.blay09.mods:balm-forge:${balm_version}@jar"
+    // The JEI plugin in the common code is compiled against JEI's API; JEI itself stays optional.
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
 }
 
 // Forge loads the mod from one folder in development, so classes and resources go to the same place.

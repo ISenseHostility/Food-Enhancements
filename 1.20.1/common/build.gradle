@@ -12,6 +12,8 @@ apply from: rootProject.file('repositories.gradle')
 
 dependencies {
     compileOnly("net.blay09.mods:balm-common:${balm_version}") { transitive = false }
+    // The JEI plugin in the common code is compiled against JEI's API; JEI itself stays optional.
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
 }
 
 // Textures, models, translations and the mod icon are the same for every Minecraft version,

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the mod's recipes, recipe advancements, tags and compost values for every LTS version.
+"""Writes the mod's recipes, recipe advancements, tags, compost values and villager trades for every LTS version.
 
 The sources live in shared/data/ and are written once, in Minecraft 26.1's recipe format. This script
 turns them into the files each Minecraft version reads and puts them in
 <version>/common/src/generated/resources/, which the common project adds to its resources. It also
 writes the list of compostable items as a Java class, which the loaders that register compost values
-in code read.
+in code read, and the same for villager trades on versions that don't load them from data.
 
 Run it after changing anything in shared/data/ and commit what it writes:
 
@@ -14,15 +14,21 @@ Run it after changing anything in shared/data/ and commit what it writes:
 
 Sources
 -------
-shared/data/recipes/<name>.json
+shared/data/recipes/<name>.json, or <folder>/<name>.json
     A recipe in 26.1's format: ingredients are "namespace:item", "#namespace:tag" or a list of items.
     Smoking and blasting times are given the way 26.2 and older count them (half a furnace's time).
+    Farmer's Delight's cooking pot ("farmersdelight:cooking") and cutting board ("farmersdelight:cutting")
+    recipes are written in the format Farmer's Delight uses on 26.1.
     Keys starting with "$" are for this script and are left out of the output:
       "$versions": [...]          only write it for these Minecraft versions
       "$recipe_elsewhere": [...]  versions whose recipe file is written by hand (in a loader project);
                                   only its advancement is generated there
       "$unlocked_by": [...]       the ingredients that unlock it in the recipe book, instead of the ones
                                   worked out from the recipe
+      "$requires_mods": [...]     only load it, and its advancement, when these mods are installed
+      "$unless_mods": [...]       only load it, and its advancement, when these mods are not installed
+    The last two are written as each loader's own load conditions, side by side in the same file:
+    Fabric, Forge and NeoForge each read theirs and ignore the others'.
 
 shared/data/tags/<registry>/<namespace>/<path>.json
     A tag ("item" or "entity_type" registry). A value can be a string or an object with "id" and
@@ -32,6 +38,11 @@ shared/data/tags/<registry>/<namespace>/<path>.json
 shared/data/compostables.json
     {"item name": chance}: the chance (0.3, 0.5, 0.65, 0.85 or 1.0, as in vanilla) that the item
     raises a composter's level.
+
+shared/data/villager_trade/<profession>/<level>/<name>.json
+    A villager trade in 26.1's format (wants, gives, max_uses, xp, reputation_discount). 26.1 and newer
+    read it as data and get it added to the vanilla minecraft:<profession>/level_<level> trade tag;
+    older versions get it as a Java class that the loaders register.
 """
 
 import argparse
@@ -59,6 +70,9 @@ VERSIONS = {
         'telemetry_flag': True,
         'fast_cooking_factor': 1,
         'neoforge_compostables': False,
+        'data_trades': False,           # trades are registered in code, not loaded from data
+        'legacy_conditions': True,      # Forge's "conditions" list; there's no NeoForge build
+        'nested_chance_results': False,  # Farmer's Delight cutting results: {"item": id, "count": n}
     },
     '1.21.1': {
         'plural_dirs': False,
@@ -70,6 +84,9 @@ VERSIONS = {
         'telemetry_flag': False,
         'fast_cooking_factor': 1,
         'neoforge_compostables': True,
+        'data_trades': False,
+        'legacy_conditions': False,     # Forge's "forge:condition" and NeoForge's "neoforge:conditions"
+        'nested_chance_results': True,  # {"item": {"id": id, "count": n}}
     },
     '26.1': {
         'plural_dirs': False,
@@ -81,6 +98,9 @@ VERSIONS = {
         'telemetry_flag': False,
         'fast_cooking_factor': 1,
         'neoforge_compostables': True,
+        'data_trades': True,
+        'legacy_conditions': False,     # Forge's "forge:condition" and NeoForge's "neoforge:conditions"
+        'nested_chance_results': True,  # {"item": {"id": id, "count": n}}
     },
     '26.4': {
         'plural_dirs': False,
@@ -95,6 +115,9 @@ VERSIONS = {
         'fast_cooking_factor': 2,
         # NeoForge's compostables data map is gone: compost values are an item component.
         'neoforge_compostables': False,
+        'data_trades': True,
+        'legacy_conditions': False,     # Forge's "forge:condition" and NeoForge's "neoforge:conditions"
+        'nested_chance_results': True,  # {"item": {"id": id, "count": n}}
     },
 }
 
@@ -110,7 +133,7 @@ COMMON_INGREDIENTS = {
 # Recipe results that aren't food, for the recipe book folder their advancement goes in.
 NOT_FOOD = {
     'food_enhancements:honeyed_wheat', 'food_enhancements:fish_bones', 'food_enhancements:bowl_of_fish_bones',
-    'minecraft:slime_ball', 'minecraft:pumpkin',
+    'minecraft:pumpkin',
 }
 
 COMPOST_CHANCES = (0.3, 0.5, 0.65, 0.85, 1.0)
@@ -141,7 +164,8 @@ def strip(data):
 
 
 def data_dir(out, version, kind):
-    plural = {'recipe': 'recipes', 'advancement': 'advancements', 'item': 'items', 'entity_type': 'entity_types'}
+    plural = {'recipe': 'recipes', 'advancement': 'advancements', 'item': 'items', 'entity_type': 'entity_types',
+              'villager_trade': 'villager_trades'}
     name = plural[kind] if VERSIONS[version]['plural_dirs'] else kind
     return out / version / 'common' / 'src' / 'generated' / 'resources' / 'data', name
 
@@ -156,17 +180,39 @@ def ingredient(spec, version):
     return {'tag': spec[1:]} if spec.startswith('#') else {'item': spec}
 
 
+def item_stack(stack, version):
+    converted = {VERSIONS[version]['result_key']: stack['id']}
+    if stack.get('count', 1) != 1:
+        converted['count'] = stack['count']
+    return converted
+
+
 def result(recipe, version):
     settings = VERSIONS[version]
     stack = recipe['result']
+    if recipe['type'] == 'farmersdelight:cutting':
+        # A list of results, each with an optional chance.
+        converted = []
+        for entry in stack:
+            if settings['nested_chance_results']:
+                converted_entry = {'item': item_stack(entry['item'], version)}
+            else:
+                converted_entry = item_stack(entry['item'], version)
+            if 'chance' in entry:
+                converted_entry['chance'] = entry['chance']
+            converted.append(converted_entry)
+        return converted
     if recipe['type'] in COOKING_TYPES and settings['cooking_result_string']:
         if stack.get('count', 1) != 1:
             raise ValueError(f'{version} cooking recipes can only make one item')
         return stack['id']
-    converted = {settings['result_key']: stack['id']}
-    if stack.get('count', 1) != 1:
-        converted['count'] = stack['count']
-    return converted
+    return item_stack(stack, version)
+
+
+def result_id(recipe):
+    """The item the recipe makes (the first one, for the cutting board)."""
+    stack = recipe['result']
+    return stack[0]['item']['id'] if isinstance(stack, list) else stack['id']
 
 
 def convert_recipe(recipe, version):
@@ -180,6 +226,12 @@ def convert_recipe(recipe, version):
             value = {symbol: ingredient(spec, version) for symbol, spec in value.items()}
         elif key == 'result':
             value = result(recipe, version)
+        elif key == 'container':
+            # The item a cooking pot meal is served in.
+            value = item_stack(value, version)
+        elif key == 'tool':
+            # The item a cutting board recipe is cut with.
+            value = ingredient(value, version)
         elif key == 'cookingtime' and recipe['type'] in FAST_COOKING_TYPES:
             value = value * VERSIONS[version]['fast_cooking_factor']
         converted[key] = value
@@ -219,6 +271,32 @@ def item_predicate(spec, version):
     return {'items': spec}
 
 
+def load_conditions(source, version):
+    """Each loader's conditions for loading a file that needs, or must not have, other mods."""
+    required = source.get('$requires_mods', [])
+    excluded = source.get('$unless_mods', [])
+    if not required and not excluded:
+        return {}
+    fabric, forge, neoforge = [], [], []
+    if required:
+        fabric.append({'condition': 'fabric:all_mods_loaded', 'values': required})
+        forge += [{'type': 'forge:mod_loaded', 'modid': mod} for mod in required]
+        neoforge += [{'type': 'neoforge:mod_loaded', 'modid': mod} for mod in required]
+    for mod in excluded:
+        fabric.append({'condition': 'fabric:not', 'value': {'condition': 'fabric:all_mods_loaded', 'values': [mod]}})
+        forge.append({'type': 'forge:not', 'value': {'type': 'forge:mod_loaded', 'modid': mod}})
+        neoforge.append({'type': 'neoforge:not', 'value': {'type': 'neoforge:mod_loaded', 'modid': mod}})
+    conditions = {'fabric:load_conditions': fabric}
+    if VERSIONS[version]['legacy_conditions']:
+        conditions['conditions'] = forge
+    else:
+        if len(forge) != 1:
+            raise ValueError('Forge takes a single condition: give one mod in $requires_mods or $unless_mods')
+        conditions['forge:condition'] = forge[0]
+        conditions['neoforge:conditions'] = neoforge
+    return conditions
+
+
 def advancement(recipe_id, recipe, version):
     settings = VERSIONS[version]
     criteria = {}
@@ -246,17 +324,19 @@ def write_recipes(out, version):
     data, recipes_dir = data_dir(out, version, 'recipe')
     _, advancements_dir = data_dir(out, version, 'advancement')
     count = 0
-    for path in sorted((SOURCE / 'recipes').glob('*.json')):
+    for path in sorted((SOURCE / 'recipes').rglob('*.json')):
         recipe = load(path)
         if not applies(recipe, version):
             continue
-        name = path.stem
-        recipe_id = f'{MOD_ID}:{name}'
+        relative = path.relative_to(SOURCE / 'recipes')
+        recipe_id = f'{MOD_ID}:{relative.with_suffix("").as_posix()}'
+        conditions = load_conditions(recipe, version)
         if version not in recipe.get('$recipe_elsewhere', []):
-            dump(data / MOD_ID / recipes_dir / path.name, convert_recipe(recipe, version))
+            dump(data / MOD_ID / recipes_dir / relative, conditions | convert_recipe(recipe, version))
             count += 1
-        folder = 'misc' if recipe['result']['id'] in NOT_FOOD else 'food'
-        dump(data / MOD_ID / advancements_dir / 'recipes' / folder / path.name, advancement(recipe_id, recipe, version))
+        folder = 'misc' if result_id(recipe) in NOT_FOOD else 'food'
+        dump(data / MOD_ID / advancements_dir / 'recipes' / folder / relative,
+             conditions | advancement(recipe_id, recipe, version))
     return count
 
 
@@ -316,20 +396,92 @@ public final class Compostables {{
     path.write_text(java, encoding='utf-8', newline='\n')
 
 
+# Villager trades
+
+def trades():
+    """(profession, level, name, trade) for every trade, in a stable order."""
+    found = []
+    for path in sorted((SOURCE / 'villager_trade').glob('*/*/*.json')):
+        profession, level = path.parent.parent.name, int(path.parent.name)
+        if not 1 <= level <= 5:
+            raise ValueError(f'{path}: villager levels go from 1 to 5')
+        found.append((profession, level, path.stem, load(path)))
+    return found
+
+
+def java_string(value):
+    return json.dumps(value)
+
+
+def write_trades(out, version):
+    found = trades()
+    if VERSIONS[version]['data_trades']:
+        data, _ = data_dir(out, version, 'item')
+        levels = {}
+        for profession, level, name, trade in found:
+            dump(data / MOD_ID / 'villager_trade' / profession / str(level) / f'{name}.json', trade)
+            levels.setdefault((profession, level), []).append(f'{MOD_ID}:{profession}/{level}/{name}')
+        for (profession, level), values in levels.items():
+            # The vanilla trade sets pick from these tags, so a trade in one can be offered at that level.
+            dump(data / 'minecraft' / 'tags' / 'villager_trade' / profession / f'level_{level}.json',
+                 {'replace': False, 'values': values})
+        return len(found)
+
+    entries = []
+    for profession, level, name, trade in found:
+        wants, gives = trade['wants'], trade['gives']
+        entries.append(
+            f'            new Trade({java_string(profession)}, {level}, '
+            f'{java_string(wants["id"])}, {wants.get("count", 1)}, {java_string(gives["id"])}, {gives.get("count", 1)}, '
+            f'{trade.get("max_uses", 4)}, {trade.get("xp", 1)}, {trade.get("reputation_discount", 0.0)}F)')
+    java = f'''// Written by tools/generate_data.py from shared/data/villager_trade/: change those files and run the script.
+package {JAVA_PACKAGE};
+
+import java.util.List;
+
+/** The trades the mod adds to villagers, which the loaders register. */
+public final class Trades {{
+
+    /**
+     * A villager of {{@code profession}} (a vanilla profession's name) at {{@code level}} (1 to 5) takes
+     * {{@code wantsCount}} of the item {{@code wants}} for {{@code givesCount}} of the item {{@code gives}}.
+     */
+    public record Trade(String profession, int level, String wants, int wantsCount, String gives, int givesCount,
+                        int maxUses, int xp, float priceMultiplier) {{
+    }}
+
+    public static final List<Trade> TRADES = List.of(
+{',\n'.join(entries)}
+    );
+
+    private Trades() {{
+    }}
+}}
+'''
+    path = out / version / 'common' / 'src' / 'main' / 'java' / Path(*JAVA_PACKAGE.split('.')) / 'Trades.java'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(java, encoding='utf-8', newline='\n')
+    return len(found)
+
+
 def generate(out):
     for version in VERSIONS:
         shutil.rmtree(out / version / 'common' / 'src' / 'generated', ignore_errors=True)
         recipes = write_recipes(out, version)
         tags = write_tags(out, version)
         write_compostables(out, version)
-        print(f'Minecraft {version}: {recipes} recipes, {tags} tags')
+        villager_trades = write_trades(out, version)
+        print(f'Minecraft {version}: {recipes} recipes, {tags} tags, {villager_trades} villager trades')
 
 
 def outputs(base, version):
     """Every file this script writes for one version, relative to the repository root."""
     generated = base / version / 'common' / 'src' / 'generated'
     files = {path.relative_to(base) for path in generated.rglob('*') if path.is_file()}
-    files.add(Path(version, 'common', 'src', 'main', 'java', *JAVA_PACKAGE.split('.'), 'Compostables.java'))
+    java = Path(version, 'common', 'src', 'main', 'java', *JAVA_PACKAGE.split('.'))
+    files.add(java / 'Compostables.java')
+    if not VERSIONS[version]['data_trades']:
+        files.add(java / 'Trades.java')
     return files
 
 

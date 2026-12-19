@@ -1,0 +1,18 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    "food_enhancements:fish_bones"
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "id": "food_enhancements:fish_stock"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

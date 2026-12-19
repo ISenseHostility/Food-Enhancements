@@ -1,0 +1,19 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    "minecraft:potato",
+    "minecraft:potato"
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "id": "food_enhancements:mashed_potatoes"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

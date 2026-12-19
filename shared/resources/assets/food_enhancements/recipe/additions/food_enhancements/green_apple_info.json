@@ -1,0 +1,9 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:food_enhancements:green_apple"
+  ],
+  "text": [
+    "info.food_enhancements.green_apple"
+  ]
+}

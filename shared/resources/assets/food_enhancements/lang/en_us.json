@@ -35,6 +35,8 @@
   "item.food_enhancements.cooked_mushroom": "Cooked Mushroom",
   "item.food_enhancements.squid_tentacle": "Squid Tentacle",
   "item.food_enhancements.cooked_squid_tentacle": "Cooked Squid Tentacle",
+  "item.food_enhancements.glow_squid_tentacle": "Glow Squid Tentacle",
+  "item.food_enhancements.cooked_glow_squid_tentacle": "Cooked Glow Squid Tentacle",
   "item.food_enhancements.mashed_potatoes": "Mashed Potatoes",
   "item.food_enhancements.spider_soup": "Spider Soup",
   "item.food_enhancements.gelatin": "Gelatin",
@@ -87,6 +89,15 @@
   "item.food_enhancements.mixed_grill_skewer": "Mixed Grill Skewer",
   "item.food_enhancements.seasoned_pork_skewer": "Seasoned Pork Skewer",
   "item.food_enhancements.squid_tentacle_skewer": "Squid Tentacle Skewer",
+  "item.food_enhancements.glow_squid_tentacle_skewer": "Glow Squid Tentacle Skewer",
   "item.food_enhancements.spider_leg_skewer": "Spider Leg Skewer",
-  "item.food_enhancements.cave_spider_leg_skewer": "Cave Spider Leg Skewer"
+  "item.food_enhancements.cave_spider_leg_skewer": "Cave Spider Leg Skewer",
+
+  "info.food_enhancements.spider_leg": "Dropped by spiders, up to 3 at a time. Looting drops more.",
+  "info.food_enhancements.cave_spider_leg": "Dropped by cave spiders, up to 2 at a time. Looting drops more.",
+  "info.food_enhancements.squid_tentacle": "Dropped by squid, up to 2 at a time. Looting drops more.",
+  "info.food_enhancements.glow_squid_tentacle": "Dropped by glow squid, up to 2 at a time. Looting drops more.",
+  "info.food_enhancements.bat_wing": "Sometimes dropped by bats. Looting drops more.",
+  "info.food_enhancements.illager_flesh": "Dropped by pillagers, vindicators, evokers, illusioners and illagers from other mods, up to 3 at a time. Looting drops more.",
+  "info.food_enhancements.green_apple": "Birch leaves drop it now and then, the way oak leaves drop apples; Fortune helps, shears and Silk Touch don't. Also found in village house chests and sold by farmers."
 }

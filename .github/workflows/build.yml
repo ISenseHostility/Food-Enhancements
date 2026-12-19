@@ -71,7 +71,8 @@ jobs:
         if: matrix.lts
         shell: bash
         # Fails on errors loading recipes, advancements, tags or loot tables, and on in-game
-        # checks of drops, composting, the shears recipe and tags. See tools/smoke_test_server.sh.
+        # checks of drops, chest loot, trades, composting, cooking, crafting and tags.
+        # See tools/smoke_test_server.sh.
         run: |
           failed=0
           for loader in fabric forge neoforge; do

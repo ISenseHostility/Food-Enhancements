@@ -1,0 +1,18 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "minecraft:cookie"
+  ],
+  "tool": "#food_enhancements:knives",
+  "result": [
+    {
+      "item": {
+        "id": "food_enhancements:cookie_crumbs",
+        "count": 2
+      }
+    }
+  ]
+}

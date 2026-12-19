@@ -1,0 +1,9 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:food_enhancements:bat_wing"
+  ],
+  "text": [
+    "info.food_enhancements.bat_wing"
+  ]
+}

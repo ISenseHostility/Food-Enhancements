@@ -1,0 +1,9 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:food_enhancements:spider_leg"
+  ],
+  "text": [
+    "info.food_enhancements.spider_leg"
+  ]
+}

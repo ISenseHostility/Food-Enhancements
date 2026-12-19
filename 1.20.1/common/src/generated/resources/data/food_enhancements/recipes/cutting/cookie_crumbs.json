@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "farmersdelight"
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "item": "minecraft:cookie"
+    }
+  ],
+  "tool": {
+    "tag": "food_enhancements:knives"
+  },
+  "result": [
+    {
+      "item": "food_enhancements:cookie_crumbs",
+      "count": 2
+    }
+  ]
+}

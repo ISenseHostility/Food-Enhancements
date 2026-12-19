@@ -6,7 +6,7 @@
     "xxx"
   ],
   "key": {
-    "x": "food_enhancements:pumpkin_slice"
+    "x": "#food_enhancements:pumpkin_slices"
   },
   "result": {
     "id": "minecraft:pumpkin"

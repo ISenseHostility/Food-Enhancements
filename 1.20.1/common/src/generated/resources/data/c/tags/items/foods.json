@@ -26,6 +26,7 @@
     "food_enhancements:mixed_grill_skewer",
     "food_enhancements:seasoned_pork_skewer",
     "food_enhancements:squid_tentacle_skewer",
+    "food_enhancements:glow_squid_tentacle_skewer",
     "food_enhancements:spider_leg_skewer",
     "food_enhancements:cave_spider_leg_skewer",
     {
@@ -90,6 +91,9 @@
     },
     {
       "id": "food_enhancements:cooked_squid_tentacle"
+    },
+    {
+      "id": "food_enhancements:cooked_glow_squid_tentacle"
     },
     {
       "id": "food_enhancements:creamy_honey_toast"
@@ -180,6 +184,9 @@
     },
     {
       "id": "food_enhancements:squid_tentacle"
+    },
+    {
+      "id": "food_enhancements:glow_squid_tentacle"
     },
     {
       "id": "food_enhancements:suspicious_substance"

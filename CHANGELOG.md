@@ -2,6 +2,33 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
 
+## 26.4.2 · 26.1.2 · 21.1.3 · 20.1.3
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4.
+
+### New
+
+- Glow squid drop glow squid tentacles, which cook like squid tentacles and go on a skewer. A raw one makes you glow for 10 seconds; cooked, it gives Night Vision for 30 seconds, and the skewer for a minute.
+- Village houses in plains, taiga, savanna, snowy and desert villages sometimes keep green apples or apple cider in their chests, on top of the usual loot.
+- Farmers and butchers sell some of the food. Apprentice farmers can sell 4 green apples and journeyman farmers 3 sweet berry pies; apprentice butchers can sell 4 chicken skewers and journeyman butchers 4 seasoned pork, each for an emerald.
+- Farmer's Delight support:
+  - Cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs.
+  - With Farmer's Delight installed, cooking an egg in a furnace, smoker or campfire gives its fried egg, and the boiled egg moves to the cooking pot, so the two mods no longer give two different results for the same egg.
+  - Farmer's Delight's recipes take the mod's milk bottles, eggs and fish fillets, and fish soup takes its cooked cod and salmon slices. On 1.20.1 this also works with Farmer's Delight Refabricated.
+  - These recipes are skipped when Farmer's Delight isn't installed. Each one carries Fabric's, Forge's and NeoForge's condition side by side, and each loader reads its own.
+- Recipe viewers:
+  - All 8 jelly colours and both caramel apples are listed on their own in the creative tab and in JEI, REI and EMI, and the jelly and caramel apple recipes show up for each of them.
+  - JEI and EMI have an information page for spider legs, cave spider legs, squid and glow squid tentacles, bat wings, illager flesh and green apples, saying where to find them.
+- Diet: the mob drops count as proteins and green apples as fruit.
+- Tough As Nails: the 13 drinks quench thirst, with values close to its own drinks: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty.
+
+### Changed
+
+- Bat soup gives 9.6 saturation, down from 30.4.
+- The honey roasted chicken skewer fills 5½ drumsticks with 19.8 saturation, down from 7½ and 27.0. It still gives Health Boost.
+- A cake cuts into 7 slices of 1 drumstick and 0.4 saturation, one for each bite of a placed cake. It used to give 9 slices with 6.0 saturation each.
+- A suspicious substance no longer crafts into slime balls. Bones made it an endless source of slime.
+
 ## 26.4.1 · 26.1.1 · 21.1.2 · 20.1.2
 
 Minecraft **1.20.1**, **1.21.1**, **26.1** and **26.4** are now the mod's long-term support (LTS) versions: they get new features and fixes from now on. 26.2 and 26.3 stay on 26.2.0 and 26.3.0.

@@ -10,6 +10,8 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     implementation("net.blay09.mods:balm-fabric:${balm_version}") { transitive = false }
+    // The JEI plugin in the common code is compiled against JEI's API; JEI itself stays optional.
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
 }
 
 apply from: rootProject.file('repositories.gradle')

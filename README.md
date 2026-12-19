@@ -29,14 +29,15 @@
 <img src="branding/headers/features.png" alt="Features" width="100%">
 
 - **🍲 A full menu:** soups, stews, salads, skewers, pies, juices, ciders, wines, caramel treats, jelly, toast and more, each with its own pixel-art texture.
-- **🕷️ Mob drops worth keeping:** spiders, cave spiders, squid, bats and illagers drop ingredients that turn into proper meals once cooked.
+- **🕷️ Mob drops worth keeping:** spiders, cave spiders, squid, glow squid, bats and illagers drop ingredients that turn into proper meals once cooked.
 - **🍏 Green apples:** birch leaves now drop green apples now and then, just like oak leaves drop red ones.
+- **🏘️ Villages stock up:** village houses keep green apples and apple cider in their chests, farmers sell green apples and sweet berry pies, and butchers sell chicken skewers and seasoned pork.
 - **🍬 Treats that change with the recipe:** a caramel apple shows which apple is under the coat, and jelly takes on the colour of its flavour.
 - **🔥 Every cooking block matters:** a smoker fries an egg while a furnace boils it, a campfire toasts a marshmallow while a furnace burns it, and a blast furnace strips fish down to the bones.
 - **🥣 You keep your dishes:** bowls, glass bottles and sticks come back when you finish eating, and drinks can be had even when you're full.
-- **♻️ Handy extras:** turn green apples into golden apples, nine pumpkin slices back into a pumpkin and a suspicious substance into slime balls, drink a milk bottle to clear your effects, and compost the scraps.
+- **♻️ Handy extras:** turn green apples into golden apples and nine pumpkin slices back into a pumpkin, drink a milk bottle to clear your effects, and compost the scraps.
 - **🔎 Know what you're eating:** a food's tooltip lists the effects it gives, how long they last and the chance of getting them.
-- **🤝 Plays nicely:** new drops are added to loot tables instead of replacing them, so datapacks and other mods keep their changes, and the food is in the common tags other mods read.
+- **🤝 Plays nicely:** new drops are added to loot tables instead of replacing them, so datapacks and other mods keep their changes, and the food is in the common tags other mods read. Farmer's Delight gets cooking pot and cutting board recipes, recipe viewers list every colour and say where drops come from, and Diet and Tough As Nails know the food and drinks.
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and 26.1 to 26.4 (no Forge on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm). 1.20.1, 1.21.1, 26.1 and 26.4 are long-term support versions.
 
 <a name="the-menu"></a>
@@ -56,7 +57,7 @@ Served in a bowl, and you get the bowl back.
 | <img src="branding/items/pumpkin_soup.png" alt="" width="32" height="32"> **Pumpkin Soup** | 2½ | 12.0 | – | Pumpkin Slice + Roasted Pumpkin Seeds + Bowl |
 | <img src="branding/items/fish_soup.png" alt="" width="32" height="32"> **Fish Soup** | 4½ | 14.4 | – | Fish Stock + Cooked Fish Fillet + Kelp |
 | <img src="branding/items/spider_soup.png" alt="" width="32" height="32"> **Spider Soup** | 5½ | 22.0 | Hunger (0:15)<br>Weakness (0:10), 20% chance | 2× any cooked spider leg + 2× Spider Eye + Bowl |
-| <img src="branding/items/bat_soup.png" alt="" width="32" height="32"> **Bat Soup** | 4 | 30.4 | Nausea (0:10), 30% chance<br>Poison (0:10), 10% chance | Mushroom Stew + Bat Wing |
+| <img src="branding/items/bat_soup.png" alt="" width="32" height="32"> **Bat Soup** | 4 | 9.6 | Nausea (0:10), 30% chance<br>Poison (0:10), 10% chance | Mushroom Stew + Bat Wing |
 | <img src="branding/items/fiery_stew.png" alt="" width="32" height="32"> **Fiery Stew** | 3 | 14.4 | Fire Resistance (1:00), 70% chance | Bowl + Magma Cream + Blaze Powder + Nether Wart |
 | <img src="branding/items/fish_stock.png" alt="" width="32" height="32"> **Fish Stock** | 1 | 4.0 | – | Cook Bowl of Fish Bones (Furnace, Smoker) |
 | <img src="branding/items/mashed_potatoes.png" alt="" width="32" height="32"> **Mashed Potatoes** | 4½ | 22.0 | – | 2× Baked Potato + Bowl |
@@ -92,7 +93,7 @@ Bottled, so you get the glass bottle back, and you can drink them even when you 
 </details>
 
 <details>
-<summary><b>🍢 Skewers & sticks</b> (14 items)</summary>
+<summary><b>🍢 Skewers & sticks</b> (15 items)</summary>
 
 Two pieces of meat on a stick fill you up for longer, and the stick comes back.
 
@@ -103,10 +104,11 @@ Two pieces of meat on a stick fill you up for longer, and the stick comes back.
 | <img src="branding/items/cooked_porkchop_skewer.png" alt="" width="32" height="32"> **Pork Skewer** | 4½ | 16.2 | – | 2× Cooked Porkchop + Stick |
 | <img src="branding/items/cooked_mutton_skewer.png" alt="" width="32" height="32"> **Mutton Skewer** | 3½ | 12.6 | – | 2× Cooked Mutton + Stick |
 | <img src="branding/items/cooked_rabbit_skewer.png" alt="" width="32" height="32"> **Rabbit Skewer** | 3½ | 12.6 | – | 2× Cooked Rabbit + Stick |
-| <img src="branding/items/honey_roasted_chicken_skewer.png" alt="" width="32" height="32"> **Honey Roasted Chicken Skewer** | 7½ | 27.0 | Health Boost (0:30) | 2× Honey Roasted Chicken + Stick |
+| <img src="branding/items/honey_roasted_chicken_skewer.png" alt="" width="32" height="32"> **Honey Roasted Chicken Skewer** | 5½ | 19.8 | Health Boost (0:30) | 2× Honey Roasted Chicken + Stick |
 | <img src="branding/items/seasoned_pork_skewer.png" alt="" width="32" height="32"> **Seasoned Pork Skewer** | 5½ | 19.8 | – | 2× Seasoned Pork + Stick |
 | <img src="branding/items/mixed_grill_skewer.png" alt="" width="32" height="32"> **Mixed Grill Skewer** | 6½ | 23.4 | – | Cooked Mutton + Honey Roasted Chicken + Stick |
 | <img src="branding/items/squid_tentacle_skewer.png" alt="" width="32" height="32"> **Squid Tentacle Skewer** | 4½ | 14.9 | – | 2× Cooked Squid Tentacle + Stick |
+| <img src="branding/items/glow_squid_tentacle_skewer.png" alt="" width="32" height="32"> **Glow Squid Tentacle Skewer** | 4½ | 14.9 | Night Vision (1:00) | 2× Cooked Glow Squid Tentacle + Stick |
 | <img src="branding/items/spider_leg_skewer.png" alt="" width="32" height="32"> **Spider Leg Skewer** | 4 | 9.6 | – | 2× Cooked Spider Leg + Stick |
 | <img src="branding/items/cave_spider_leg_skewer.png" alt="" width="32" height="32"> **Cave Spider Leg Skewer** | 4 | 9.6 | – | 2× Cooked Cave Spider Leg + Stick |
 | <img src="branding/items/marshmallow_on_a_stick.png" alt="" width="32" height="32"> **Marshmallow on a Stick** | 1½ | 8.0 | – | Marshmallow + Stick |
@@ -137,13 +139,13 @@ Caramel, jelly, pies and other treats.
 | <img src="branding/items/glow_berry_pie.png" alt="" width="32" height="32"> **Glow Berry Pie** | 3½ | 14.8 | Glowing (0:30) | Glow Berries + Egg + Sugar |
 | <img src="branding/items/golden_berry_pie.png" alt="" width="32" height="32"> **Golden Berry Pie** | 3½ | 14.8 | Absorption II (0:30) | Golden Berries + Egg + Sugar |
 | <img src="branding/items/golden_berries.png" alt="" width="32" height="32"> **Golden Berries** | 1 | 4.0 | Haste (0:10) | 8× Gold Nugget + Sweet Berries |
-| <img src="branding/items/cake_slice.png" alt="" width="32" height="32"> **Cake Slice** | 1 | 6.0 | – | Cake → 9 |
+| <img src="branding/items/cake_slice.png" alt="" width="32" height="32"> **Cake Slice** | 1 | 0.4 | – | Cake → 7, one per bite of a placed cake |
 | <img src="branding/items/cookie_crumbs.png" alt="" width="32" height="32"> **Cookie Crumbs** | ½ | 2.0 | – | Cookie → 2 |
 
 </details>
 
 <details>
-<summary><b>🍳 Snacks & mains</b> (19 items)</summary>
+<summary><b>🍳 Snacks & mains</b> (20 items)</summary>
 
 Breakfast, roasts and everything that comes out of the furnace.
 
@@ -153,18 +155,19 @@ Breakfast, roasts and everything that comes out of the furnace.
 | <img src="branding/items/honey_toast.png" alt="" width="32" height="32"> **Honey Toast** | 4 | 16.0 | – | Toast + Honey Bottle |
 | <img src="branding/items/creamy_honey_toast.png" alt="" width="32" height="32"> **Creamy Honey Toast** | 4½ | 18.0 | – | Cook Milk and Honey Bread (Furnace, Smoker) |
 | <img src="branding/items/milk_and_honey_bread.png" alt="" width="32" height="32"> **Milk and Honey Bread** | 3½ | 16.9 | – | Milk Bucket + 3× Honeyed Wheat |
-| <img src="branding/items/fried_egg.png" alt="" width="32" height="32"> **Fried Egg** | 2 | 10.0 | – | Cook Egg (Smoker) |
-| <img src="branding/items/boiled_egg.png" alt="" width="32" height="32"> **Boiled Egg** | 1½ | 8.0 | – | Cook Egg (Furnace) |
+| <img src="branding/items/fried_egg.png" alt="" width="32" height="32"> **Fried Egg** | 2 | 10.0 | – | Cook Egg (Smoker); with Farmer's Delight installed, cooking an egg gives its fried egg instead |
+| <img src="branding/items/boiled_egg.png" alt="" width="32" height="32"> **Boiled Egg** | 1½ | 8.0 | – | Cook Egg (Furnace); Egg in a cooking pot with Farmer's Delight |
 | <img src="branding/items/honey_roasted_chicken.png" alt="" width="32" height="32"> **Honey Roasted Chicken** | 5 | 26.0 | – | Honey Bottle + Cooked Chicken + Spruce Leaves |
 | <img src="branding/items/seasoned_pork.png" alt="" width="32" height="32"> **Seasoned Pork** | 4½ | 21.6 | – | Oak Leaves + Cooked Porkchop + Birch Leaves |
 | <img src="branding/items/cooked_fish_fillet.png" alt="" width="32" height="32"> **Cooked Fish Fillet** | 3 | 7.9 | – | Cook Fish Fillet (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_spider_leg.png" alt="" width="32" height="32"> **Cooked Spider Leg** | 2½ | 6.0 | – | Cook Spider Leg (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_cave_spider_leg.png" alt="" width="32" height="32"> **Cooked Cave Spider Leg** | 2½ | 6.0 | – | Cook Cave Spider Leg (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_squid_tentacle.png" alt="" width="32" height="32"> **Cooked Squid Tentacle** | 3 | 7.9 | – | Cook Squid Tentacle (Furnace, Smoker, Campfire) |
+| <img src="branding/items/cooked_glow_squid_tentacle.png" alt="" width="32" height="32"> **Cooked Glow Squid Tentacle** | 3 | 7.9 | Night Vision (0:30) | Cook Glow Squid Tentacle (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_bat_wing.png" alt="" width="32" height="32"> **Cooked Bat Wing** | 2½ | 6.0 | Nausea (0:10), 30% chance | Cook Bat Wing (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_mushroom.png" alt="" width="32" height="32"> **Cooked Mushroom** | 1 | 2.0 | – | Cook Brown Mushroom (Furnace, Smoker, Campfire) |
 | <img src="branding/items/roasted_pumpkin_seeds.png" alt="" width="32" height="32"> **Roasted Pumpkin Seeds** | 1 | 2.0 | – | Cook Pumpkin Seeds (Furnace, Smoker, Campfire) |
-| <img src="branding/items/green_apple.png" alt="" width="32" height="32"> **Green Apple** | 2 | 8.0 | – | Rare drop from birch leaves (more with Fortune) |
+| <img src="branding/items/green_apple.png" alt="" width="32" height="32"> **Green Apple** | 2 | 8.0 | – | Rare drop from birch leaves (more with Fortune), village house chests, farmers |
 | <img src="branding/items/pumpkin_slice.png" alt="" width="32" height="32"> **Pumpkin Slice** | 1 | 2.0 | – | Pumpkin + Shears → 9 (the shears lose 1 durability) |
 | <img src="branding/items/grated_carrot.png" alt="" width="32" height="32"> **Grated Carrot** | 1 | 2.0 | – | Carrot → 2 |
 | <img src="branding/items/grated_golden_carrot.png" alt="" width="32" height="32"> **Grated Golden Carrot** | 1½ | 3.0 | Night Vision (0:20) | Golden Carrot → 2 |
@@ -172,7 +175,7 @@ Breakfast, roasts and everything that comes out of the furnace.
 </details>
 
 <details>
-<summary><b>🥩 Raw ingredients</b> (10 items)</summary>
+<summary><b>🥩 Raw ingredients</b> (11 items)</summary>
 
 Edible in a pinch, but much better cooked or crafted into something.
 
@@ -181,6 +184,7 @@ Edible in a pinch, but much better cooked or crafted into something.
 | <img src="branding/items/spider_leg.png" alt="" width="32" height="32"> **Spider Leg** | 1 | 1.0 | Poison (0:10) | Dropped by spiders |
 | <img src="branding/items/cave_spider_leg.png" alt="" width="32" height="32"> **Cave Spider Leg** | 1 | 1.0 | Poison II (0:10)<br>Nausea (0:20) | Dropped by cave spiders |
 | <img src="branding/items/squid_tentacle.png" alt="" width="32" height="32"> **Squid Tentacle** | 1½ | 5.0 | Blindness II (0:05) | Dropped by squid |
+| <img src="branding/items/glow_squid_tentacle.png" alt="" width="32" height="32"> **Glow Squid Tentacle** | 1½ | 5.0 | Glowing (0:10) | Dropped by glow squid |
 | <img src="branding/items/bat_wing.png" alt="" width="32" height="32"> **Bat Wing** | 1 | 1.0 | Nausea (0:10), 70% chance<br>Poison (0:10), 40% chance | Dropped by bats |
 | <img src="branding/items/illager_flesh.png" alt="" width="32" height="32"> **Illager Flesh** | 2 | 3.0 | Hunger (0:15), 70% chance | Dropped by pillagers, vindicators, evokers, illusioners and illagers from other mods |
 | <img src="branding/items/fish_fillet.png" alt="" width="32" height="32"> **Fish Fillet** | 1 | 2.0 | – | raw cod or salmon |
@@ -201,11 +205,22 @@ A few ingredients come from the world rather than the crafting table:
 | <img src="branding/items/spider_leg.png" alt="" width="24" height="24"> Spider | 0–3 Spider Legs | Looting adds up to one more per level |
 | <img src="branding/items/cave_spider_leg.png" alt="" width="24" height="24"> Cave spider | 0–2 Cave Spider Legs | Looting adds up to one more per level |
 | <img src="branding/items/squid_tentacle.png" alt="" width="24" height="24"> Squid | 0–2 Squid Tentacles | Looting adds up to one more per level |
+| <img src="branding/items/glow_squid_tentacle.png" alt="" width="24" height="24"> Glow squid | 0–2 Glow Squid Tentacles | Looting adds up to one more per level |
 | <img src="branding/items/bat_wing.png" alt="" width="24" height="24"> Bat | 0–1 Bat Wing | Looting adds up to one more per level |
 | <img src="branding/items/illager_flesh.png" alt="" width="24" height="24"> Pillager, vindicator, evoker, illusioner and illagers from other mods | 0–3 Illager Flesh | Looting adds up to one more per level |
 | <img src="branding/items/green_apple.png" alt="" width="24" height="24"> Birch leaves | Green Apple | Same odds as apples from oak leaves (½%, more with Fortune). Shears and Silk Touch give you the leaves instead |
+| <img src="branding/items/apple_cider.png" alt="" width="24" height="24"> Village house chests | 1–3 Green Apples or 1–2 Apple Cider | In plains, taiga, savanna, snowy and desert villages, on top of the chest's usual loot |
 
 These drops are added on top of the mob's normal loot, so spiders still drop string and spider eyes.
+
+Villagers sell some of the food too. Like vanilla trades, each one is offered by some villagers of that level and not others:
+
+| Villager | Level | Sells | For |
+| --- | --- | --- | --- |
+| Farmer | Apprentice (2) | 4 Green Apples | 1 Emerald |
+| Farmer | Journeyman (3) | 3 Sweet Berry Pies | 1 Emerald |
+| Butcher | Apprentice (2) | 4 Chicken Skewers | 1 Emerald |
+| Butcher | Journeyman (3) | 4 Seasoned Pork | 1 Emerald |
 
 <a name="recipes"></a>
 <img src="branding/headers/recipes.png" alt="Recipes" width="100%">
@@ -241,7 +256,6 @@ These drops are added on top of the mob's normal loot, so spiders still drop str
 | --- | --- |
 | Green Apple surrounded by 8 Gold Ingots | Golden Apple |
 | 9 Pumpkin Slices | Pumpkin |
-| Suspicious Substance | 2 Slime Balls |
 
 All recipes are ordinary data files under `data/food_enhancements`, so a datapack can change any of them. The flavours jelly accepts come from the `food_enhancements:jelly_ingredients` item tag.
 
@@ -258,7 +272,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
-**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes from 26.4.1, 26.1.1, 21.1.2 and 20.1.2: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, and milk bottles, composting, the tooltips and the tags below are as they were.
+**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, village loot or trades, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Bat soup, the honey roasted chicken skewer and cake slices keep their old values there, and a suspicious substance still crafts into slime balls.
 
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes and drops, so it's safe to add to an existing world.
 
@@ -268,11 +282,14 @@ For multiplayer, install it on the server and on every client. The mod only adds
 - **Loot:** the new mob and leaf drops are added through each loader's loot table event, on top of whatever is already there, including tables that a datapack or another mod replaces.
 - **Wolves:** the meaty foods count as meat, so you can feed them to your dog.
 - **Common tags:** the food is in the `c:` tags other mods read, such as `c:foods/raw_meat`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/golden` and `c:drinks/milk` (`c:foods` and the `forge:` food tags on 1.20.1).
-- **Ingredients from other mods:** recipes take eggs, milk bottles and pumpkin slices from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices` and `shears` item tags.
+- **Ingredients from other mods:** recipes take eggs, milk bottles, pumpkin slices and cooked fish fillets from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices`, `cooked_fish_fillets` and `shears` item tags.
+- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg comes from the cooking pot, so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, and its cooked cod and salmon slices go into fish soup. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
 - **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
 - **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
 - **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms and cake slices.
-- **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Each one unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
+- **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly colour and both caramel apples are listed on their own, and the jelly and caramel apple recipes show up for each of them. JEI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
+- **Diet:** the mob drops are in `diet:proteins` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
+- **Tough As Nails:** the 13 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water.
 - **Datapacks:** every recipe, loot table and tag can be overridden with a datapack.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Food-Enhancements/issues).
@@ -281,7 +298,7 @@ Found a mod that doesn't get along? Please [open an issue](https://github.com/IS
 <img src="branding/headers/faq.png" alt="FAQ" width="100%">
 
 **Where do I get green apples?**
-From birch leaves, the same way red apples come from oak leaves. Break the leaves by hand or with a tool (shears and Silk Touch give you the leaves instead); Fortune helps.
+From birch leaves, the same way red apples come from oak leaves. Break the leaves by hand or with a tool (shears and Silk Touch give you the leaves instead); Fortune helps. Village house chests sometimes hold a few, and some farmers sell them.
 
 **Why can't I eat my bowl of water?**
 You can, it just doesn't fill you up. It's an ingredient for fish stock.
@@ -314,7 +331,7 @@ The recipes, recipe advancements, tags and compost values of the LTS versions ar
 python3 tools/generate_data.py
 ```
 
-`tools/smoke_test_server.sh 26.4 neoforge` (any LTS version and loader) starts a server with the mod and fails if it logs an error loading recipes, advancements, tags or loot tables, or if an in-game check of the drops, composting, the shears recipe or the tags fails. The build workflow runs both checks on every push.
+`tools/smoke_test_server.sh 26.4 neoforge` (any LTS version and loader) starts a server with the mod and fails if it logs an error loading recipes, advancements, tags or loot tables, or if an in-game check of the drops, chest loot, trades, composting, cooking, crafting or tags fails. The build workflow runs both checks on every push.
 
 **Project layout**
 

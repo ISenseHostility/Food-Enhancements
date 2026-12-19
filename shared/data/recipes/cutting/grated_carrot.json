@@ -1,0 +1,18 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "minecraft:carrot"
+  ],
+  "tool": "#food_enhancements:knives",
+  "result": [
+    {
+      "item": {
+        "id": "food_enhancements:grated_carrot",
+        "count": 2
+      }
+    }
+  ]
+}

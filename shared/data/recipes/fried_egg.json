@@ -1,4 +1,7 @@
 {
+  "$unless_mods": [
+    "farmersdelight"
+  ],
   "type": "minecraft:smoking",
   "category": "food",
   "ingredient": "#food_enhancements:eggs",

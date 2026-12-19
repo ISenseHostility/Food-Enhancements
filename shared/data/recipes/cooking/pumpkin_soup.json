@@ -1,0 +1,19 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    "#food_enhancements:pumpkin_slices",
+    "food_enhancements:roasted_pumpkin_seeds"
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "id": "food_enhancements:pumpkin_soup"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

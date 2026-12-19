@@ -20,12 +20,18 @@ import static com.isensehostility.food_enhancements.FoodEnhancements.id;
  */
 public final class LootInjections {
 
-    private static final Map<ResourceLocation, ResourceLocation> INJECTIONS = Map.of(
-            new ResourceLocation("entities/spider"), id("inject/entities/spider"),
-            new ResourceLocation("entities/cave_spider"), id("inject/entities/cave_spider"),
-            new ResourceLocation("entities/squid"), id("inject/entities/squid"),
-            new ResourceLocation("entities/bat"), id("inject/entities/bat"),
-            new ResourceLocation("blocks/birch_leaves"), id("inject/blocks/birch_leaves")
+    private static final Map<ResourceLocation, ResourceLocation> INJECTIONS = Map.ofEntries(
+            Map.entry(new ResourceLocation("entities/spider"), id("inject/entities/spider")),
+            Map.entry(new ResourceLocation("entities/cave_spider"), id("inject/entities/cave_spider")),
+            Map.entry(new ResourceLocation("entities/squid"), id("inject/entities/squid")),
+            Map.entry(new ResourceLocation("entities/glow_squid"), id("inject/entities/glow_squid")),
+            Map.entry(new ResourceLocation("entities/bat"), id("inject/entities/bat")),
+            Map.entry(new ResourceLocation("blocks/birch_leaves"), id("inject/blocks/birch_leaves")),
+            Map.entry(new ResourceLocation("chests/village/village_plains_house"), id("inject/chests/village_house")),
+            Map.entry(new ResourceLocation("chests/village/village_taiga_house"), id("inject/chests/village_house")),
+            Map.entry(new ResourceLocation("chests/village/village_savanna_house"), id("inject/chests/village_house")),
+            Map.entry(new ResourceLocation("chests/village/village_snowy_house"), id("inject/chests/village_house")),
+            Map.entry(new ResourceLocation("chests/village/village_desert_house"), id("inject/chests/village_house"))
     );
 
     /**

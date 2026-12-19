@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  y",
+    " y ",
+    "x  "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:stick"
+    },
+    "y": {
+      "item": "food_enhancements:cooked_glow_squid_tentacle"
+    }
+  },
+  "result": {
+    "id": "food_enhancements:glow_squid_tentacle_skewer"
+  }
+}

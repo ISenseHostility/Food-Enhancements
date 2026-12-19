@@ -1,0 +1,15 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "misc",
+  "ingredients": [
+    "#food_enhancements:eggs"
+  ],
+  "result": {
+    "id": "food_enhancements:boiled_egg"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

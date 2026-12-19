@@ -18,6 +18,9 @@
   "entrypoints": {
     "main": [
       "${group}.${mod_id}.fabric.FabricFoodEnhancements"
+    ],
+    "jei_mod_plugin": [
+      "${group}.${mod_id}.compat.FoodEnhancementsJeiPlugin"
     ]
   },
   "depends": {

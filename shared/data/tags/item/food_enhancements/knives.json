@@ -1,0 +1,27 @@
+{
+  "values": [
+    {
+      "id": "#forge:tools/knives",
+      "required": false,
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "#c:tools/knives",
+      "required": false,
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "#c:tools/knife",
+      "required": false,
+      "$versions": [
+        "1.21.1",
+        "26.1",
+        "26.4"
+      ]
+    }
+  ]
+}

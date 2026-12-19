@@ -11,11 +11,11 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_cooked_fish_fillet": {
+    "has_cooked_fish_fillets": {
       "conditions": {
         "items": [
           {
-            "items": "food_enhancements:cooked_fish_fillet"
+            "items": "#food_enhancements:cooked_fish_fillets"
           }
         ]
       },
@@ -42,7 +42,7 @@
     [
       "has_the_recipe",
       "has_fish_stock",
-      "has_cooked_fish_fillet",
+      "has_cooked_fish_fillets",
       "has_kelp"
     ]
   ],

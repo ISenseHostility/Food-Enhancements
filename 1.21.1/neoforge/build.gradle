@@ -29,4 +29,6 @@ apply from: rootProject.file('repositories.gradle')
 
 dependencies {
     implementation("net.blay09.mods:balm-neoforge:${balm_version}") { transitive = false }
+    // The JEI plugin in the common code is compiled against JEI's API; JEI itself stays optional.
+    compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
 }

@@ -1,8 +1,15 @@
 package com.isensehostility.food_enhancements.item;
 
+import com.isensehostility.food_enhancements.init.ItemRegistry;
+import com.isensehostility.food_enhancements.recipe.CaramelAppleRecipe;
+import com.isensehostility.food_enhancements.recipe.JellyRecipe;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Reads and writes the cosmetic variant stored on Caramel Apples and Jelly.
@@ -32,5 +39,30 @@ public final class FoodVariants {
                 tag.putInt(key, value);
             }
         });
+    }
+
+    /**
+     * The stacks the creative tab lists for an item: one for each variant of a Caramel Apple or Jelly,
+     * so recipe viewers that read the tab (JEI, REI and EMI) show every colour, and the item itself for
+     * everything else.
+     */
+    public static List<ItemStack> creativeTabStacks(Item item) {
+        if (item == ItemRegistry.CARAMEL_APPLE.value()) {
+            return variants(item, APPLE_TYPE, CaramelAppleRecipe.GREEN);
+        }
+        if (item == ItemRegistry.JELLY.value()) {
+            return variants(item, JELLY_TYPE, JellyRecipe.FIERY);
+        }
+        return List.of(new ItemStack(item));
+    }
+
+    private static List<ItemStack> variants(Item item, String key, int last) {
+        List<ItemStack> stacks = new ArrayList<>();
+        for (int variant = 1; variant <= last; variant++) {
+            ItemStack stack = new ItemStack(item);
+            set(stack, key, variant);
+            stacks.add(stack);
+        }
+        return stacks;
     }
 }

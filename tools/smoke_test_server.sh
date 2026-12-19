@@ -8,10 +8,17 @@
 # The data pack checks that:
 #   - illagers (pillager, illusioner) drop illager flesh and other mobs don't, and the other mob
 #     drops the mod adds (loot rolled as if each mob had been killed);
+#   - village house chests hold green apples and apple cider (loot rolled from the vanilla tables);
+#   - farmers and butchers offer the mod's food (level 2 villagers pick their trades as a zombie
+#     turns them into zombie villagers, which keep them);
 #   - a composter takes the mod's food (a hopper feeds it toast);
+#   - a furnace boils an egg and a smoker fries one, the recipes that make way for Farmer's Delight's
+#     fried egg when it's installed;
 #   - shears cut a pumpkin into slices and lose one point of durability, or break on their last
 #     one, while a pumpkin on its own still crafts into vanilla's pumpkin seeds (1.21.1 and newer,
 #     which have the crafter);
+#   - a cake crafts into 7 slices and suspicious substance no longer crafts into slime balls (1.21.1
+#     and newer);
 #   - the mod's items are in the tags other mods read (1.21.1 and newer, which have `execute if items`).
 set -euo pipefail
 
@@ -80,11 +87,13 @@ check_line() { # <condition> <description>
 }
 
 {
-  echo "forceload add 0 0"
+  # Two chunks: some of the checks sit past x = 15
+  echo "forceload add 0 0 31 15"
   # Drops, rolled 20 times each as if the mob had been killed
   x=0
   for test in pillager:illager_flesh:drops illusioner:illager_flesh:drops zombie:illager_flesh:never \
-              spider:spider_leg:drops cave_spider:cave_spider_leg:drops squid:squid_tentacle:drops bat:bat_wing:drops; do
+              spider:spider_leg:drops cave_spider:cave_spider_leg:drops squid:squid_tentacle:drops \
+              glow_squid:glow_squid_tentacle:drops bat:bat_wing:drops; do
     IFS=: read -r mob item expect <<< "$test"
     echo "setblock $x -50 0 minecraft:chest"
     echo "summon minecraft:$mob $x -50 4 {NoAI:1b,Silent:1b,Invulnerable:1b,Tags:[\"fe_smoke\"]}"
@@ -98,6 +107,40 @@ check_line() { # <condition> <description>
   done
   echo "tp @e[tag=fe_smoke] 0 -400 0"
 
+  # Village house chests, rolled 15 times each; the items land on the ground, as there are too many for a chest
+  for house in plains taiga savanna snowy desert; do
+    for _ in $(seq 1 15); do echo "loot spawn 2 -60 14 loot minecraft:chests/village/village_${house}_house"; done
+  done
+  check_line "if entity @e[type=minecraft:item,nbt={Item:{id:\"food_enhancements:green_apple\"}}]" "village houses hold green apples"
+  check_line "if entity @e[type=minecraft:item,nbt={Item:{id:\"food_enhancements:apple_cider\"}}]" "village houses hold apple cider"
+  echo "kill @e[type=minecraft:item]"
+
+  # A villager picks its trades the first time something asks for them. A zombie that kills one on
+  # Hard does: it turns the villager into a zombie villager that keeps the trades, and saves them
+  # (since 26.4, a villager saves no trades it hasn't picked yet). A level 2 villager offers 2 of its
+  # level's trades, so with 20 of them one is all but sure to offer the mod's.
+  echo "difficulty hard"
+  echo "summon minecraft:zombie 10 -50 14 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\"fe_smoke_zombie\"]}"
+  for test in farmer:green_apple butcher:cooked_chicken_skewer; do
+    profession=${test%%:*} item=${test#*:}
+    for _ in $(seq 1 20); do
+      echo "summon minecraft:villager 6 -50 14 {NoAI:1b,Silent:1b,Tags:[\"fe_smoke_$profession\"],VillagerData:{profession:\"minecraft:$profession\",level:2,type:\"minecraft:plains\"}}"
+    done
+    echo "execute as @e[type=minecraft:villager,tag=fe_smoke_$profession] run damage @s 100 minecraft:mob_attack by @e[tag=fe_smoke_zombie,limit=1]"
+    check_line "if entity @e[type=minecraft:zombie_villager,nbt={Offers:{Recipes:[{sell:{id:\"food_enhancements:$item\"}}]}}]" "$profession sells $item"
+    echo "tp @e[type=minecraft:zombie_villager] 0 -400 0"
+  done
+  echo "tp @e[tag=fe_smoke_zombie] 0 -400 0"
+  echo "difficulty easy"
+
+  # A furnace boils an egg and a smoker fries one
+  echo "setblock 4 -50 4 minecraft:furnace"
+  echo "item replace block 4 -50 4 container.0 with $egg"
+  echo "item replace block 4 -50 4 container.1 with minecraft:coal"
+  echo "setblock 6 -50 4 minecraft:smoker"
+  echo "item replace block 6 -50 4 container.0 with $egg"
+  echo "item replace block 6 -50 4 container.1 with minecraft:coal"
+
   # A hopper feeds toast (composts 85% of the time) into a composter
   echo "setblock 0 -51 8 minecraft:composter"
   echo "setblock 0 -50 8 minecraft:hopper[facing=down]"
@@ -105,11 +148,13 @@ check_line() { # <condition> <description>
 
   if $newer; then
     # Crafters craft into the chest below them when powered
-    for c in "4:minecraft:shears" "8:" "12:minecraft:shears[minecraft:damage=237]"; do
-      cx=${c%%:*} tool=${c#*:}
+    for c in "4:minecraft:pumpkin:minecraft:shears" "8:minecraft:pumpkin:" \
+             "12:minecraft:pumpkin:minecraft:shears[minecraft:damage=237]" "16:minecraft:cake:" \
+             "20:food_enhancements:suspicious_substance:"; do
+      IFS=: read -r cx input_ns input tool <<< "$c"
       echo "setblock $cx -51 8 minecraft:chest"
       echo "setblock $cx -50 8 minecraft:crafter[orientation=down_north]"
-      echo "item replace block $cx -50 8 container.0 with minecraft:pumpkin"
+      echo "item replace block $cx -50 8 container.0 with $input_ns:$input"
       [ -n "$tool" ] && echo "item replace block $cx -50 8 container.1 with $tool"
       echo "setblock $((cx + 1)) -50 8 minecraft:redstone_block"
     done
@@ -126,7 +171,12 @@ check_line() { # <condition> <description>
                 "$egg #food_enhancements:eggs" \
                 "food_enhancements:pumpkin_slice #food_enhancements:pumpkin_slices" \
                 "minecraft:cod #food_enhancements:raw_fish" \
-                "!minecraft:pufferfish #food_enhancements:raw_fish"; do
+                "!minecraft:pufferfish #food_enhancements:raw_fish" \
+                "food_enhancements:glow_squid_tentacle #c:foods/raw_meat" \
+                "food_enhancements:cooked_fish_fillet #food_enhancements:cooked_fish_fillets" \
+                "food_enhancements:spider_leg #diet:proteins" \
+                "food_enhancements:apple_cider #toughasnails:thirst/8_thirst_drinks" \
+                "food_enhancements:cactus_sap #toughasnails:hydration/100_hydration_drinks"; do
       item=${test%% *} tag=${test#* }
       if [ "${item:0:1}" = "!" ]; then
         item=${item:1}
@@ -140,17 +190,22 @@ check_line() { # <condition> <description>
     done
   fi
 
-  echo "schedule function fe_smoke:check 60t"
+  # Long enough for the furnace to cook an egg
+  echo "schedule function fe_smoke:check 220t"
 } > "$start"
 
 {
   check_line "unless block 0 -51 8 minecraft:composter[level=0]" "toast composts"
+  check_line "if data block 4 -50 4 Items[{id:\"food_enhancements:boiled_egg\"}]" "a furnace boils an egg"
+  check_line "if data block 6 -50 4 Items[{id:\"food_enhancements:fried_egg\"}]" "a smoker fries an egg"
   if $newer; then
     check_line "if data block 4 -51 8 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "shears cut a pumpkin into 9 slices"
     check_line "if data block 4 -51 8 Items[{id:\"minecraft:shears\",components:{\"minecraft:damage\":1}}]" "shears lose one point of durability"
     check_line "if data block 8 -51 8 Items[{id:\"minecraft:pumpkin_seeds\",count:4}]" "a pumpkin still crafts into 4 pumpkin seeds"
     check_line "if data block 12 -51 8 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "worn-out shears still cut a pumpkin"
     check_line "unless data block 12 -51 8 Items[{id:\"minecraft:shears\"}]" "worn-out shears break"
+    check_line "if data block 16 -51 8 Items[{id:\"food_enhancements:cake_slice\",count:7}]" "a cake crafts into 7 slices"
+    check_line "unless data block 20 -51 8 Items[{id:\"minecraft:slime_ball\"}]" "suspicious substance crafts into no slime balls"
   fi
   echo "say SMOKE DONE"
   echo "stop"
