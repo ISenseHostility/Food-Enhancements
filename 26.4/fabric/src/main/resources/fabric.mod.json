@@ -21,6 +21,9 @@
     ],
     "jei_mod_plugin": [
       "${group}.${mod_id}.compat.FoodEnhancementsJeiPlugin"
+    ],
+    "rei_client": [
+      "${group}.${mod_id}.fabric.compat.FoodEnhancementsReiPlugin"
     ]
   },
   "depends": {

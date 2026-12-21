@@ -9,9 +9,7 @@ import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.ISubtypeRegistration;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -36,18 +34,7 @@ public class FoodEnhancementsJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        info(registration, ItemRegistry.SPIDER_LEG.get(), "spider_leg");
-        info(registration, ItemRegistry.CAVE_SPIDER_LEG.get(), "cave_spider_leg");
-        info(registration, ItemRegistry.SQUID_TENTACLE.get(), "squid_tentacle");
-        info(registration, ItemRegistry.GLOW_SQUID_TENTACLE.get(), "glow_squid_tentacle");
-        info(registration, ItemRegistry.BAT_WING.get(), "bat_wing");
-        info(registration, ItemRegistry.ILLAGER_FLESH.get(), "illager_flesh");
-        info(registration, ItemRegistry.GREEN_APPLE.get(), "green_apple");
-    }
-
-    private static void info(IRecipeRegistration registration, Item item, String name) {
-        // The same text EMI shows, from assets/food_enhancements/recipe/additions/.
-        registration.addIngredientInfo(item, Component.translatable("info." + FoodEnhancements.MOD_ID + "." + name));
+        ItemInformation.forEach((item, text) -> registration.addIngredientInfo(item, text));
     }
 
     /**

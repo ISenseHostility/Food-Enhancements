@@ -31,4 +31,7 @@ dependencies {
     modImplementation("net.blay09.mods:balm-forge:${balm_version}") { transitive = false }
     // The JEI plugin in the common code is compiled against JEI's API; JEI itself stays optional.
     compileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+    // The REI plugin is compiled against REI's API and its default plugin, which adds information pages; REI itself stays optional.
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-forge:${rei_version}") { transitive = false }
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-forge:${rei_version}") { transitive = false }
 }

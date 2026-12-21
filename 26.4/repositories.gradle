@@ -15,6 +15,14 @@ repositories {
         }
     }
 
+    maven {
+        name = 'shedaniel'
+        url = 'https://maven.shedaniel.me/'
+        content {
+            includeGroup 'me.shedaniel'
+        }
+    }
+
     exclusiveContent {
         forRepository {
             maven {

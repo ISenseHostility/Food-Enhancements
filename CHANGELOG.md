@@ -2,6 +2,14 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
 
+## 26.4.4 · 26.1.3 · 21.1.4 · 20.1.4
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- REI has an information page for spider legs, cave spider legs, squid and glow squid tentacles, bat wings, illager flesh and green apples, saying where to find them, like JEI and EMI. It works with REI on Fabric, on Forge for 1.20.1 and on NeoForge, which are the loaders REI is made for.
+
 ## 26.4.3
 
 For Minecraft 26.4 and **26.4.1**.
