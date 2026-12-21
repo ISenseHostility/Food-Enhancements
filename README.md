@@ -270,7 +270,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 | [Forge](https://files.minecraftforge.net/) | **1.20.1**, **1.21.1**, **26.1**, 26.3, **26.4** | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
 | [NeoForge](https://neoforged.net/) | **1.21.1**, **26.1**, 26.2, 26.3, **26.4** | [Balm](https://www.curseforge.com/minecraft/mc-mods/balm) |
 
-The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
+The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes, and the 26.4 jar on the 26.4.1 hotfix. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
 **Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, village loot or trades, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Bat soup, the honey roasted chicken skewer and cake slices keep their old values there, and a suspicious substance still crafts into slime balls.
 
@@ -339,7 +339,7 @@ python3 tools/generate_data.py
 | --- | --- |
 | [`1.20.1/`](1.20.1) | The 1.20.1 build: `common`, `fabric` and `forge` |
 | [`1.21.1/`](1.21.1) | The 1.21.1 build: `common`, `fabric`, `forge` and `neoforge` |
-| [`26.1/`](26.1), [`26.2/`](26.2), [`26.3/`](26.3), [`26.4/`](26.4) | One build per Minecraft 26 drop: `common`, `fabric`, `forge` (not on 26.2) and `neoforge`. `26.1/` covers 26.1, 26.1.1 and 26.1.2 |
+| [`26.1/`](26.1), [`26.2/`](26.2), [`26.3/`](26.3), [`26.4/`](26.4) | One build per Minecraft 26 drop: `common`, `fabric`, `forge` (not on 26.2) and `neoforge`. `26.1/` covers 26.1, 26.1.1 and 26.1.2, and `26.4/` covers 26.4 and 26.4.1 |
 | `<version>/common/` | Shared code (items, recipes, loot) and loot tables in the format of that Minecraft version. In the LTS versions, `src/generated/` holds the recipes, advancements and tags written from `shared/data/`; 26.2 and 26.3 keep theirs in `src/main/resources/` |
 | `<version>/<loader>/` | The entrypoints for each loader, plus the odd recipe that needs a loader-specific ingredient |
 | [`shared/resources/`](shared/resources) | Textures, models, translations and the mod icon, used by every version |

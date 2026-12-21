@@ -2,6 +2,14 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
 
+## 26.4.3
+
+For Minecraft 26.4 and **26.4.1**.
+
+### New
+
+- Runs on Minecraft 26.4.1. The same jar still runs on 26.4. It is built against Forge 68, NeoForge 26.4.1 and Fabric API 0.170.0. Balm 26.4.0 works on both 26.4 and 26.4.1.
+
 ## 26.4.2 · 26.1.2 · 21.1.3 · 20.1.3
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4.
