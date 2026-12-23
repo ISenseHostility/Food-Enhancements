@@ -26,6 +26,9 @@
     },
     "food_enhancements:cake_slice": {
       "chance": 0.85
+    },
+    "food_enhancements:roasted_beetroot": {
+      "chance": 0.65
     }
   }
 }

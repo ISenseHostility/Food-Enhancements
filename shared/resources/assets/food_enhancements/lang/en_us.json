@@ -92,6 +92,10 @@
   "item.food_enhancements.glow_squid_tentacle_skewer": "Glow Squid Tentacle Skewer",
   "item.food_enhancements.spider_leg_skewer": "Spider Leg Skewer",
   "item.food_enhancements.cave_spider_leg_skewer": "Cave Spider Leg Skewer",
+  "item.food_enhancements.roasted_beetroot": "Roasted Beetroot",
+  "item.food_enhancements.beetroot_salad": "Beetroot Salad",
+  "item.food_enhancements.jerky": "Jerky",
+  "item.food_enhancements.fungi_stew": "Fungi Stew",
 
   "info.food_enhancements.spider_leg": "Dropped by spiders, up to 3 at a time. Looting drops more.",
   "info.food_enhancements.cave_spider_leg": "Dropped by cave spiders, up to 2 at a time. Looting drops more.",

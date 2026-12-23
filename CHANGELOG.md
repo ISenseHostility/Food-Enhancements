@@ -2,6 +2,22 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
 
+## 26.4.5 · 26.1.4 · 21.1.5 · 20.1.5
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Jerky: rotten flesh dried in a smoker or over a campfire (a furnace won't do it). It fills 2½ drumsticks, without the food poisoning, and counts as meat, so wolves eat it too.
+- Roasted beetroot: beetroot cooked in a furnace, smoker or campfire, filling 1½ drumsticks. Composters take it like beetroot.
+- Beetroot salad: beetroot, roasted beetroot and a bowl, filling 3½ drumsticks. You get the bowl back.
+- Fungi stew: a crimson fungus, a warped fungus and a bowl, made and filling just like mushroom stew (3 drumsticks). With Farmer's Delight it also cooks in the cooking pot.
+- Chinese (Simplified) translation, by Ginsakura. It was made in 2022 and is now brought up to date with the newer items, tooltips and information pages.
+
+### Compatibility
+
+- Jerky is in `c:foods/cooked_meat`, `minecraft:meat` and `diet:proteins`, and fungi stew in `c:foods/soup` and `diet:vegetables`. On 1.20.1 both are in `c:foods` instead of the `c:foods/…` tags, and jerky counts as meat through its food properties, as 1.20.1 has no meat tag.
+
 ## 26.4.4 · 26.1.3 · 21.1.4 · 20.1.4
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).

@@ -40,6 +40,7 @@ public class ItemRegistry {
     public static DeferredObject<Item> CAKE_SLICE;
     public static DeferredObject<Item> COOKIE_CRUMBS;
     public static DeferredObject<Item> COOKED_MUSHROOM;
+    public static DeferredObject<Item> ROASTED_BEETROOT;
     public static DeferredObject<Item> SQUID_TENTACLE;
     public static DeferredObject<Item> COOKED_SQUID_TENTACLE;
     public static DeferredObject<Item> GLOW_SQUID_TENTACLE;
@@ -51,6 +52,7 @@ public class ItemRegistry {
     public static DeferredObject<Item> COOKED_FISH_FILLET;
     public static DeferredObject<Item> BAT_WING;
     public static DeferredObject<Item> COOKED_BAT_WING;
+    public static DeferredObject<Item> JERKY;
     public static DeferredObject<Item> GRATED_GOLDEN_CARROT;
     public static DeferredObject<Item> GOLDEN_BERRY_PIE;
     public static DeferredObject<Item> CREAMY_HONEY_TOAST;
@@ -79,7 +81,9 @@ public class ItemRegistry {
     public static DeferredObject<Item> FISH_STOCK;
     public static DeferredObject<Item> BAT_SOUP;
     public static DeferredObject<Item> FIERY_STEW;
+    public static DeferredObject<Item> FUNGI_STEW;
     public static DeferredObject<Item> GOLDEN_CARROT_SALAD;
+    public static DeferredObject<Item> BEETROOT_SALAD;
 
     // Drinks
     public static DeferredObject<Item> SWEET_BERRY_WINE;
@@ -148,6 +152,7 @@ public class ItemRegistry {
         CAKE_SLICE = food("cake_slice", food(2, 0.1F), 16);
         COOKIE_CRUMBS = food("cookie_crumbs", food(1, 1.0F));
         COOKED_MUSHROOM = food("cooked_mushroom", food(2, 0.5F));
+        ROASTED_BEETROOT = food("roasted_beetroot", food(3, 0.6F));
         SQUID_TENTACLE = food("squid_tentacle", food(3, 0.83F)
                 .effect(effect(MobEffects.BLINDNESS, 100, 1), 1.0F));
         COOKED_SQUID_TENTACLE = food("cooked_squid_tentacle", food(6, 0.66F));
@@ -166,6 +171,8 @@ public class ItemRegistry {
                 .effect(effect(MobEffects.POISON, 200, 0), 0.4F));
         COOKED_BAT_WING = food("cooked_bat_wing", food(5, 0.6F)
                 .effect(effect(MobEffects.CONFUSION, 200, 0), 0.3F));
+        // Rotten flesh dried on a campfire or in a smoker, which takes the food poisoning out of it.
+        JERKY = food("jerky", food(5, 0.5F));
         GRATED_GOLDEN_CARROT = food("grated_golden_carrot", food(3, 0.5F)
                 .effect(effect(MobEffects.NIGHT_VISION, 400, 0), 1.0F));
         GOLDEN_BERRY_PIE = food("golden_berry_pie", food(7, 1.06F)
@@ -207,8 +214,11 @@ public class ItemRegistry {
                 .effect(effect(MobEffects.POISON, 200, 0), 0.1F));
         FIERY_STEW = bowl("fiery_stew", food(6, 1.2F)
                 .effect(effect(MobEffects.FIRE_RESISTANCE, 1200, 0), 0.7F));
+        // Made like mushroom stew, from the Nether's fungi, and just as filling.
+        FUNGI_STEW = bowl("fungi_stew", food(6, 0.6F));
         GOLDEN_CARROT_SALAD = bowl("golden_carrot_salad", food(9, 0.66F)
                 .effect(effect(MobEffects.NIGHT_VISION, 2400, 0), 1.0F));
+        BEETROOT_SALAD = bowl("beetroot_salad", food(7, 0.66F));
 
         // Drinks: hand the glass bottle back when drunk
         SWEET_BERRY_WINE = drink("sweet_berry_wine", food(3, 0.33F)

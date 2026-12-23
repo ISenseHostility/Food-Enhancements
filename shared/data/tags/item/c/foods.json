@@ -6,10 +6,12 @@
     "food_enhancements:cake_slice",
     "food_enhancements:cookie_crumbs",
     "food_enhancements:cooked_mushroom",
+    "food_enhancements:roasted_beetroot",
     "food_enhancements:gelatin",
     "food_enhancements:fruit_bowl",
     "food_enhancements:carrot_salad",
     "food_enhancements:golden_carrot_salad",
+    "food_enhancements:beetroot_salad",
     "food_enhancements:mashed_potatoes",
     "food_enhancements:glistering_fruit_bowl",
     "food_enhancements:bowl_of_water",
@@ -191,6 +193,12 @@
       ]
     },
     {
+      "id": "food_enhancements:fungi_stew",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
       "id": "food_enhancements:glistering_melon_juice",
       "$versions": [
         "1.20.1"
@@ -270,6 +278,12 @@
     },
     {
       "id": "food_enhancements:jelly",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "food_enhancements:jerky",
       "$versions": [
         "1.20.1"
       ]

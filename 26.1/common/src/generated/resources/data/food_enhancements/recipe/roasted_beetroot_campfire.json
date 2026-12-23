@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": "minecraft:beetroot",
+  "result": {
+    "id": "food_enhancements:roasted_beetroot"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

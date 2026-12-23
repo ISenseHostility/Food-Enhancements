@@ -14,6 +14,7 @@
 #   - a composter takes the mod's food (a hopper feeds it toast);
 #   - a furnace boils an egg and a smoker fries one, the recipes that make way for Farmer's Delight's
 #     fried egg when it's installed;
+#   - a smoker dries rotten flesh into jerky while a furnace doesn't, and a furnace roasts beetroot;
 #   - shears cut a pumpkin into slices and lose one point of durability, or break on their last
 #     one, while a pumpkin on its own still crafts into vanilla's pumpkin seeds (1.21.1 and newer,
 #     which have the crafter);
@@ -141,6 +142,14 @@ check_line() { # <condition> <description>
   echo "item replace block 6 -50 4 container.0 with $egg"
   echo "item replace block 6 -50 4 container.1 with minecraft:coal"
 
+  # A smoker dries rotten flesh into jerky and a furnace doesn't; a furnace roasts beetroot
+  for cook in "8:smoker:minecraft:rotten_flesh" "10:furnace:minecraft:rotten_flesh" "12:furnace:minecraft:beetroot"; do
+    IFS=: read -r fx block input_ns input <<< "$cook"
+    echo "setblock $fx -50 4 minecraft:$block"
+    echo "item replace block $fx -50 4 container.0 with $input_ns:$input"
+    echo "item replace block $fx -50 4 container.1 with minecraft:coal"
+  done
+
   # A hopper feeds toast (composts 85% of the time) into a composter
   echo "setblock 0 -51 8 minecraft:composter"
   echo "setblock 0 -50 8 minecraft:hopper[facing=down]"
@@ -176,7 +185,11 @@ check_line() { # <condition> <description>
                 "food_enhancements:cooked_fish_fillet #food_enhancements:cooked_fish_fillets" \
                 "food_enhancements:spider_leg #diet:proteins" \
                 "food_enhancements:apple_cider #toughasnails:thirst/8_thirst_drinks" \
-                "food_enhancements:cactus_sap #toughasnails:hydration/100_hydration_drinks"; do
+                "food_enhancements:cactus_sap #toughasnails:hydration/100_hydration_drinks" \
+                "food_enhancements:jerky #c:foods/cooked_meat" \
+                "food_enhancements:jerky #minecraft:meat" \
+                "food_enhancements:fungi_stew #c:foods/soup" \
+                "food_enhancements:fungi_stew #diet:vegetables"; do
       item=${test%% *} tag=${test#* }
       if [ "${item:0:1}" = "!" ]; then
         item=${item:1}
@@ -198,6 +211,9 @@ check_line() { # <condition> <description>
   check_line "unless block 0 -51 8 minecraft:composter[level=0]" "toast composts"
   check_line "if data block 4 -50 4 Items[{id:\"food_enhancements:boiled_egg\"}]" "a furnace boils an egg"
   check_line "if data block 6 -50 4 Items[{id:\"food_enhancements:fried_egg\"}]" "a smoker fries an egg"
+  check_line "if data block 8 -50 4 Items[{id:\"food_enhancements:jerky\"}]" "a smoker dries rotten flesh into jerky"
+  check_line "unless data block 10 -50 4 Items[{id:\"food_enhancements:jerky\"}]" "a furnace makes no jerky"
+  check_line "if data block 12 -50 4 Items[{id:\"food_enhancements:roasted_beetroot\"}]" "a furnace roasts beetroot"
   if $newer; then
     check_line "if data block 4 -51 8 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "shears cut a pumpkin into 9 slices"
     check_line "if data block 4 -51 8 Items[{id:\"minecraft:shears\",components:{\"minecraft:damage\":1}}]" "shears lose one point of durability"

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "result": "food_enhancements:jerky",
+  "experience": 0.35,
+  "cookingtime": 600
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:beetroot",
+    "food_enhancements:roasted_beetroot",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "food_enhancements:beetroot_salad"
+  }
+}

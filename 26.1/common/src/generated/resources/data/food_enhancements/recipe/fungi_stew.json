@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "food_enhancements:fungi_stew"
+  }
+}

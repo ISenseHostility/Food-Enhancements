@@ -23,7 +23,7 @@
 <a name="about"></a>
 <img src="branding/headers/about.png" alt="About" width="100%">
 
-**Food Enhancements** fills out Minecraft's menu with **over 80 new foods, drinks and ingredients** that feel like they could have shipped with the game. Everything is made from things you already have: berries, pumpkins, honey, eggs, and the spider legs and bones piling up in your chests. There are no new crops, blocks or machines to learn, just new things to do with your crafting table, furnace, smoker and campfire.
+**Food Enhancements** fills out Minecraft's menu with **over 90 new foods, drinks and ingredients** that feel like they could have shipped with the game. Everything is made from things you already have: berries, pumpkins, honey, eggs, and the spider legs, bones and rotten flesh piling up in your chests. There are no new crops, blocks or machines to learn, just new things to do with your crafting table, furnace, smoker and campfire.
 
 <a name="features"></a>
 <img src="branding/headers/features.png" alt="Features" width="100%">
@@ -33,7 +33,7 @@
 - **🍏 Green apples:** birch leaves now drop green apples now and then, just like oak leaves drop red ones.
 - **🏘️ Villages stock up:** village houses keep green apples and apple cider in their chests, farmers sell green apples and sweet berry pies, and butchers sell chicken skewers and seasoned pork.
 - **🍬 Treats that change with the recipe:** a caramel apple shows which apple is under the coat, and jelly takes on the colour of its flavour.
-- **🔥 Every cooking block matters:** a smoker fries an egg while a furnace boils it, a campfire toasts a marshmallow while a furnace burns it, and a blast furnace strips fish down to the bones.
+- **🔥 Every cooking block matters:** a smoker fries an egg while a furnace boils it, a campfire toasts a marshmallow while a furnace burns it, rotten flesh dries into jerky in a smoker or over a campfire but not in a furnace, and a blast furnace strips fish down to the bones.
 - **🥣 You keep your dishes:** bowls, glass bottles and sticks come back when you finish eating, and drinks can be had even when you're full.
 - **♻️ Handy extras:** turn green apples into golden apples and nine pumpkin slices back into a pumpkin, drink a milk bottle to clear your effects, and compost the scraps.
 - **🔎 Know what you're eating:** a food's tooltip lists the effects it gives, how long they last and the chance of getting them.
@@ -48,7 +48,7 @@
 Every item, what it does and how to make it. Hunger is in drumsticks, the way it shows on your hunger bar; saturation is the hidden bonus that keeps you full for longer (a steak gives 12.8). Click a course to open it.
 
 <details open>
-<summary><b>🍲 Soups, stews & salads</b> (12 items)</summary>
+<summary><b>🍲 Soups, stews & salads</b> (14 items)</summary>
 
 Served in a bowl, and you get the bowl back.
 
@@ -59,10 +59,12 @@ Served in a bowl, and you get the bowl back.
 | <img src="branding/items/spider_soup.png" alt="" width="32" height="32"> **Spider Soup** | 5½ | 22.0 | Hunger (0:15)<br>Weakness (0:10), 20% chance | 2× any cooked spider leg + 2× Spider Eye + Bowl |
 | <img src="branding/items/bat_soup.png" alt="" width="32" height="32"> **Bat Soup** | 4 | 9.6 | Nausea (0:10), 30% chance<br>Poison (0:10), 10% chance | Mushroom Stew + Bat Wing |
 | <img src="branding/items/fiery_stew.png" alt="" width="32" height="32"> **Fiery Stew** | 3 | 14.4 | Fire Resistance (1:00), 70% chance | Bowl + Magma Cream + Blaze Powder + Nether Wart |
+| <img src="branding/items/fungi_stew.png" alt="" width="32" height="32"> **Fungi Stew** | 3 | 7.2 | – | Crimson Fungus + Warped Fungus + Bowl |
 | <img src="branding/items/fish_stock.png" alt="" width="32" height="32"> **Fish Stock** | 1 | 4.0 | – | Cook Bowl of Fish Bones (Furnace, Smoker) |
 | <img src="branding/items/mashed_potatoes.png" alt="" width="32" height="32"> **Mashed Potatoes** | 4½ | 22.0 | – | 2× Baked Potato + Bowl |
 | <img src="branding/items/carrot_salad.png" alt="" width="32" height="32"> **Carrot Salad** | 4½ | 11.9 | – | Carrot + Grated Carrot + Bowl |
 | <img src="branding/items/golden_carrot_salad.png" alt="" width="32" height="32"> **Golden Carrot Salad** | 4½ | 11.9 | Night Vision (2:00) | Golden Carrot + Grated Golden Carrot + Bowl |
+| <img src="branding/items/beetroot_salad.png" alt="" width="32" height="32"> **Beetroot Salad** | 3½ | 9.2 | – | Beetroot + Roasted Beetroot + Bowl |
 | <img src="branding/items/fruit_bowl.png" alt="" width="32" height="32"> **Fruit Bowl** | 3½ | 14.0 | – | Green Apple + Bowl + Sweet Berries + Melon Slice |
 | <img src="branding/items/glistering_fruit_bowl.png" alt="" width="32" height="32"> **Glistering Fruit Bowl** | 3½ | 14.0 | Absorption (2:00)<br>Regeneration II (0:20)<br>Resistance II (0:20) | Golden Apple + Bowl + Chorus Fruit + Glistering Melon Slice |
 | <img src="branding/items/bowl_of_water.png" alt="" width="32" height="32"> **Bowl of Water** | – | – | – | Bowl + Water Bottle |
@@ -145,7 +147,7 @@ Caramel, jelly, pies and other treats.
 </details>
 
 <details>
-<summary><b>🍳 Snacks & mains</b> (20 items)</summary>
+<summary><b>🍳 Snacks & mains</b> (22 items)</summary>
 
 Breakfast, roasts and everything that comes out of the furnace.
 
@@ -165,7 +167,9 @@ Breakfast, roasts and everything that comes out of the furnace.
 | <img src="branding/items/cooked_squid_tentacle.png" alt="" width="32" height="32"> **Cooked Squid Tentacle** | 3 | 7.9 | – | Cook Squid Tentacle (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_glow_squid_tentacle.png" alt="" width="32" height="32"> **Cooked Glow Squid Tentacle** | 3 | 7.9 | Night Vision (0:30) | Cook Glow Squid Tentacle (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_bat_wing.png" alt="" width="32" height="32"> **Cooked Bat Wing** | 2½ | 6.0 | Nausea (0:10), 30% chance | Cook Bat Wing (Furnace, Smoker, Campfire) |
+| <img src="branding/items/jerky.png" alt="" width="32" height="32"> **Jerky** | 2½ | 5.0 | – | Dry Rotten Flesh (Smoker, Campfire) |
 | <img src="branding/items/cooked_mushroom.png" alt="" width="32" height="32"> **Cooked Mushroom** | 1 | 2.0 | – | Cook Brown Mushroom (Furnace, Smoker, Campfire) |
+| <img src="branding/items/roasted_beetroot.png" alt="" width="32" height="32"> **Roasted Beetroot** | 1½ | 3.6 | – | Cook Beetroot (Furnace, Smoker, Campfire) |
 | <img src="branding/items/roasted_pumpkin_seeds.png" alt="" width="32" height="32"> **Roasted Pumpkin Seeds** | 1 | 2.0 | – | Cook Pumpkin Seeds (Furnace, Smoker, Campfire) |
 | <img src="branding/items/green_apple.png" alt="" width="32" height="32"> **Green Apple** | 2 | 8.0 | – | Rare drop from birch leaves (more with Fortune), village house chests, farmers |
 | <img src="branding/items/pumpkin_slice.png" alt="" width="32" height="32"> **Pumpkin Slice** | 1 | 2.0 | – | Pumpkin + Shears → 9 (the shears lose 1 durability) |
@@ -283,12 +287,12 @@ For multiplayer, install it on the server and on every client. The mod only adds
 - **Wolves:** the meaty foods count as meat, so you can feed them to your dog.
 - **Common tags:** the food is in the `c:` tags other mods read, such as `c:foods/raw_meat`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/golden` and `c:drinks/milk` (`c:foods` and the `forge:` food tags on 1.20.1).
 - **Ingredients from other mods:** recipes take eggs, milk bottles, pumpkin slices and cooked fish fillets from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices`, `cooked_fish_fillets` and `shears` item tags.
-- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg comes from the cooking pot, so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, and its cooked cod and salmon slices go into fish soup. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
+- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg comes from the cooking pot, so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, and its cooked cod and salmon slices go into fish soup. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
 - **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
 - **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
-- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms and cake slices.
+- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot and cake slices.
 - **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly colour and both caramel apples are listed on their own, and the jelly and caramel apple recipes show up for each of them. JEI, REI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
-- **Diet:** the mob drops are in `diet:proteins` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
+- **Diet:** the mob drops and jerky are in `diet:proteins`, fungi stew in `diet:vegetables` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
 - **Tough As Nails:** the 13 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water.
 - **Datapacks:** every recipe, loot table and tag can be overridden with a datapack.
 
@@ -308,6 +312,9 @@ Craft a pumpkin with shears: you get 9 slices and the shears lose one point of d
 
 **Chorus juice teleported me!**
 Like chorus fruit, chorus juice and caramel chorus teleport you a short distance when you eat them.
+
+**What languages is it in?**
+English and Simplified Chinese (简体中文), with thanks to Ginsakura for the Chinese. Other languages are welcome: copy [`en_us.json`](shared/resources/assets/food_enhancements/lang/en_us.json), translate it and open a pull request.
 
 **Is there a version for Minecraft 1.19.2 or older?**
 The older releases are still on CurseForge and Modrinth. New features and fixes go into the long-term support versions: 1.20.1, 1.21.1, 26.1 and 26.4.

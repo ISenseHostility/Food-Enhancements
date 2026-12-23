@@ -1,0 +1,19 @@
+{
+  "$requires_mods": [
+    "farmersdelight"
+  ],
+  "type": "farmersdelight:cooking",
+  "recipe_book_tab": "meals",
+  "ingredients": [
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus"
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "result": {
+    "id": "food_enhancements:fungi_stew"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

@@ -16,7 +16,8 @@ public final class Compostables {
             Map.entry("roasted_pumpkin_seeds", 0.3F),
             Map.entry("honeyed_wheat", 0.65F),
             Map.entry("cooked_mushroom", 0.65F),
-            Map.entry("cake_slice", 0.85F)
+            Map.entry("cake_slice", 0.85F),
+            Map.entry("roasted_beetroot", 0.65F)
     );
 
     private Compostables() {
