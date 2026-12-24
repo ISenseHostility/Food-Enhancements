@@ -48,9 +48,11 @@ const items = fs.readdirSync(MODELS).filter((f) => f.endsWith('.json')).map((f) 
   const layer = (model.textures && model.textures.layer0) || '';
   return [f.slice(0, -5), layer.replace(/^food_enhancements:item\//, '')];
 }).filter(([, texture]) => texture && fs.existsSync(path.join(TEXTURES, texture + '.png')));
-// Jelly comes in a colour per flavour: one icon each for the recipe section.
-for (const f of fs.readdirSync(path.join(TEXTURES, 'jelly'))) {
-  if (f.endsWith('.png')) items.push([f.slice(0, -4), 'jelly/' + f.slice(0, -4)]);
+// Jelly and ice cream come in a colour per flavour: one icon each for the recipe section.
+for (const dish of ['jelly', 'ice_cream']) {
+  for (const f of fs.readdirSync(path.join(TEXTURES, dish))) {
+    if (f.endsWith('.png')) items.push([f.slice(0, -4), `${dish}/${f.slice(0, -4)}`]);
+  }
 }
 
 const jobs = [

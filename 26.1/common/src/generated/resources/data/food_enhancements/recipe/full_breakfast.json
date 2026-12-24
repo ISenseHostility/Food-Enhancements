@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#food_enhancements:fried_eggs",
+    "food_enhancements:toast",
+    "#food_enhancements:cooked_bacon"
+  ],
+  "result": {
+    "id": "food_enhancements:full_breakfast"
+  }
+}

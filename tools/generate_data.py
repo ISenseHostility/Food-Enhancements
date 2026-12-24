@@ -21,8 +21,6 @@ shared/data/recipes/<name>.json, or <folder>/<name>.json
     recipes are written in the format Farmer's Delight uses on 26.1.
     Keys starting with "$" are for this script and are left out of the output:
       "$versions": [...]          only write it for these Minecraft versions
-      "$recipe_elsewhere": [...]  versions whose recipe file is written by hand (in a loader project);
-                                  only its advancement is generated there
       "$unlocked_by": [...]       the ingredients that unlock it in the recipe book, instead of the ones
                                   worked out from the recipe
       "$requires_mods": [...]     only load it, and its advancement, when these mods are installed
@@ -132,8 +130,8 @@ COMMON_INGREDIENTS = {
 
 # Recipe results that aren't food, for the recipe book folder their advancement goes in.
 NOT_FOOD = {
-    'food_enhancements:honeyed_wheat', 'food_enhancements:fish_bones', 'food_enhancements:bowl_of_fish_bones',
-    'minecraft:pumpkin',
+    'food_enhancements:honeyed_wheat', 'food_enhancements:fish_bones', 'food_enhancements:bowl_of_water',
+    'food_enhancements:bowl_of_fish_bones', 'minecraft:pumpkin',
 }
 
 COMPOST_CHANCES = (0.3, 0.5, 0.65, 0.85, 1.0)
@@ -331,9 +329,8 @@ def write_recipes(out, version):
         relative = path.relative_to(SOURCE / 'recipes')
         recipe_id = f'{MOD_ID}:{relative.with_suffix("").as_posix()}'
         conditions = load_conditions(recipe, version)
-        if version not in recipe.get('$recipe_elsewhere', []):
-            dump(data / MOD_ID / recipes_dir / relative, conditions | convert_recipe(recipe, version))
-            count += 1
+        dump(data / MOD_ID / recipes_dir / relative, conditions | convert_recipe(recipe, version))
+        count += 1
         folder = 'misc' if result_id(recipe) in NOT_FOOD else 'food'
         dump(data / MOD_ID / advancements_dir / 'recipes' / folder / relative,
              conditions | advancement(recipe_id, recipe, version))

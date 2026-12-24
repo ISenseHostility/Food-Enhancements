@@ -24,7 +24,7 @@ public class FoodEnhancementsClient {
     }
 
     /**
-     * Registers the properties the Caramel Apple and Jelly models switch textures on. Property
+     * Registers the properties the Caramel Apple, Jelly and Ice Cream models switch textures on. Property
      * values are clamped to 0..1 by the game, so variant {@code n} is reported as {@code n / 10}
      * (plus a little slack against float rounding) and the models check for 0.1, 0.2, ...
      */
@@ -33,6 +33,8 @@ public class FoodEnhancementsClient {
                 (stack, level, entity, seed) -> variantValue(FoodVariants.get(stack, FoodVariants.APPLE_TYPE)));
         registrar.register(ItemRegistry.JELLY.get(), id(FoodVariants.JELLY_TYPE),
                 (stack, level, entity, seed) -> variantValue(FoodVariants.get(stack, FoodVariants.JELLY_TYPE)));
+        registrar.register(ItemRegistry.ICE_CREAM.get(), id(FoodVariants.ICE_CREAM_TYPE),
+                (stack, level, entity, seed) -> variantValue(FoodVariants.get(stack, FoodVariants.ICE_CREAM_TYPE)));
     }
 
     private static float variantValue(int variant) {

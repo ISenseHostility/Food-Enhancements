@@ -13,11 +13,11 @@ with Chromium, so they stay crisp and can be re-rendered when something changes.
 | [`icon.png`](icon.png) | 512 × 512 | Project avatar on CurseForge and Modrinth |
 | [`logo.png`](logo.png) | 1381 × 300 | Icon and wordmark, transparent background |
 | [`banner.png`](banner.png) | 1600 × 512 | Hero banner at the top of the README and mod pages |
-| [`menu.png`](menu.png) | 1600 × 608 | Every dish in the mod, by course, using the in-game textures |
+| [`menu.png`](menu.png) | 1600 × 704 | Every dish in the mod, by course, using the in-game textures |
 | [`footer.png`](footer.png) | 1600 × 208 | Closing banner |
 | [`headers/`](headers) | 1600 × 160 | Section headers |
 | [`badges/`](badges) | 80 px high | Download, loader, version and dependency badges. Show them at `height="40"` |
-| [`items/`](items) | 64 × 64 | Every item texture at 4×, plus one per jelly colour, for the tables on the mod pages. Show them at 32 px |
+| [`items/`](items) | 64 × 64 | Every item texture at 4×, plus one per jelly and ice cream colour, for the tables on the mod pages. Show them at 32 px |
 | [`../shared/resources/food_enhancements.png`](../shared/resources/food_enhancements.png) | 256 × 256 | The in-game mod icon (mod list, Mod Menu) |
 
 The full-width images share the same width, so they line up when shown at 100%.

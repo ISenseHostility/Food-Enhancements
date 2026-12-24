@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "food_enhancements:bacon"
+  },
+  "result": {
+    "id": "food_enhancements:cooked_bacon"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

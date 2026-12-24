@@ -39,16 +39,19 @@
       'burnt_marshmallow_on_a_stick']],
     ['Sweets', [
       'caramel_red_apple', 'caramel_green_apple', 'caramel_sweet_berries', 'caramel_glow_berries', 'caramel_melon',
-      'caramel_pumpkin', 'caramel_chorus', 'caramel_chocolate', 'jelly/jelly_red', 'jelly/jelly_green',
-      'jelly/jelly_purple', 'sweet_berry_pie', 'glow_berry_pie', 'golden_berry_pie', 'cake_slice']],
+      'caramel_pumpkin', 'caramel_chorus', 'caramel_chocolate', 'sweet_berry_pie', 'glow_berry_pie',
+      'golden_berry_pie', 'cake_slice', 'cookie_crumbs', 'marshmallow', 'caramel']],
+    ['Jelly & ices', [
+      ...['red', 'green', 'yellow', 'orange', 'purple', 'brown', 'fiery'].map((colour) => `ice_cream/ice_cream_${colour}`),
+      ...['red', 'green', 'yellow', 'orange', 'purple', 'brown', 'fiery'].map((colour) => `jelly/jelly_${colour}`)]],
     ['Snacks & mains', [
-      'toast', 'honey_toast', 'milk_and_honey_bread', 'fried_egg', 'boiled_egg', 'cooked_fish_fillet',
-      'honey_roasted_chicken', 'seasoned_pork', 'roasted_pumpkin_seeds', 'cooked_spider_leg', 'cooked_squid_tentacle',
-      'cooked_bat_wing', 'jerky', 'green_apple', 'golden_berries']],
+      'full_breakfast', 'toast', 'honey_toast', 'milk_and_honey_bread', 'fried_egg', 'boiled_egg', 'cooked_bacon',
+      'sushi_roll', 'cooked_fish_fillet', 'honey_roasted_chicken', 'seasoned_pork', 'cooked_spider_leg',
+      'cooked_squid_tentacle', 'cooked_bat_wing', 'jerky']],
     ['Ingredients', [
-      'spider_leg', 'cave_spider_leg', 'squid_tentacle', 'bat_wing', 'illager_flesh', 'fish_fillet', 'fish_bones',
-      'gelatin', 'caramel', 'marshmallow', 'cookie_crumbs', 'grated_carrot', 'pumpkin_slice', 'honeyed_wheat',
-      'bowl_of_water']],
+      'green_apple', 'golden_berries', 'spider_leg', 'squid_tentacle', 'bat_wing', 'illager_flesh', 'bacon',
+      'fish_fillet', 'fish_bones', 'gelatin', 'grated_carrot', 'pumpkin_slice', 'roasted_pumpkin_seeds',
+      'honeyed_wheat', 'bowl_of_water']],
   ];
   const H = MENU.length * ROW + 8;
   document.getElementById('art').style.height = H * SCALE + 'px';

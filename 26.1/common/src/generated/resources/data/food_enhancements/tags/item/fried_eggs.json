@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "food_enhancements:fried_egg",
+    {
+      "id": "farmersdelight:fried_egg",
+      "required": false
+    }
+  ]
+}

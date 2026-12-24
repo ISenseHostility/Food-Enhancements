@@ -50,7 +50,7 @@ public class FoodEnhancements implements BalmModule {
         registrar.scoped(Registries.CREATIVE_MODE_TAB, MOD_ID).register(MOD_ID, id -> tabBuilder.get()
                 .title(Component.translatable("itemGroup." + MOD_ID + "." + MOD_ID))
                 .icon(() -> new ItemStack(ItemRegistry.SQUID_TENTACLE.get()))
-                // Caramel Apples and Jelly are listed once per variant, so recipe viewers show every colour.
+                // Caramel Apples, Jelly and Ice Cream are listed once per variant, so recipe viewers show every colour.
                 .displayItems((parameters, output) -> ItemRegistry.all().forEach(
                         item -> output.acceptAll(FoodVariants.creativeTabStacks(item.get()))))
                 .build());

@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_milk_bottles": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#food_enhancements:milk_bottles"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_snowball": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:snowball"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "food_enhancements:ice_cream"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_milk_bottles",
+      "has_snowball"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:ice_cream"
+    ]
+  }
+}

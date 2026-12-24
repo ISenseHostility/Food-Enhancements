@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:dried_kelp",
+    "food_enhancements:fish_fillet"
+  ],
+  "result": {
+    "id": "food_enhancements:sushi_roll"
+  }
+}

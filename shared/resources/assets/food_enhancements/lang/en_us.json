@@ -96,6 +96,11 @@
   "item.food_enhancements.beetroot_salad": "Beetroot Salad",
   "item.food_enhancements.jerky": "Jerky",
   "item.food_enhancements.fungi_stew": "Fungi Stew",
+  "item.food_enhancements.sushi_roll": "Sushi Roll",
+  "item.food_enhancements.bacon": "Bacon",
+  "item.food_enhancements.cooked_bacon": "Cooked Bacon",
+  "item.food_enhancements.full_breakfast": "Full Breakfast",
+  "item.food_enhancements.ice_cream": "Ice Cream",
 
   "info.food_enhancements.spider_leg": "Dropped by spiders, up to 3 at a time. Looting drops more.",
   "info.food_enhancements.cave_spider_leg": "Dropped by cave spiders, up to 2 at a time. Looting drops more.",

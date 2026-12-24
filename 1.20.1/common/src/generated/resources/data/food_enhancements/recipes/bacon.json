@@ -1,0 +1,16 @@
+{
+  "type": "food_enhancements:crafting_shapeless_damage_tool",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:porkchop"
+    },
+    {
+      "tag": "food_enhancements:shears"
+    }
+  ],
+  "result": {
+    "item": "food_enhancements:bacon",
+    "count": 2
+  }
+}

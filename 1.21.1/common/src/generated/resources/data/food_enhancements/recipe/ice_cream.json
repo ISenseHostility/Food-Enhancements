@@ -1,0 +1,21 @@
+{
+  "type": "food_enhancements:ice_cream",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "food_enhancements:milk_bottles"
+    },
+    {
+      "item": "minecraft:snowball"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "food_enhancements:flavours"
+    }
+  ],
+  "result": {
+    "id": "food_enhancements:ice_cream"
+  }
+}

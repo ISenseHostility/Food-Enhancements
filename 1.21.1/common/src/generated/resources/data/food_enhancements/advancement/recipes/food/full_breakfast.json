@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fried_eggs": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#food_enhancements:fried_eggs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_toast": {
+      "conditions": {
+        "items": [
+          {
+            "items": "food_enhancements:toast"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_cooked_bacon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#food_enhancements:cooked_bacon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:full_breakfast"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fried_eggs",
+      "has_toast",
+      "has_cooked_bacon"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:full_breakfast"
+    ]
+  }
+}

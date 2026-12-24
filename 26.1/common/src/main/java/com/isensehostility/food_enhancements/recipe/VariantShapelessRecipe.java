@@ -26,10 +26,15 @@ public abstract class VariantShapelessRecipe extends CustomShapelessRecipe {
     /** The variant for one ingredient, or 0 if it doesn't decide the variant. */
     protected abstract int variantOf(ItemStack ingredient);
 
+    /** The variant when no ingredient decides it. */
+    protected int defaultVariant() {
+        return 0;
+    }
+
     @Override
     public ItemStack assemble(CraftingInput input) {
         ItemStack result = super.assemble(input);
-        int variant = 0;
+        int variant = defaultVariant();
         for (ItemStack ingredient : input.items()) {
             if (!ingredient.isEmpty()) {
                 int candidate = variantOf(ingredient);

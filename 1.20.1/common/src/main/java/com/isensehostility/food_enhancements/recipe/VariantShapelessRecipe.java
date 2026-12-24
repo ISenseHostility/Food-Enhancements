@@ -21,10 +21,15 @@ public abstract class VariantShapelessRecipe extends ShapelessRecipe {
     /** The variant for one ingredient, or 0 if it doesn't decide the variant. */
     protected abstract int variantOf(ItemStack ingredient);
 
+    /** The variant when no ingredient decides it. */
+    protected int defaultVariant() {
+        return 0;
+    }
+
     @Override
     public ItemStack assemble(CraftingContainer container, RegistryAccess registryAccess) {
         ItemStack result = super.assemble(container, registryAccess);
-        int variant = 0;
+        int variant = defaultVariant();
         for (int slot = 0; slot < container.getContainerSize(); slot++) {
             ItemStack ingredient = container.getItem(slot);
             if (!ingredient.isEmpty()) {

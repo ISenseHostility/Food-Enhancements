@@ -1,6 +1,6 @@
 {
   "values": [
-    "minecraft:apple",
-    "food_enhancements:green_apple"
+    "#food_enhancements:apples/red",
+    "#food_enhancements:apples/green"
   ]
 }

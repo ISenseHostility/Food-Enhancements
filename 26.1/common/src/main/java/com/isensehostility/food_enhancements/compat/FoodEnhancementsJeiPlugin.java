@@ -13,7 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Shows each Caramel Apple and Jelly variant on its own in JEI, and adds an information page to the
+ * Shows each Caramel Apple, Jelly and Ice Cream variant on its own in JEI, and adds an information page to the
  * items that only come from mobs, leaves and loot, which have no recipe to look up. JEI finds this class
  * through the annotation on Forge and NeoForge, and through the "jei_mod_plugin" entrypoint on Fabric;
  * nothing else loads it, so the mod runs without JEI.
@@ -30,6 +30,7 @@ public class FoodEnhancementsJeiPlugin implements IModPlugin {
     public void registerItemSubtypes(ISubtypeRegistration registration) {
         registration.registerSubtypeInterpreter(ItemRegistry.CARAMEL_APPLE.value(), variants(FoodVariants.APPLE_TYPE));
         registration.registerSubtypeInterpreter(ItemRegistry.JELLY.value(), variants(FoodVariants.JELLY_TYPE));
+        registration.registerSubtypeInterpreter(ItemRegistry.ICE_CREAM.value(), variants(FoodVariants.ICE_CREAM_TYPE));
     }
 
     @Override

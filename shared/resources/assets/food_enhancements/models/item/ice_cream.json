@@ -1,0 +1,56 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "food_enhancements:item/ice_cream/ice_cream_white"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.1
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_red"
+    },
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.2
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_green"
+    },
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.3
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_yellow"
+    },
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.4
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_orange"
+    },
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.5
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_purple"
+    },
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.6
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_white"
+    },
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.7
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_brown"
+    },
+    {
+      "predicate": {
+        "food_enhancements:ice_cream_type": 0.8
+      },
+      "model": "food_enhancements:item/ice_cream_types/ice_cream_fiery"
+    }
+  ]
+}

@@ -32,7 +32,7 @@
 - **🕷️ Mob drops worth keeping:** spiders, cave spiders, squid, glow squid, bats and illagers drop ingredients that turn into proper meals once cooked.
 - **🍏 Green apples:** birch leaves now drop green apples now and then, just like oak leaves drop red ones.
 - **🏘️ Villages stock up:** village houses keep green apples and apple cider in their chests, farmers sell green apples and sweet berry pies, and butchers sell chicken skewers and seasoned pork.
-- **🍬 Treats that change with the recipe:** a caramel apple shows which apple is under the coat, and jelly takes on the colour of its flavour.
+- **🍬 Treats that change with the recipe:** a caramel apple shows which apple is under the coat, and jelly and ice cream take on the colour of their flavour.
 - **🔥 Every cooking block matters:** a smoker fries an egg while a furnace boils it, a campfire toasts a marshmallow while a furnace burns it, rotten flesh dries into jerky in a smoker or over a campfire but not in a furnace, and a blast furnace strips fish down to the bones.
 - **🥣 You keep your dishes:** bowls, glass bottles and sticks come back when you finish eating, and drinks can be had even when you're full.
 - **♻️ Handy extras:** turn green apples into golden apples and nine pumpkin slices back into a pumpkin, drink a milk bottle to clear your effects, and compost the scraps.
@@ -48,7 +48,7 @@
 Every item, what it does and how to make it. Hunger is in drumsticks, the way it shows on your hunger bar; saturation is the hidden bonus that keeps you full for longer (a steak gives 12.8). Click a course to open it.
 
 <details open>
-<summary><b>🍲 Soups, stews & salads</b> (14 items)</summary>
+<summary><b>🍲 Soups, stews & salads</b> (13 items)</summary>
 
 Served in a bowl, and you get the bowl back.
 
@@ -56,18 +56,17 @@ Served in a bowl, and you get the bowl back.
 | --- | :-: | :-: | --- | --- |
 | <img src="branding/items/pumpkin_soup.png" alt="" width="32" height="32"> **Pumpkin Soup** | 2½ | 12.0 | – | Pumpkin Slice + Roasted Pumpkin Seeds + Bowl |
 | <img src="branding/items/fish_soup.png" alt="" width="32" height="32"> **Fish Soup** | 4½ | 14.4 | – | Fish Stock + Cooked Fish Fillet + Kelp |
-| <img src="branding/items/spider_soup.png" alt="" width="32" height="32"> **Spider Soup** | 5½ | 22.0 | Hunger (0:15)<br>Weakness (0:10), 20% chance | 2× any cooked spider leg + 2× Spider Eye + Bowl |
+| <img src="branding/items/spider_soup.png" alt="" width="32" height="32"> **Spider Soup** | 5½ | 19.8 | Hunger (0:15)<br>Weakness (0:10), 20% chance | 2× any cooked spider leg + 2× Spider Eye + Bowl |
 | <img src="branding/items/bat_soup.png" alt="" width="32" height="32"> **Bat Soup** | 4 | 9.6 | Nausea (0:10), 30% chance<br>Poison (0:10), 10% chance | Mushroom Stew + Bat Wing |
 | <img src="branding/items/fiery_stew.png" alt="" width="32" height="32"> **Fiery Stew** | 3 | 14.4 | Fire Resistance (1:00), 70% chance | Bowl + Magma Cream + Blaze Powder + Nether Wart |
 | <img src="branding/items/fungi_stew.png" alt="" width="32" height="32"> **Fungi Stew** | 3 | 7.2 | – | Crimson Fungus + Warped Fungus + Bowl |
 | <img src="branding/items/fish_stock.png" alt="" width="32" height="32"> **Fish Stock** | 1 | 4.0 | – | Cook Bowl of Fish Bones (Furnace, Smoker) |
-| <img src="branding/items/mashed_potatoes.png" alt="" width="32" height="32"> **Mashed Potatoes** | 4½ | 22.0 | – | 2× Baked Potato + Bowl |
+| <img src="branding/items/mashed_potatoes.png" alt="" width="32" height="32"> **Mashed Potatoes** | 5 | 15.0 | – | 2× Baked Potato + Bowl |
 | <img src="branding/items/carrot_salad.png" alt="" width="32" height="32"> **Carrot Salad** | 4½ | 11.9 | – | Carrot + Grated Carrot + Bowl |
 | <img src="branding/items/golden_carrot_salad.png" alt="" width="32" height="32"> **Golden Carrot Salad** | 4½ | 11.9 | Night Vision (2:00) | Golden Carrot + Grated Golden Carrot + Bowl |
 | <img src="branding/items/beetroot_salad.png" alt="" width="32" height="32"> **Beetroot Salad** | 3½ | 9.2 | – | Beetroot + Roasted Beetroot + Bowl |
 | <img src="branding/items/fruit_bowl.png" alt="" width="32" height="32"> **Fruit Bowl** | 3½ | 14.0 | – | Green Apple + Bowl + Sweet Berries + Melon Slice |
 | <img src="branding/items/glistering_fruit_bowl.png" alt="" width="32" height="32"> **Glistering Fruit Bowl** | 3½ | 14.0 | Absorption (2:00)<br>Regeneration II (0:20)<br>Resistance II (0:20) | Golden Apple + Bowl + Chorus Fruit + Glistering Melon Slice |
-| <img src="branding/items/bowl_of_water.png" alt="" width="32" height="32"> **Bowl of Water** | – | – | – | Bowl + Water Bottle |
 
 </details>
 
@@ -85,7 +84,7 @@ Bottled, so you get the glass bottle back, and you can drink them even when you 
 | <img src="branding/items/pumpkin_juice.png" alt="" width="32" height="32"> **Pumpkin Juice** | 1½ | 2.0 | – | Pumpkin Slice + 2× Glass Bottle + Sugar → 2 |
 | <img src="branding/items/cactus_sap.png" alt="" width="32" height="32"> **Cactus Sap** | 1½ | 2.0 | – | Cactus + Sugar + 2× Glass Bottle → 2 |
 | <img src="branding/items/milk_bottle.png" alt="" width="32" height="32"> **Milk Bottle** | 1 | 2.0 | Clears all effects, like a bucket of milk | Milk Bucket + 3× Glass Bottle → 3 |
-| <img src="branding/items/chocolate_milk_bottle.png" alt="" width="32" height="32"> **Chocolate Milk Bottle** | 1½ | 3.0 | Instant Health<br>Health Boost (0:20) | Milk Bottle + Cocoa Beans |
+| <img src="branding/items/chocolate_milk_bottle.png" alt="" width="32" height="32"> **Chocolate Milk Bottle** | 1½ | 3.0 | Regeneration (0:05)<br>Health Boost (0:20) | Milk Bottle + Cocoa Beans |
 | <img src="branding/items/sweet_berry_wine.png" alt="" width="32" height="32"> **Sweet Berry Wine** | 1½ | 2.0 | Nausea II (0:10) | 2× Glass Bottle + Sugar + Sweet Berries → 2 |
 | <img src="branding/items/glow_berry_wine.png" alt="" width="32" height="32"> **Glow Berry Wine** | 1½ | 2.0 | Nausea II (0:10)<br>Glowing (0:40) | Glow Berries + Sugar + 2× Glass Bottle → 2 |
 | <img src="branding/items/golden_berry_wine.png" alt="" width="32" height="32"> **Golden Berry Wine** | 1½ | 2.0 | Nausea II (0:10)<br>Absorption II (0:20) | Golden Berries + Sugar + 2× Glass Bottle → 2 |
@@ -97,22 +96,22 @@ Bottled, so you get the glass bottle back, and you can drink them even when you 
 <details>
 <summary><b>🍢 Skewers & sticks</b> (15 items)</summary>
 
-Two pieces of meat on a stick fill you up for longer, and the stick comes back.
+Two pieces of meat on a stick fill you up in one go, at least as much as eating them one by one, and the stick comes back.
 
 | Item | 🍗 Hunger | Saturation | Effects | How to get it |
 | --- | :-: | :-: | --- | --- |
-| <img src="branding/items/steak_skewer.png" alt="" width="32" height="32"> **Steak Skewer** | 4½ | 16.2 | – | 2× Steak + Stick |
-| <img src="branding/items/cooked_chicken_skewer.png" alt="" width="32" height="32"> **Chicken Skewer** | 3½ | 12.6 | – | 2× Cooked Chicken + Stick |
-| <img src="branding/items/cooked_porkchop_skewer.png" alt="" width="32" height="32"> **Pork Skewer** | 4½ | 16.2 | – | 2× Cooked Porkchop + Stick |
-| <img src="branding/items/cooked_mutton_skewer.png" alt="" width="32" height="32"> **Mutton Skewer** | 3½ | 12.6 | – | 2× Cooked Mutton + Stick |
-| <img src="branding/items/cooked_rabbit_skewer.png" alt="" width="32" height="32"> **Rabbit Skewer** | 3½ | 12.6 | – | 2× Cooked Rabbit + Stick |
-| <img src="branding/items/honey_roasted_chicken_skewer.png" alt="" width="32" height="32"> **Honey Roasted Chicken Skewer** | 5½ | 19.8 | Health Boost (0:30) | 2× Honey Roasted Chicken + Stick |
-| <img src="branding/items/seasoned_pork_skewer.png" alt="" width="32" height="32"> **Seasoned Pork Skewer** | 5½ | 19.8 | – | 2× Seasoned Pork + Stick |
-| <img src="branding/items/mixed_grill_skewer.png" alt="" width="32" height="32"> **Mixed Grill Skewer** | 6½ | 23.4 | – | Cooked Mutton + Honey Roasted Chicken + Stick |
-| <img src="branding/items/squid_tentacle_skewer.png" alt="" width="32" height="32"> **Squid Tentacle Skewer** | 4½ | 14.9 | – | 2× Cooked Squid Tentacle + Stick |
-| <img src="branding/items/glow_squid_tentacle_skewer.png" alt="" width="32" height="32"> **Glow Squid Tentacle Skewer** | 4½ | 14.9 | Night Vision (1:00) | 2× Cooked Glow Squid Tentacle + Stick |
-| <img src="branding/items/spider_leg_skewer.png" alt="" width="32" height="32"> **Spider Leg Skewer** | 4 | 9.6 | – | 2× Cooked Spider Leg + Stick |
-| <img src="branding/items/cave_spider_leg_skewer.png" alt="" width="32" height="32"> **Cave Spider Leg Skewer** | 4 | 9.6 | – | 2× Cooked Cave Spider Leg + Stick |
+| <img src="branding/items/steak_skewer.png" alt="" width="32" height="32"> **Steak Skewer** | 8½ | 20.0 | – | 2× Steak + Stick |
+| <img src="branding/items/cooked_chicken_skewer.png" alt="" width="32" height="32"> **Chicken Skewer** | 6½ | 16.9 | – | 2× Cooked Chicken + Stick |
+| <img src="branding/items/cooked_porkchop_skewer.png" alt="" width="32" height="32"> **Pork Skewer** | 8½ | 20.0 | – | 2× Cooked Porkchop + Stick |
+| <img src="branding/items/cooked_mutton_skewer.png" alt="" width="32" height="32"> **Mutton Skewer** | 6½ | 20.0 | – | 2× Cooked Mutton + Stick |
+| <img src="branding/items/cooked_rabbit_skewer.png" alt="" width="32" height="32"> **Rabbit Skewer** | 5½ | 14.3 | – | 2× Cooked Rabbit + Stick |
+| <img src="branding/items/honey_roasted_chicken_skewer.png" alt="" width="32" height="32"> **Honey Roasted Chicken Skewer** | 10 | 20.0 | Health Boost (0:30) | 2× Honey Roasted Chicken + Stick |
+| <img src="branding/items/seasoned_pork_skewer.png" alt="" width="32" height="32"> **Seasoned Pork Skewer** | 9½ | 20.0 | – | 2× Seasoned Pork + Stick |
+| <img src="branding/items/mixed_grill_skewer.png" alt="" width="32" height="32"> **Mixed Grill Skewer** | 8½ | 20.0 | – | Cooked Mutton + Honey Roasted Chicken + Stick |
+| <img src="branding/items/squid_tentacle_skewer.png" alt="" width="32" height="32"> **Squid Tentacle Skewer** | 6½ | 18.2 | – | 2× Cooked Squid Tentacle + Stick |
+| <img src="branding/items/glow_squid_tentacle_skewer.png" alt="" width="32" height="32"> **Glow Squid Tentacle Skewer** | 6½ | 18.2 | Night Vision (1:00) | 2× Cooked Glow Squid Tentacle + Stick |
+| <img src="branding/items/spider_leg_skewer.png" alt="" width="32" height="32"> **Spider Leg Skewer** | 5½ | 14.3 | – | 2× Cooked Spider Leg + Stick |
+| <img src="branding/items/cave_spider_leg_skewer.png" alt="" width="32" height="32"> **Cave Spider Leg Skewer** | 5½ | 14.3 | – | 2× Cooked Cave Spider Leg + Stick |
 | <img src="branding/items/marshmallow_on_a_stick.png" alt="" width="32" height="32"> **Marshmallow on a Stick** | 1½ | 8.0 | – | Marshmallow + Stick |
 | <img src="branding/items/smoldering_marshmallow.png" alt="" width="32" height="32"> **Smoldering Marshmallow** | 2½ | 8.0 | – | Cook Marshmallow on a Stick (Smoker, Campfire) |
 | <img src="branding/items/burnt_marshmallow_on_a_stick.png" alt="" width="32" height="32"> **Burnt Marshmallow on a Stick** | ½ | 0.7 | Blindness (0:05) | Burnt Marshmallow + Stick<br>Cook Marshmallow on a Stick (Furnace) |
@@ -120,9 +119,9 @@ Two pieces of meat on a stick fill you up for longer, and the stick comes back.
 </details>
 
 <details>
-<summary><b>🍰 Sweets</b> (17 items)</summary>
+<summary><b>🍰 Sweets</b> (18 items)</summary>
 
-Caramel, jelly, pies and other treats.
+Caramel, jelly, ice cream, pies and other treats.
 
 | Item | 🍗 Hunger | Saturation | Effects | How to get it |
 | --- | :-: | :-: | --- | --- |
@@ -135,19 +134,20 @@ Caramel, jelly, pies and other treats.
 | <img src="branding/items/caramel_chocolate.png" alt="" width="32" height="32"> **Caramel Chocolate** | 2 | 5.3 | – | Cocoa Beans + Caramel |
 | <img src="branding/items/caramel_chorus.png" alt="" width="32" height="32"> **Caramel Chorus** | 3 | 7.9 | Teleports you, like chorus fruit | Chorus Fruit + Caramel |
 | <img src="branding/items/jelly.png" alt="" width="32" height="32"> **Jelly** | 3½ | 9.2 | – | Sugar + 2 Gelatin + a flavour (the jelly takes its colour) |
+| <img src="branding/items/ice_cream.png" alt="" width="32" height="32"> **Ice Cream** | 3 | 4.2 | – | Milk Bottle + Snowball + Sugar + a flavour (the ice cream takes its colour) |
 | <img src="branding/items/marshmallow.png" alt="" width="32" height="32"> **Marshmallow** | 1½ | 8.0 | – | 2× Sugar + Gelatin |
 | <img src="branding/items/burnt_marshmallow.png" alt="" width="32" height="32"> **Burnt Marshmallow** | ½ | 0.7 | Blindness (0:05) | Cook Marshmallow (Furnace, Smoker, Campfire) |
-| <img src="branding/items/sweet_berry_pie.png" alt="" width="32" height="32"> **Sweet Berry Pie** | 3½ | 14.8 | – | Sweet Berries + Egg + Sugar |
-| <img src="branding/items/glow_berry_pie.png" alt="" width="32" height="32"> **Glow Berry Pie** | 3½ | 14.8 | Glowing (0:30) | Glow Berries + Egg + Sugar |
-| <img src="branding/items/golden_berry_pie.png" alt="" width="32" height="32"> **Golden Berry Pie** | 3½ | 14.8 | Absorption II (0:30) | Golden Berries + Egg + Sugar |
+| <img src="branding/items/sweet_berry_pie.png" alt="" width="32" height="32"> **Sweet Berry Pie** | 3½ | 4.2 | – | Sweet Berries + Egg + Sugar |
+| <img src="branding/items/glow_berry_pie.png" alt="" width="32" height="32"> **Glow Berry Pie** | 3½ | 4.2 | Glowing (0:30) | Glow Berries + Egg + Sugar |
+| <img src="branding/items/golden_berry_pie.png" alt="" width="32" height="32"> **Golden Berry Pie** | 3½ | 8.4 | Absorption II (0:30) | Golden Berries + Egg + Sugar |
 | <img src="branding/items/golden_berries.png" alt="" width="32" height="32"> **Golden Berries** | 1 | 4.0 | Haste (0:10) | 8× Gold Nugget + Sweet Berries |
 | <img src="branding/items/cake_slice.png" alt="" width="32" height="32"> **Cake Slice** | 1 | 0.4 | – | Cake → 7, one per bite of a placed cake |
-| <img src="branding/items/cookie_crumbs.png" alt="" width="32" height="32"> **Cookie Crumbs** | ½ | 2.0 | – | Cookie → 2 |
+| <img src="branding/items/cookie_crumbs.png" alt="" width="32" height="32"> **Cookie Crumbs** | ½ | 0.2 | – | Cookie → 2 |
 
 </details>
 
 <details>
-<summary><b>🍳 Snacks & mains</b> (22 items)</summary>
+<summary><b>🍳 Snacks & mains</b> (25 items)</summary>
 
 Breakfast, roasts and everything that comes out of the furnace.
 
@@ -157,11 +157,14 @@ Breakfast, roasts and everything that comes out of the furnace.
 | <img src="branding/items/honey_toast.png" alt="" width="32" height="32"> **Honey Toast** | 4 | 16.0 | – | Toast + Honey Bottle |
 | <img src="branding/items/creamy_honey_toast.png" alt="" width="32" height="32"> **Creamy Honey Toast** | 4½ | 18.0 | – | Cook Milk and Honey Bread (Furnace, Smoker) |
 | <img src="branding/items/milk_and_honey_bread.png" alt="" width="32" height="32"> **Milk and Honey Bread** | 3½ | 16.9 | – | Milk Bucket + 3× Honeyed Wheat |
-| <img src="branding/items/fried_egg.png" alt="" width="32" height="32"> **Fried Egg** | 2 | 10.0 | – | Cook Egg (Smoker); with Farmer's Delight installed, cooking an egg gives its fried egg instead |
-| <img src="branding/items/boiled_egg.png" alt="" width="32" height="32"> **Boiled Egg** | 1½ | 8.0 | – | Cook Egg (Furnace); Egg in a cooking pot with Farmer's Delight |
-| <img src="branding/items/honey_roasted_chicken.png" alt="" width="32" height="32"> **Honey Roasted Chicken** | 5 | 26.0 | – | Honey Bottle + Cooked Chicken + Spruce Leaves |
-| <img src="branding/items/seasoned_pork.png" alt="" width="32" height="32"> **Seasoned Pork** | 4½ | 21.6 | – | Oak Leaves + Cooked Porkchop + Birch Leaves |
+| <img src="branding/items/fried_egg.png" alt="" width="32" height="32"> **Fried Egg** | 2 | 4.8 | – | Cook Egg (Smoker); with Farmer's Delight installed, cooking an egg gives its fried egg instead |
+| <img src="branding/items/boiled_egg.png" alt="" width="32" height="32"> **Boiled Egg** | 1½ | 3.6 | – | Cook Egg (Furnace); Egg in a cooking pot with Farmer's Delight |
+| <img src="branding/items/full_breakfast.png" alt="" width="32" height="32"> **Full Breakfast** | 8 | 20.0 | – | Fried Egg + Toast + Cooked Bacon |
+| <img src="branding/items/honey_roasted_chicken.png" alt="" width="32" height="32"> **Honey Roasted Chicken** | 5 | 13.0 | – | Honey Bottle + Cooked Chicken + Spruce Leaves |
+| <img src="branding/items/seasoned_pork.png" alt="" width="32" height="32"> **Seasoned Pork** | 4½ | 14.4 | – | Oak Leaves + Cooked Porkchop + Birch Leaves |
+| <img src="branding/items/cooked_bacon.png" alt="" width="32" height="32"> **Cooked Bacon** | 2 | 6.4 | – | Cook Bacon (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_fish_fillet.png" alt="" width="32" height="32"> **Cooked Fish Fillet** | 3 | 7.9 | – | Cook Fish Fillet (Furnace, Smoker, Campfire) |
+| <img src="branding/items/sushi_roll.png" alt="" width="32" height="32"> **Sushi Roll** | 2 | 2.8 | – | Dried Kelp + Fish Fillet (eaten in half the time, like dried kelp) |
 | <img src="branding/items/cooked_spider_leg.png" alt="" width="32" height="32"> **Cooked Spider Leg** | 2½ | 6.0 | – | Cook Spider Leg (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_cave_spider_leg.png" alt="" width="32" height="32"> **Cooked Cave Spider Leg** | 2½ | 6.0 | – | Cook Cave Spider Leg (Furnace, Smoker, Campfire) |
 | <img src="branding/items/cooked_squid_tentacle.png" alt="" width="32" height="32"> **Cooked Squid Tentacle** | 3 | 7.9 | – | Cook Squid Tentacle (Furnace, Smoker, Campfire) |
@@ -179,7 +182,7 @@ Breakfast, roasts and everything that comes out of the furnace.
 </details>
 
 <details>
-<summary><b>🥩 Raw ingredients</b> (11 items)</summary>
+<summary><b>🥩 Raw ingredients</b> (13 items)</summary>
 
 Edible in a pinch, but much better cooked or crafted into something.
 
@@ -192,9 +195,11 @@ Edible in a pinch, but much better cooked or crafted into something.
 | <img src="branding/items/bat_wing.png" alt="" width="32" height="32"> **Bat Wing** | 1 | 1.0 | Nausea (0:10), 70% chance<br>Poison (0:10), 40% chance | Dropped by bats |
 | <img src="branding/items/illager_flesh.png" alt="" width="32" height="32"> **Illager Flesh** | 2 | 3.0 | Hunger (0:15), 70% chance | Dropped by pillagers, vindicators, evokers, illusioners and illagers from other mods |
 | <img src="branding/items/fish_fillet.png" alt="" width="32" height="32"> **Fish Fillet** | 1 | 2.0 | – | raw cod or salmon |
+| <img src="branding/items/bacon.png" alt="" width="32" height="32"> **Bacon** | 1 | 1.2 | – | Raw Porkchop + Shears → 2 (the shears lose 1 durability) |
 | <img src="branding/items/gelatin.png" alt="" width="32" height="32"> **Gelatin** | 1 | 2.0 | – | Cook Bone (Furnace, Smoker, Campfire) |
 | <img src="branding/items/honeyed_wheat.png" alt="" width="32" height="32"> **Honeyed Wheat** | – | – | – | 2× Wheat + Honey Bottle → 2 |
 | <img src="branding/items/fish_bones.png" alt="" width="32" height="32"> **Fish Bones** | – | – | – | Cook any fish (Blast Furnace) |
+| <img src="branding/items/bowl_of_water.png" alt="" width="32" height="32"> **Bowl of Water** | – | – | – | Bowl + Water Bottle (you get the glass bottle back) |
 | <img src="branding/items/bowl_of_fish_bones.png" alt="" width="32" height="32"> **Bowl of Fish Bones** | – | – | – | Bowl of Water + Fish Bones |
 
 </details>
@@ -231,18 +236,18 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 
 **Caramel apples.** Melt sugar into caramel in a furnace or smoker, then craft it with an apple. Use a red apple or a green apple and you'll see which one is under the coat. Caramel also coats sweet berries, glow berries, melon, pumpkin, chorus fruit and cocoa beans.
 
-**Jelly.** Craft sugar and two gelatin (cooked bones) with a flavour. The jelly takes the colour of whatever you flavoured it with:
+**Jelly and ice cream.** For jelly, craft sugar and two gelatin (cooked bones) with a flavour. For ice cream, craft a milk bottle, a snowball and sugar with a flavour; you get the glass bottle back. Both take the colour of whatever you flavoured them with:
 
-| Jelly | Flavour |
+| Colour | Flavour |
 | --- | --- |
-| <img src="branding/items/jelly_red.png" alt="" width="32" height="32"> Red | Apple, Sweet Berries, Melon Slice, Glistering Melon Slice |
-| <img src="branding/items/jelly_green.png" alt="" width="32" height="32"> Green | Green Apple |
-| <img src="branding/items/jelly_yellow.png" alt="" width="32" height="32"> Yellow | Golden Apple, Enchanted Golden Apple, Glow Berries, Honey Bottle, Golden Berries |
-| <img src="branding/items/jelly_orange.png" alt="" width="32" height="32"> Orange | Cookie Crumbs, Caramel, Pumpkin Slice |
-| <img src="branding/items/jelly_purple.png" alt="" width="32" height="32"> Purple | Chorus Fruit |
-| <img src="branding/items/jelly_white.png" alt="" width="32" height="32"> White | Milk Bottle, Marshmallow |
-| <img src="branding/items/jelly_brown.png" alt="" width="32" height="32"> Brown | Cocoa Beans |
-| <img src="branding/items/jelly_fiery.png" alt="" width="32" height="32"> Fiery | Blaze Powder, Magma Cream |
+| <img src="branding/items/jelly_red.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_red.png" alt="" width="32" height="32"> Red | Apple, Sweet Berries, Melon Slice, Glistering Melon Slice |
+| <img src="branding/items/jelly_green.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_green.png" alt="" width="32" height="32"> Green | Green Apple |
+| <img src="branding/items/jelly_yellow.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_yellow.png" alt="" width="32" height="32"> Yellow | Golden Apple, Enchanted Golden Apple, Glow Berries, Honey Bottle, Golden Berries |
+| <img src="branding/items/jelly_orange.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_orange.png" alt="" width="32" height="32"> Orange | Cookie Crumbs, Caramel, Pumpkin Slice |
+| <img src="branding/items/jelly_purple.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_purple.png" alt="" width="32" height="32"> Purple | Chorus Fruit |
+| <img src="branding/items/jelly_white.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_white.png" alt="" width="32" height="32"> White | Milk Bottle, Marshmallow |
+| <img src="branding/items/jelly_brown.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_brown.png" alt="" width="32" height="32"> Brown | Cocoa Beans |
+| <img src="branding/items/jelly_fiery.png" alt="" width="32" height="32"> <img src="branding/items/ice_cream_fiery.png" alt="" width="32" height="32"> Fiery | Blaze Powder, Magma Cream |
 
 **Fish soup, step by step.**
 
@@ -254,6 +259,8 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 
 **Marshmallows.** Craft sugar, gelatin and sugar in a row for a marshmallow and put it on a stick. Hold it over a **campfire** or put it in a **smoker** for a smoldering marshmallow; a furnace burns it.
 
+**Full breakfast.** Cut a raw porkchop with shears for 2 rashers of bacon and cook them, then craft a cooked rasher with a fried egg and toast.
+
 **Handy extras.**
 
 | Recipe | Result |
@@ -261,7 +268,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 | Green Apple surrounded by 8 Gold Ingots | Golden Apple |
 | 9 Pumpkin Slices | Pumpkin |
 
-All recipes are ordinary data files under `data/food_enhancements`, so a datapack can change any of them. The flavours jelly accepts come from the `food_enhancements:jelly_ingredients` item tag.
+All recipes are ordinary data files under `data/food_enhancements`, so a datapack can change any of them. Jelly and ice cream take their flavours from one item tag per colour, `food_enhancements:flavours/red` to `flavours/fiery`, and caramel apples from `food_enhancements:apples/red` and `apples/green`: an ingredient added to one of them works in the recipe and gives that colour.
 
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
@@ -276,7 +283,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes, and the 26.4 jar on the 26.4.1 hotfix. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
-**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad or fungi stew, no village loot or trades, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Bat soup, the honey roasted chicken skewer and cake slices keep their old values there, and a suspicious substance still crafts into slime balls.
+**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts or ice cream, no village loot or trades, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, a bowl of water can still be eaten and uses up the glass bottle, and a suspicious substance still crafts into slime balls.
 
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes and drops, so it's safe to add to an existing world.
 
@@ -287,11 +294,11 @@ For multiplayer, install it on the server and on every client. The mod only adds
 - **Wolves:** the meaty foods count as meat, so you can feed them to your dog.
 - **Common tags:** the food is in the `c:` tags other mods read, such as `c:foods/raw_meat`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/golden` and `c:drinks/milk` (`c:foods` and the `forge:` food tags on 1.20.1).
 - **Ingredients from other mods:** recipes take eggs, milk bottles, pumpkin slices and cooked fish fillets from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices`, `cooked_fish_fillets` and `shears` item tags.
-- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg comes from the cooking pot, so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, and its cooked cod and salmon slices go into fish soup. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
+- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg comes from the cooking pot, so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, its cooked cod and salmon slices go into fish soup, and its fried egg and cooked bacon into a full breakfast. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
 - **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
 - **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
 - **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot and cake slices.
-- **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly colour and both caramel apples are listed on their own, and the jelly and caramel apple recipes show up for each of them. JEI, REI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
+- **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly and ice cream colour and both caramel apples are listed on their own, and their recipes show up for each of them. JEI, REI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
 - **Diet:** the mob drops and jerky are in `diet:proteins`, fungi stew in `diet:vegetables` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
 - **Tough As Nails:** the 13 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water.
 - **Datapacks:** every recipe, loot table and tag can be overridden with a datapack.
@@ -305,7 +312,7 @@ Found a mod that doesn't get along? Please [open an issue](https://github.com/IS
 From birch leaves, the same way red apples come from oak leaves. Break the leaves by hand or with a tool (shears and Silk Touch give you the leaves instead); Fortune helps. Village house chests sometimes hold a few, and some farmers sell them.
 
 **Why can't I eat my bowl of water?**
-You can, it just doesn't fill you up. It's an ingredient for fish stock.
+It's an ingredient for fish stock, not a meal.
 
 **How do I get pumpkin slices?**
 Craft a pumpkin with shears: you get 9 slices and the shears lose one point of durability. A pumpkin on its own still crafts into 4 pumpkin seeds, as in vanilla.
@@ -348,7 +355,7 @@ python3 tools/generate_data.py
 | [`1.21.1/`](1.21.1) | The 1.21.1 build: `common`, `fabric`, `forge` and `neoforge` |
 | [`26.1/`](26.1), [`26.2/`](26.2), [`26.3/`](26.3), [`26.4/`](26.4) | One build per Minecraft 26 drop: `common`, `fabric`, `forge` (not on 26.2) and `neoforge`. `26.1/` covers 26.1, 26.1.1 and 26.1.2, and `26.4/` covers 26.4 and 26.4.1 |
 | `<version>/common/` | Shared code (items, recipes, loot) and loot tables in the format of that Minecraft version. In the LTS versions, `src/generated/` holds the recipes, advancements and tags written from `shared/data/`; 26.2 and 26.3 keep theirs in `src/main/resources/` |
-| `<version>/<loader>/` | The entrypoints for each loader, plus the odd recipe that needs a loader-specific ingredient |
+| `<version>/<loader>/` | The entrypoints for each loader |
 | [`shared/resources/`](shared/resources) | Textures, models, translations and the mod icon, used by every version |
 | [`shared/data/`](shared/data) | Recipes, tags and compost values for the LTS versions, in one format (see [`tools/generate_data.py`](tools/generate_data.py)) |
 | [`tools/`](tools) | The data generator and the server smoke test |

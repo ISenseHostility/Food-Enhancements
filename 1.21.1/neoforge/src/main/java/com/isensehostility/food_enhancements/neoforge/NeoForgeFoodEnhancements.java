@@ -51,7 +51,7 @@ public class NeoForgeFoodEnhancements {
         });
     }
 
-    /** Balm adds the plain Caramel Apple and Jelly to the tab; list each variant instead, so recipe viewers show every colour. */
+    /** Balm adds the plain Caramel Apple, Jelly and Ice Cream to the tab; list each variant instead, so recipe viewers show every colour. */
     private void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (!event.getTabKey().location().equals(FoodEnhancements.id(FoodEnhancements.MOD_ID))) {
             return;

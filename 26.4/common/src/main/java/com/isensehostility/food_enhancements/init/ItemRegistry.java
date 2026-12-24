@@ -59,11 +59,15 @@ public class ItemRegistry {
     public static Supplier<Item> GELATIN;
     public static Supplier<Item> ILLAGER_FLESH;
     public static Supplier<Item> FISH_FILLET;
+    public static Supplier<Item> SUSHI_ROLL;
     public static Supplier<Item> FRIED_EGG;
     public static Supplier<Item> COOKED_FISH_FILLET;
     public static Supplier<Item> BAT_WING;
     public static Supplier<Item> COOKED_BAT_WING;
     public static Supplier<Item> JERKY;
+    public static Supplier<Item> BACON;
+    public static Supplier<Item> COOKED_BACON;
+    public static Supplier<Item> FULL_BREAKFAST;
     public static Supplier<Item> GRATED_GOLDEN_CARROT;
     public static Supplier<Item> GOLDEN_BERRY_PIE;
     public static Supplier<Item> CREAMY_HONEY_TOAST;
@@ -73,6 +77,7 @@ public class ItemRegistry {
     public static Supplier<Item> CARAMEL;
     public static Supplier<Item> CARAMEL_APPLE;
     public static Supplier<Item> JELLY;
+    public static Supplier<Item> ICE_CREAM;
     public static Supplier<Item> CARAMEL_MELON;
     public static Supplier<Item> CARAMEL_CHORUS;
     public static Supplier<Item> CARAMEL_PUMPKIN;
@@ -87,7 +92,6 @@ public class ItemRegistry {
     public static Supplier<Item> CARROT_SALAD;
     public static Supplier<Item> MASHED_POTATOES;
     public static Supplier<Item> SPIDER_SOUP;
-    public static Supplier<Item> BOWL_OF_WATER;
     public static Supplier<Item> FISH_SOUP;
     public static Supplier<Item> FISH_STOCK;
     public static Supplier<Item> BAT_SOUP;
@@ -131,6 +135,7 @@ public class ItemRegistry {
     // Ingredients
     public static Supplier<Item> HONEYED_WHEAT;
     public static Supplier<Item> FISH_BONES;
+    public static Supplier<Item> BOWL_OF_WATER;
     public static Supplier<Item> BOWL_OF_FISH_BONES;
 
     private static final List<Supplier<Item>> ALL = new ArrayList<>();
@@ -146,15 +151,15 @@ public class ItemRegistry {
         items = registrar.scoped(Registries.ITEM, FoodEnhancements.MOD_ID);
 
         // Regular food
-        BOILED_EGG = food("boiled_egg", food(3, 1.33F), 16);
+        BOILED_EGG = food("boiled_egg", food(3, 0.6F), 16);
         ROASTED_PUMPKIN_SEEDS = food("roasted_pumpkin_seeds", food(2, 0.5F));
         PUMPKIN_SLICE = food("pumpkin_slice", food(2, 0.5F));
-        SWEET_BERRY_PIE = food("sweet_berry_pie", food(7, 1.06F));
+        SWEET_BERRY_PIE = food("sweet_berry_pie", food(7, 0.3F));
         GREEN_APPLE = food("green_apple", food(4, 1.0F));
         GRATED_CARROT = food("grated_carrot", food(2, 0.5F));
-        HONEY_ROASTED_CHICKEN = food("honey_roasted_chicken", food(10, 1.3F));
+        HONEY_ROASTED_CHICKEN = food("honey_roasted_chicken", food(10, 0.65F));
         HONEY_TOAST = food("honey_toast", food(8, 1.0F));
-        SEASONED_PORK = food("seasoned_pork", food(9, 1.2F));
+        SEASONED_PORK = food("seasoned_pork", food(9, 0.8F));
         TOAST = food("toast", food(6, 0.83F));
         MILK_AND_HONEY_BREAD = food("milk_and_honey_bread", food(7, 1.21F));
         SPIDER_LEG = food("spider_leg", food(2, 0.25F)
@@ -168,7 +173,7 @@ public class ItemRegistry {
                 .effect(MobEffects.HASTE, 200, 0, 1.0F));
         // A cake cuts into 7 slices, one per bite of a placed cake, and each fills you up as much as a bite.
         CAKE_SLICE = food("cake_slice", food(2, 0.1F), 16);
-        COOKIE_CRUMBS = food("cookie_crumbs", food(1, 1.0F));
+        COOKIE_CRUMBS = food("cookie_crumbs", food(1, 0.1F));
         COOKED_MUSHROOM = food("cooked_mushroom", food(2, 0.5F));
         ROASTED_BEETROOT = food("roasted_beetroot", food(3, 0.6F));
         SQUID_TENTACLE = food("squid_tentacle", food(3, 0.83F)
@@ -182,7 +187,10 @@ public class ItemRegistry {
         ILLAGER_FLESH = food("illager_flesh", food(4, 0.37F)
                 .effect(MobEffects.HUNGER, 300, 0, 0.7F));
         FISH_FILLET = food("fish_fillet", food(2, 0.5F));
-        FRIED_EGG = food("fried_egg", food(4, 1.25F));
+        // Eaten as fast as dried kelp.
+        SUSHI_ROLL = register("sushi_roll", properties -> food(4, 0.35F)
+                .apply(properties, Consumables.defaultFood().consumeSeconds(0.8F)));
+        FRIED_EGG = food("fried_egg", food(4, 0.6F));
         COOKED_FISH_FILLET = food("cooked_fish_fillet", food(6, 0.66F));
         BAT_WING = food("bat_wing", food(2, 0.25F)
                 .effect(MobEffects.NAUSEA, 200, 0, 0.7F)
@@ -191,12 +199,16 @@ public class ItemRegistry {
                 .effect(MobEffects.NAUSEA, 200, 0, 0.3F));
         // Rotten flesh dried on a campfire or in a smoker, which takes the food poisoning out of it.
         JERKY = food("jerky", food(5, 0.5F));
+        // A porkchop cuts into 2 rashers.
+        BACON = food("bacon", food(2, 0.3F));
+        COOKED_BACON = food("cooked_bacon", food(4, 0.8F));
+        FULL_BREAKFAST = food("full_breakfast", food(16, 0.625F), 16);
         GRATED_GOLDEN_CARROT = food("grated_golden_carrot", food(3, 0.5F)
                 .effect(MobEffects.NIGHT_VISION, 400, 0, 1.0F));
-        GOLDEN_BERRY_PIE = food("golden_berry_pie", food(7, 1.06F)
+        GOLDEN_BERRY_PIE = food("golden_berry_pie", food(7, 0.6F)
                 .effect(MobEffects.ABSORPTION, 600, 1, 1.0F));
         CREAMY_HONEY_TOAST = food("creamy_honey_toast", food(9, 1.0F));
-        GLOW_BERRY_PIE = food("glow_berry_pie", food(7, 1.06F)
+        GLOW_BERRY_PIE = food("glow_berry_pie", food(7, 0.3F)
                 .effect(MobEffects.GLOWING, 600, 0, 1.0F));
         MARSHMALLOW = food("marshmallow", food(3, 1.33F));
         BURNT_MARSHMALLOW = food("burnt_marshmallow", food(1, 0.33F)
@@ -204,6 +216,7 @@ public class ItemRegistry {
         CARAMEL = food("caramel", food(2, 0.66F));
         CARAMEL_APPLE = food("caramel_apple", food(6, 0.66F));
         JELLY = food("jelly", food(7, 0.66F));
+        ICE_CREAM = food("ice_cream", food(6, 0.35F));
         CARAMEL_MELON = food("caramel_melon", food(4, 0.66F));
         // Teleports like a chorus fruit, with the same cooldown.
         CARAMEL_CHORUS = register("caramel_chorus", properties -> food(6, 0.66F).teleport()
@@ -222,11 +235,10 @@ public class ItemRegistry {
                 .effect(MobEffects.RESISTANCE, 400, 1, 1.0F));
         PUMPKIN_SOUP = bowl("pumpkin_soup", food(5, 1.2F));
         CARROT_SALAD = bowl("carrot_salad", food(9, 0.66F));
-        MASHED_POTATOES = bowl("mashed_potatoes", food(9, 1.22F));
-        SPIDER_SOUP = bowl("spider_soup", food(11, 1.0F)
+        MASHED_POTATOES = bowl("mashed_potatoes", food(10, 0.75F));
+        SPIDER_SOUP = bowl("spider_soup", food(11, 0.9F)
                 .effect(MobEffects.HUNGER, 300, 0, 1.0F)
                 .effect(MobEffects.WEAKNESS, 200, 0, 0.2F));
-        BOWL_OF_WATER = bowl("bowl_of_water", food(0, 0.0F));
         FISH_SOUP = bowl("fish_soup", food(9, 0.8F));
         FISH_STOCK = bowl("fish_stock", food(2, 1.0F));
         BAT_SOUP = bowl("bat_soup", food(8, 0.6F)
@@ -260,7 +272,7 @@ public class ItemRegistry {
         // Clears status effects, like a bucket of milk.
         MILK_BOTTLE = drink("milk_bottle", food(2, 0.5F).clearEffects());
         CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
-                .effect(MobEffects.INSTANT_HEALTH, 1, 0, 1.0F)
+                .effect(MobEffects.REGENERATION, 100, 0, 1.0F)
                 .effect(MobEffects.HEALTH_BOOST, 400, 0, 1.0F));
         PUMPKIN_JUICE = drink("pumpkin_juice", food(3, 0.33F));
         GOLDEN_BERRY_WINE = drink("golden_berry_wine", food(3, 0.33F)
@@ -270,29 +282,31 @@ public class ItemRegistry {
                 .effect(MobEffects.NAUSEA, 200, 1, 1.0F)
                 .effect(MobEffects.GLOWING, 800, 0, 1.0F));
 
-        // Food on a stick: hands the stick back when eaten
+        // Food on a stick: hands the stick back when eaten. A skewer fills you up at least as much as its
+        // two pieces eaten on their own, up to the 20 points of saturation a player can hold.
         MARSHMALLOW_ON_A_STICK = stick("marshmallow_on_a_stick", food(3, 1.33F));
         BURNT_MARSHMALLOW_ON_A_STICK = stick("burnt_marshmallow_on_a_stick", food(1, 0.33F)
                 .effect(MobEffects.BLINDNESS, 100, 0, 1.0F));
         SMOLDERING_MARSHMALLOW = stick("smoldering_marshmallow", food(5, 0.8F));
-        COOKED_CHICKEN_SKEWER = stick("cooked_chicken_skewer", food(7, 0.9F));
-        COOKED_PORKCHOP_SKEWER = stick("cooked_porkchop_skewer", food(9, 0.9F));
-        COOKED_MUTTON_SKEWER = stick("cooked_mutton_skewer", food(7, 0.9F));
-        STEAK_SKEWER = stick("steak_skewer", food(9, 0.9F));
-        COOKED_RABBIT_SKEWER = stick("cooked_rabbit_skewer", food(7, 0.9F));
-        HONEY_ROASTED_CHICKEN_SKEWER = stick("honey_roasted_chicken_skewer", food(11, 0.9F)
+        COOKED_CHICKEN_SKEWER = stick("cooked_chicken_skewer", food(13, 0.65F));
+        COOKED_PORKCHOP_SKEWER = stick("cooked_porkchop_skewer", food(17, 0.588F));
+        COOKED_MUTTON_SKEWER = stick("cooked_mutton_skewer", food(13, 0.769F));
+        STEAK_SKEWER = stick("steak_skewer", food(17, 0.588F));
+        COOKED_RABBIT_SKEWER = stick("cooked_rabbit_skewer", food(11, 0.65F));
+        HONEY_ROASTED_CHICKEN_SKEWER = stick("honey_roasted_chicken_skewer", food(20, 0.5F)
                 .effect(MobEffects.HEALTH_BOOST, 600, 0, 1.0F));
-        MIXED_GRILL_SKEWER = stick("mixed_grill_skewer", food(13, 0.9F));
-        SEASONED_PORK_SKEWER = stick("seasoned_pork_skewer", food(11, 0.9F));
-        SQUID_TENTACLE_SKEWER = stick("squid_tentacle_skewer", food(9, 0.83F));
-        GLOW_SQUID_TENTACLE_SKEWER = stick("glow_squid_tentacle_skewer", food(9, 0.83F)
+        MIXED_GRILL_SKEWER = stick("mixed_grill_skewer", food(17, 0.588F));
+        SEASONED_PORK_SKEWER = stick("seasoned_pork_skewer", food(19, 0.526F));
+        SQUID_TENTACLE_SKEWER = stick("squid_tentacle_skewer", food(13, 0.7F));
+        GLOW_SQUID_TENTACLE_SKEWER = stick("glow_squid_tentacle_skewer", food(13, 0.7F)
                 .effect(MobEffects.NIGHT_VISION, 1200, 0, 1.0F));
-        SPIDER_LEG_SKEWER = stick("spider_leg_skewer", food(8, 0.6F));
-        CAVE_SPIDER_LEG_SKEWER = stick("cave_spider_leg_skewer", food(8, 0.6F));
+        SPIDER_LEG_SKEWER = stick("spider_leg_skewer", food(11, 0.65F));
+        CAVE_SPIDER_LEG_SKEWER = stick("cave_spider_leg_skewer", food(11, 0.65F));
 
         // Ingredients
         HONEYED_WHEAT = register("honeyed_wheat", properties -> properties);
         FISH_BONES = register("fish_bones", properties -> properties);
+        BOWL_OF_WATER = register("bowl_of_water", properties -> properties.stacksTo(16));
         BOWL_OF_FISH_BONES = register("bowl_of_fish_bones", properties -> properties.stacksTo(16));
 
         if (!NAMES.containsAll(Compostables.CHANCES.keySet())) {

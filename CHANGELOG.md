@@ -2,6 +2,46 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
 
+## 26.4.6 · 26.1.5 · 21.1.6 · 20.1.6
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Ice cream: a milk bottle, a snowball, sugar and a flavour, filling 3 drumsticks. It takes the same flavours as jelly and comes in the same 8 colours. You get the glass bottle back.
+- Bacon: a raw porkchop cut with shears gives 2 rashers. Cooked in a furnace, smoker or campfire, a rasher fills 2 drumsticks.
+- Full breakfast: a fried egg, toast and cooked bacon, filling 8 drumsticks.
+- Sushi roll: dried kelp and a fish fillet, filling 2 drumsticks. No cooking needed, and it's eaten in half the time, like dried kelp.
+
+### Fixed
+
+- Skewers fill you up at least as much as the two pieces on them. They used to give less, so a steak skewer was worth little more than one of its two steaks.
+- No food promises more than 20 saturation, the most a player can have.
+- Making a bowl of water gives the glass bottle back.
+- A bowl of water can no longer be eaten for nothing. It's an ingredient, like the bowl of fish bones.
+- Flavours and apples that data packs and other mods add give jelly and caramel apples a colour. There's an item tag per colour: `food_enhancements:flavours/red`, `green`, `yellow`, `orange`, `purple`, `white`, `brown` and `fiery`, and `food_enhancements:apples/red` and `green`. Additions to `food_enhancements:jelly_ingredients` still work, without a colour.
+
+### Changed
+
+- Skewers, in drumsticks and saturation:
+  - Steak, pork: 8½ and 20.0 (was 4½ and 16.2)
+  - Mixed grill: 8½ and 20.0 (was 6½ and 23.4)
+  - Honey roasted chicken: 10 and 20.0 (was 5½ and 19.8)
+  - Seasoned pork: 9½ and 20.0 (was 5½ and 19.8)
+  - Mutton: 6½ and 20.0 (was 3½ and 12.6)
+  - Chicken: 6½ and 16.9 (was 3½ and 12.6)
+  - Rabbit: 5½ and 14.3 (was 3½ and 12.6)
+  - Squid and glow squid tentacle: 6½ and 18.2 (was 4½ and 14.9)
+  - Spider leg and cave spider leg: 5½ and 14.3 (was 4 and 9.6)
+- Food that was far more filling than what it's made from gives less saturation: honey roasted chicken 13.0 (was 26.0), seasoned pork 14.4 (was 21.6), fried egg 4.8 (was 10.0), boiled egg 3.6 (was 8.0), sweet berry and glow berry pie 4.2 (was 14.8), golden berry pie 8.4 (was 14.8), spider soup 19.8 (was 22.0) and cookie crumbs 0.2 (was 2.0), so 2 crumbs give what the cookie does.
+- Mashed potatoes fill 5 drumsticks with 15.0 saturation, instead of 4½ and 22.0.
+- Chocolate milk gives Regeneration for 5 seconds instead of Instant Health, which made it a potion of healing that stacks. It still gives Health Boost.
+
+### Compatibility
+
+- With Farmer's Delight, its fried egg and cooked bacon go into a full breakfast too.
+- Bacon and cooked bacon are in `c:foods/raw_bacon` and `c:foods/cooked_bacon`, and in the raw meat, cooked meat and `minecraft:meat` tags (`forge:raw_bacon`, `forge:cooked_bacon` and `c:foods` on 1.20.1). Sushi rolls, full breakfasts and ice cream are in `c:foods`.
+
 ## 26.4.5 · 26.1.4 · 21.1.5 · 20.1.5
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).

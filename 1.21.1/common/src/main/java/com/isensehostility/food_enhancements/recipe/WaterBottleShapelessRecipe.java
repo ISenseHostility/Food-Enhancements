@@ -15,7 +15,8 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.level.Level;
 
 /**
- * A shapeless recipe in which every {@code minecraft:potion} ingredient has to be a water bottle.
+ * A shapeless recipe in which every {@code minecraft:potion} ingredient has to be a water bottle, and
+ * which hands the empty bottle back (the game keeps it, as potions have no crafting remainder).
  * Recipe files can't ask for a potion's contents without a loader-specific ingredient (and Forge
  * has none for item components), so the check lives here and works the same on every loader.
  */
@@ -52,6 +53,17 @@ public class WaterBottleShapelessRecipe extends ShapelessRecipe {
             }
         }
         return super.matches(input, level);
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        NonNullList<ItemStack> remaining = super.getRemainingItems(input);
+        for (int slot = 0; slot < remaining.size(); slot++) {
+            if (input.getItem(slot).is(Items.POTION)) {
+                remaining.set(slot, new ItemStack(Items.GLASS_BOTTLE));
+            }
+        }
+        return remaining;
     }
 
     @Override

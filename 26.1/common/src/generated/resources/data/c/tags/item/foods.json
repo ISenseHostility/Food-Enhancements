@@ -15,7 +15,6 @@
     "food_enhancements:beetroot_salad",
     "food_enhancements:mashed_potatoes",
     "food_enhancements:glistering_fruit_bowl",
-    "food_enhancements:bowl_of_water",
     "food_enhancements:marshmallow_on_a_stick",
     "food_enhancements:burnt_marshmallow_on_a_stick",
     "food_enhancements:smoldering_marshmallow",
@@ -30,6 +29,9 @@
     "food_enhancements:squid_tentacle_skewer",
     "food_enhancements:glow_squid_tentacle_skewer",
     "food_enhancements:spider_leg_skewer",
-    "food_enhancements:cave_spider_leg_skewer"
+    "food_enhancements:cave_spider_leg_skewer",
+    "food_enhancements:sushi_roll",
+    "food_enhancements:full_breakfast",
+    "food_enhancements:ice_cream"
   ]
 }

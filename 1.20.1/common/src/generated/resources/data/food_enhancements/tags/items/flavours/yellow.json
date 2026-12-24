@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:golden_apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:glow_berries",
+    "minecraft:honey_bottle",
+    "food_enhancements:golden_berries"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "food_enhancements:cooked_bacon",
+    {
+      "id": "farmersdelight:cooked_bacon",
+      "required": false
+    }
+  ]
+}

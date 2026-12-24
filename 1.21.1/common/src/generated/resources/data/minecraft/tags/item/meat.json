@@ -14,6 +14,8 @@
     "food_enhancements:illager_flesh",
     "food_enhancements:bat_wing",
     "food_enhancements:cooked_bat_wing",
-    "food_enhancements:jerky"
+    "food_enhancements:jerky",
+    "food_enhancements:bacon",
+    "food_enhancements:cooked_bacon"
   ]
 }

@@ -29,7 +29,7 @@ public class FabricFoodEnhancements implements ModInitializer {
             }
         });
 
-        // Balm adds the plain Caramel Apple and Jelly to the tab; list each variant instead, so recipe viewers show every colour.
+        // Balm adds the plain Caramel Apple, Jelly and Ice Cream to the tab; list each variant instead, so recipe viewers show every colour.
         ItemGroupEvents.modifyEntriesEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB, FoodEnhancements.id(FoodEnhancements.MOD_ID)))
                 .register(entries -> {
                     FoodVariants.expandInTab(entries.getDisplayStacks());

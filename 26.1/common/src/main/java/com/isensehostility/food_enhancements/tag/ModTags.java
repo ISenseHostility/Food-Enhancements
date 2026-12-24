@@ -9,15 +9,16 @@ import static com.isensehostility.food_enhancements.FoodEnhancements.id;
 /** Item tags the mod's code reads. Their contents are in data/food_enhancements/tags. */
 public final class ModTags {
 
-    /** Milk bottles from this mod and others, such as Farmer's Delight. */
-    public static final TagKey<Item> MILK_BOTTLES = item("milk_bottles");
-    /** Pumpkin slices from this mod and others, such as Farmer's Delight. */
-    public static final TagKey<Item> PUMPKIN_SLICES = item("pumpkin_slices");
+    /** Apples that make a red caramel apple. */
+    public static final TagKey<Item> RED_APPLES = item("apples/red");
+    /** Apples that make a green caramel apple. */
+    public static final TagKey<Item> GREEN_APPLES = item("apples/green");
 
     private ModTags() {
     }
 
-    private static TagKey<Item> item(String name) {
+    /** One of the mod's item tags. */
+    public static TagKey<Item> item(String name) {
         return TagKey.create(Registries.ITEM, id(name));
     }
 }

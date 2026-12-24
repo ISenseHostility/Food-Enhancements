@@ -2,6 +2,7 @@ package com.isensehostility.food_enhancements.recipe;
 
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
 import net.minecraft.core.Holder;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -23,7 +24,8 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 /**
- * A shapeless recipe in which every {@code minecraft:potion} ingredient has to be a water bottle.
+ * A shapeless recipe in which every {@code minecraft:potion} ingredient has to be a water bottle, and
+ * which hands the empty bottle back (the game keeps it, as potions have no crafting remainder).
  * Recipe files can't ask for a potion's contents without a loader-specific ingredient (and Forge
  * has none for item components), so the check lives here and works the same on every loader.
  */
@@ -42,6 +44,17 @@ public class WaterBottleShapelessRecipe extends CustomShapelessRecipe {
             }
         }
         return super.matches(input, level);
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        NonNullList<ItemStack> remaining = super.getRemainingItems(input);
+        for (int slot = 0; slot < remaining.size(); slot++) {
+            if (input.getItem(slot).is(Items.POTION)) {
+                remaining.set(slot, new ItemStack(Items.GLASS_BOTTLE));
+            }
+        }
+        return remaining;
     }
 
     /** Same as vanilla's, but the recipe book and recipe viewers show a water bottle instead of an empty potion. */

@@ -14,12 +14,17 @@
 #   - a composter takes the mod's food (a hopper feeds it toast);
 #   - a furnace boils an egg and a smoker fries one, the recipes that make way for Farmer's Delight's
 #     fried egg when it's installed;
-#   - a smoker dries rotten flesh into jerky while a furnace doesn't, and a furnace roasts beetroot;
+#   - a smoker dries rotten flesh into jerky while a furnace doesn't, and a furnace roasts beetroot
+#     and cooks bacon;
 #   - shears cut a pumpkin into slices and lose one point of durability, or break on their last
 #     one, while a pumpkin on its own still crafts into vanilla's pumpkin seeds (1.21.1 and newer,
 #     which have the crafter);
 #   - a cake crafts into 7 slices and suspicious substance no longer crafts into slime balls (1.21.1
 #     and newer);
+#   - a bowl of water hands the glass bottle back and isn't food, shears cut a porkchop into 2
+#     rashers, and sushi rolls and full breakfasts craft (1.21.1 and newer);
+#   - jelly, ice cream and caramel apples take their colour from the item tags, including from
+#     ingredients a data pack adds to them (1.21.1 and newer);
 #   - the mod's items are in the tags other mods read (1.21.1 and newer, which have `execute if items`).
 set -euo pipefail
 
@@ -76,6 +81,12 @@ pack="$run/world/datapacks/fe_smoke"
 mkdir -p "$pack/data/fe_smoke/$functions" "$pack/data/minecraft/tags/$functions"
 echo "$mcmeta" > "$pack/pack.mcmeta"
 echo '{"values":["fe_smoke:start"]}' > "$pack/data/minecraft/tags/$functions/load.json"
+# Ingredients a data pack adds: beetroot flavours jelly and ice cream red, a potato passes for a green apple
+if $newer; then
+  mkdir -p "$pack/data/food_enhancements/tags/item/flavours" "$pack/data/food_enhancements/tags/item/apples"
+  echo '{"values":["minecraft:beetroot"]}' > "$pack/data/food_enhancements/tags/item/flavours/red.json"
+  echo '{"values":["minecraft:potato"]}' > "$pack/data/food_enhancements/tags/item/apples/green.json"
+fi
 start="$pack/data/fe_smoke/$functions/start.mcfunction"
 check="$pack/data/fe_smoke/$functions/check.mcfunction"
 
@@ -142,8 +153,9 @@ check_line() { # <condition> <description>
   echo "item replace block 6 -50 4 container.0 with $egg"
   echo "item replace block 6 -50 4 container.1 with minecraft:coal"
 
-  # A smoker dries rotten flesh into jerky and a furnace doesn't; a furnace roasts beetroot
-  for cook in "8:smoker:minecraft:rotten_flesh" "10:furnace:minecraft:rotten_flesh" "12:furnace:minecraft:beetroot"; do
+  # A smoker dries rotten flesh into jerky and a furnace doesn't; a furnace roasts beetroot and cooks bacon
+  for cook in "8:smoker:minecraft:rotten_flesh" "10:furnace:minecraft:rotten_flesh" "12:furnace:minecraft:beetroot" \
+              "14:furnace:food_enhancements:bacon"; do
     IFS=: read -r fx block input_ns input <<< "$cook"
     echo "setblock $fx -50 4 minecraft:$block"
     echo "item replace block $fx -50 4 container.0 with $input_ns:$input"
@@ -168,6 +180,26 @@ check_line() { # <condition> <description>
       echo "setblock $((cx + 1)) -50 8 minecraft:redstone_block"
     done
 
+    # The same with any number of ingredients, one per slot
+    for c in "4 minecraft:bowl minecraft:potion[minecraft:potion_contents=\"minecraft:water\"]" \
+             "8 minecraft:porkchop minecraft:shears" \
+             "12 minecraft:dried_kelp food_enhancements:fish_fillet" \
+             "16 food_enhancements:fried_egg food_enhancements:toast food_enhancements:cooked_bacon" \
+             "20 food_enhancements:golden_berries minecraft:snowball minecraft:sugar food_enhancements:milk_bottle" \
+             "24 minecraft:sugar food_enhancements:gelatin food_enhancements:gelatin minecraft:beetroot" \
+             "28 minecraft:potato food_enhancements:caramel" \
+             "0 food_enhancements:marshmallow minecraft:snowball minecraft:sugar food_enhancements:milk_bottle"; do
+      read -r cx ingredients <<< "$c"
+      echo "setblock $cx -51 10 minecraft:chest"
+      echo "setblock $cx -50 10 minecraft:crafter[orientation=down_north]"
+      slot=0
+      for ingredient in $ingredients; do
+        echo "item replace block $cx -50 10 container.$slot with $ingredient"
+        slot=$((slot + 1))
+      done
+      echo "setblock $((cx + 1)) -50 10 minecraft:redstone_block"
+    done
+
     # Tags other mods read
     echo "setblock 0 -50 12 minecraft:chest"
     slot=0
@@ -189,7 +221,12 @@ check_line() { # <condition> <description>
                 "food_enhancements:jerky #c:foods/cooked_meat" \
                 "food_enhancements:jerky #minecraft:meat" \
                 "food_enhancements:fungi_stew #c:foods/soup" \
-                "food_enhancements:fungi_stew #diet:vegetables"; do
+                "food_enhancements:fungi_stew #diet:vegetables" \
+                "food_enhancements:cooked_bacon #c:foods/cooked_bacon" \
+                "food_enhancements:bacon #minecraft:meat" \
+                "food_enhancements:sushi_roll #c:foods" \
+                "minecraft:cocoa_beans #food_enhancements:jelly_ingredients" \
+                "!food_enhancements:bowl_of_water #c:foods"; do
       item=${test%% *} tag=${test#* }
       if [ "${item:0:1}" = "!" ]; then
         item=${item:1}
@@ -214,6 +251,7 @@ check_line() { # <condition> <description>
   check_line "if data block 8 -50 4 Items[{id:\"food_enhancements:jerky\"}]" "a smoker dries rotten flesh into jerky"
   check_line "unless data block 10 -50 4 Items[{id:\"food_enhancements:jerky\"}]" "a furnace makes no jerky"
   check_line "if data block 12 -50 4 Items[{id:\"food_enhancements:roasted_beetroot\"}]" "a furnace roasts beetroot"
+  check_line "if data block 14 -50 4 Items[{id:\"food_enhancements:cooked_bacon\"}]" "a furnace cooks bacon"
   if $newer; then
     check_line "if data block 4 -51 8 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "shears cut a pumpkin into 9 slices"
     check_line "if data block 4 -51 8 Items[{id:\"minecraft:shears\",components:{\"minecraft:damage\":1}}]" "shears lose one point of durability"
@@ -222,6 +260,18 @@ check_line() { # <condition> <description>
     check_line "unless data block 12 -51 8 Items[{id:\"minecraft:shears\"}]" "worn-out shears break"
     check_line "if data block 16 -51 8 Items[{id:\"food_enhancements:cake_slice\",count:7}]" "a cake crafts into 7 slices"
     check_line "unless data block 20 -51 8 Items[{id:\"minecraft:slime_ball\"}]" "suspicious substance crafts into no slime balls"
+    check_line "if data block 4 -51 10 Items[{id:\"food_enhancements:bowl_of_water\"}]" "a bowl and a water bottle craft into a bowl of water"
+    check_line "if data block 4 -51 10 Items[{id:\"minecraft:glass_bottle\",count:1}]" "a bowl of water hands the glass bottle back"
+    check_line "unless items block 4 -51 10 container.* food_enhancements:bowl_of_water[minecraft:food]" "a bowl of water isn't food"
+    check_line "if data block 8 -51 10 Items[{id:\"food_enhancements:bacon\",count:2}]" "shears cut a porkchop into 2 rashers"
+    check_line "if data block 8 -51 10 Items[{id:\"minecraft:shears\",components:{\"minecraft:damage\":1}}]" "shears lose one point of durability on a porkchop"
+    check_line "if data block 12 -51 10 Items[{id:\"food_enhancements:sushi_roll\"}]" "dried kelp and a fish fillet craft into a sushi roll"
+    check_line "if data block 16 -51 10 Items[{id:\"food_enhancements:full_breakfast\"}]" "a fried egg, toast and bacon craft into a full breakfast"
+    check_line "if data block 20 -51 10 Items[{id:\"food_enhancements:ice_cream\",components:{\"minecraft:custom_data\":{ice_cream_type:3}}}]" "golden berries make yellow ice cream"
+    check_line "if data block 0 -51 10 Items[{id:\"food_enhancements:ice_cream\",components:{\"minecraft:custom_data\":{ice_cream_type:6}}}]" "marshmallow makes white ice cream"
+    check_line "if data block 20 -51 10 Items[{id:\"minecraft:glass_bottle\",count:1}]" "ice cream hands the glass bottle back"
+    check_line "if data block 24 -51 10 Items[{id:\"food_enhancements:jelly\",components:{\"minecraft:custom_data\":{jelly_type:1}}}]" "a flavour a data pack adds colours jelly"
+    check_line "if data block 28 -51 10 Items[{id:\"food_enhancements:caramel_apple\",components:{\"minecraft:custom_data\":{apple_type:2}}}]" "an apple a data pack adds colours a caramel apple"
   fi
   echo "say SMOKE DONE"
   echo "stop"

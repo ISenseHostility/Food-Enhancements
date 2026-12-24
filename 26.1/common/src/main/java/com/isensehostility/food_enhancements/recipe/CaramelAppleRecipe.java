@@ -1,11 +1,10 @@
 package com.isensehostility.food_enhancements.recipe;
 
-import com.isensehostility.food_enhancements.init.ItemRegistry;
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
 import com.isensehostility.food_enhancements.item.FoodVariants;
+import com.isensehostility.food_enhancements.tag.ModTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -32,10 +31,10 @@ public class CaramelAppleRecipe extends VariantShapelessRecipe {
 
     @Override
     protected int variantOf(ItemStack ingredient) {
-        if (ingredient.is(Items.APPLE)) {
+        if (ingredient.is(ModTags.RED_APPLES)) {
             return RED;
         }
-        if (ingredient.is(ItemRegistry.GREEN_APPLE.value())) {
+        if (ingredient.is(ModTags.GREEN_APPLES)) {
             return GREEN;
         }
         return 0;

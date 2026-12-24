@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "food_enhancements:cookie_crumbs",
+    "food_enhancements:caramel",
+    "#food_enhancements:pumpkin_slices"
+  ]
+}
