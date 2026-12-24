@@ -251,7 +251,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 3. Put Food Enhancements and its dependencies in your `mods` folder.
 4. Playing multiplayer? Install it on the server and on every client.
 
-**Long-term support:** 1.20.1, 1.21.1, 26.1 and 26.4 are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, village loot or trades, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Bat soup, the honey roasted chicken skewer and cake slices keep their old values there, and a suspicious substance still crafts into slime balls.
+**Long-term support:** 1.20.1, 1.21.1, 26.1 and 26.4 are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad or fungi stew, no village loot or trades, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Bat soup, the honey roasted chicken skewer and cake slices keep their old values there, and a suspicious substance still crafts into slime balls.
 
 The mod only adds items, recipes and drops, so it's safe to add to an existing world.
 
