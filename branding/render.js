@@ -29,7 +29,6 @@ const headers = [
 
 const badges = [
   ['curseforge', 'platform', { platform: 'curseforge' }],
-  ['modrinth', 'platform', { platform: 'modrinth' }],
   ['github', 'platform', { platform: 'github' }],
   ['fabric', 'loader', { loader: 'fabric' }],
   ['forge', 'loader', { loader: 'forge' }],

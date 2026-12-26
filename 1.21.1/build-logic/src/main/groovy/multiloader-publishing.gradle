@@ -1,20 +1,17 @@
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 /*
- * Publishes a loader jar to CurseForge (`curseforge` task) and Modrinth (`modrinth` task).
+ * Publishes a loader jar to CurseForge (`curseforge` task).
  *
- * Tokens come from the CURSEFORGE_TOKEN / MODRINTH_TOKEN environment variables (or the
- * curseforge.api_key / modrinth.token Gradle properties). Pass -Prelease_type=beta or alpha
- * to publish something other than a release.
+ * The token comes from the CURSEFORGE_TOKEN environment variable (or the curseforge.api_key Gradle
+ * property). Pass -Prelease_type=beta or alpha to publish something other than a release.
  */
 plugins {
     id 'net.darkhax.curseforgegradle'
-    id 'com.modrinth.minotaur'
 }
 
 def loaderNames = [fabric: 'Fabric', forge: 'Forge', neoforge: 'NeoForge']
 def loaderName = loaderNames[project.name] ?: project.name.capitalize()
-// Not named gameVersions: inside `modrinth { }` that name would mean this variable, not Minotaur's setting.
 def minecraftVersions = minecraft_versions.split(',').collect { it.trim() }.findAll { !it.isEmpty() }
 def releaseType = (findProperty('release_type') ?: 'release').toString()
 def requirements = ['balm'] + (project.name == 'fabric' ? ['fabric-api'] : [])
@@ -62,24 +59,4 @@ tasks.register('curseforge', TaskPublishCurseForge) {
         requirements.each { mainFile.addRequirement(it) }
         findProperty('curseforge_environments')?.split(',')?.each { mainFile.addEnvironment(it.trim()) }
     }
-}
-
-modrinth {
-    token = findProperty('modrinth.token') ?: System.getenv('MODRINTH_TOKEN') ?: 'none'
-    projectId = findProperty('modrinth_project_id')
-    versionName = displayName
-    versionNumber = "${version}+${project.name}-${minecraft_version}"
-    versionType = releaseType
-    changelog = changelogText
-    gameVersions = minecraftVersions
-    loaders = [project.name]
-    syncBodyFrom = providers.provider { rootProject.file('../modpage.md').getText('UTF-8') }
-    dependencies {
-        requirements.each { required.project it }
-    }
-}
-
-afterEvaluate {
-    modrinth.uploadFile = publishedJar.get()
-    tasks.named('modrinth') { dependsOn('build') }
 }

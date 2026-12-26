@@ -3,18 +3,16 @@
 <img src="branding/banner.png" alt="Food Enhancements" width="100%">
 
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/430471?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=200f0b&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/food-enhancements)
-[![Modrinth downloads](https://img.shields.io/modrinth/dt/FVU2XlAa?style=for-the-badge&logo=modrinth&logoColor=white&label=Modrinth&labelColor=200f0b&color=1bb35f)](https://modrinth.com/mod/FVU2XlAa)
 [![Latest release](https://img.shields.io/github/v/tag/ISenseHostility/Food-Enhancements?style=for-the-badge&label=Release&labelColor=200f0b&color=e39a34)](https://github.com/ISenseHostility/Food-Enhancements/releases)
-[![Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1%20%C2%B7%2026.1%E2%80%9326.4-e0483b?style=for-the-badge&labelColor=200f0b)](https://modrinth.com/mod/FVU2XlAa/versions)
+[![Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4](https://img.shields.io/badge/Minecraft-1.20.1%20%C2%B7%201.21.1%20%C2%B7%2026.1%E2%80%9326.4-e0483b?style=for-the-badge&labelColor=200f0b)](https://www.curseforge.com/minecraft/mc-mods/food-enhancements/files)
 
 <a href="https://www.curseforge.com/minecraft/mc-mods/food-enhancements"><img src="branding/badges/curseforge.png" alt="Download on CurseForge" height="40"></a>
-<a href="https://modrinth.com/mod/FVU2XlAa"><img src="branding/badges/modrinth.png" alt="Download on Modrinth" height="40"></a>
 <br>
 <a href="https://fabricmc.net/use/"><img src="branding/badges/fabric.png" alt="Runs on Fabric" height="40"></a>
 <a href="https://files.minecraftforge.net/"><img src="branding/badges/forge.png" alt="Runs on Forge" height="40"></a>
 <a href="https://neoforged.net/"><img src="branding/badges/neoforge.png" alt="Runs on NeoForge" height="40"></a>
 <a href="https://www.curseforge.com/minecraft/mc-mods/balm"><img src="branding/badges/requires-balm.png" alt="Requires Balm" height="40"></a>
-<a href="https://modrinth.com/mod/FVU2XlAa/versions"><img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4" height="40"></a>
+<a href="https://www.curseforge.com/minecraft/mc-mods/food-enhancements/files"><img src="branding/badges/minecraft.png" alt="Minecraft 1.20.1, 1.21.1 and 26.1 to 26.4" height="40"></a>
 
 [Features](#features) · [The menu](#the-menu) · [Ingredients](#finding-ingredients) · [Recipes](#recipes) · [Installation](#installation) · [FAQ](#faq) · [Building](#building-from-source) · [Support](#support)
 
@@ -281,7 +279,7 @@ All recipes are ordinary data files under `data/food_enhancements`, so a datapac
 <a name="installation"></a>
 <img src="branding/headers/installation.png" alt="Installation" width="100%">
 
-Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/food-enhancements) or [Modrinth](https://modrinth.com/mod/FVU2XlAa) and put it in your `mods` folder together with its dependencies:
+Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/food-enhancements) and put it in your `mods` folder together with its dependencies:
 
 | Loader | Minecraft | Also needs |
 | --- | --- | --- |
@@ -332,7 +330,7 @@ Like chorus fruit, chorus juice and caramel chorus teleport you a short distance
 English and Simplified Chinese (简体中文), with thanks to Ginsakura for the Chinese. Other languages are welcome: copy [`en_us.json`](shared/resources/assets/food_enhancements/lang/en_us.json), translate it and open a pull request.
 
 **Is there a version for Minecraft 1.19.2 or older?**
-The older releases are still on CurseForge and Modrinth. New features and fixes go into the long-term support versions: 1.20.1, 1.21.1, 26.1 and 26.4.
+The older releases are still on CurseForge. New features and fixes go into the long-term support versions: 1.20.1, 1.21.1, 26.1 and 26.4.
 
 <a name="building-from-source"></a>
 <img src="branding/headers/building.png" alt="Building from source" width="100%">
@@ -371,13 +369,13 @@ python3 tools/generate_data.py
 
 **Releasing**
 
-Releases are published by the **Publish release** workflow in the Actions tab. Add a section for the new version to [`CHANGELOG.md`](CHANGELOG.md) (one heading can name several versions, like `## 21.1.1 · 20.1.1`), then run the workflow and pick the Minecraft versions, loaders, platforms and release type. It bumps the revision if the current version was already released, tags the commit, builds the jars, uploads them to CurseForge and Modrinth with that changelog section, and creates a GitHub release. It needs two repository secrets: `CURSEFORGE_TOKEN` (an API token from your CurseForge author account) and `MODRINTH_TOKEN` (a [Modrinth personal access token](https://modrinth.com/settings/pats) with the *Create versions* and *Write projects* scopes). The **Sync Modrinth page** workflow copies [`modpage.md`](modpage.md) to the Modrinth description; the CurseForge description is [`curseforge.html`](curseforge.html), pasted into the project's description editor in HTML mode.
+Releases are published by the **Publish release** workflow in the Actions tab. Add a section for the new version to [`CHANGELOG.md`](CHANGELOG.md) (one heading can name several versions, like `## 21.1.1 · 20.1.1`), then run the workflow and pick the Minecraft versions, loaders and release type. It bumps the revision if the current version was already released, tags the commit, builds the jars, uploads them to CurseForge with that changelog section, and creates a GitHub release. It needs one repository secret, `CURSEFORGE_TOKEN` (an API token from your CurseForge author account). The CurseForge description is [`curseforge.html`](curseforge.html), pasted into the project's description editor in HTML mode.
 
 <a name="support"></a>
 <img src="branding/headers/support.png" alt="Support" width="100%">
 
 Bugs, crashes and ideas go to the [issue tracker](https://github.com/ISenseHostility/Food-Enhancements/issues). Please include your Minecraft version, mod loader and a log if something crashed.
 
-Food Enhancements is made by ISenseHostility. See [LICENSE](LICENSE) for the licence terms.
+Food Enhancements is made by ISenseHostility and released under the [MIT License](LICENSE).
 
 <img src="branding/footer.png" alt="Bon appétit!" width="100%">
