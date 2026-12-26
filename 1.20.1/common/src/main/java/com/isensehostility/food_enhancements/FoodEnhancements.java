@@ -35,7 +35,9 @@ public class FoodEnhancements {
     private static void onUseItem(UseItemEvent event) {
         if (BowlFilling.use(event.getPlayer(), event.getLevel(), event.getHand())) {
             event.setResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
-            event.setCanceled(true);
+            // On Fabric the result alone ends the click. Balm reports a canceled event there as a failed click,
+            // which the client doesn't tell the server about.
+            event.setCanceled(!Balm.getPlatform().equals("fabric"));
         }
     }
 

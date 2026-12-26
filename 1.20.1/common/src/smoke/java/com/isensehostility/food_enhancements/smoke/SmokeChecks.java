@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -270,9 +271,11 @@ public final class SmokeChecks {
         BlockPos pos = new BlockPos(100, 0, 100);
         BlockState source = Blocks.WATER.defaultBlockState();
 
-        useBowls(player, pos, source, 90.0F, 3);
+        InteractionResult filled = useBowls(player, pos, source, 90.0F, 3);
         check(player.getMainHandItem().is(Items.BOWL) && player.getMainHandItem().getCount() == 2
                 && player.getInventory().countItem(ItemRegistry.BOWL_OF_WATER.get()) == 1, "an empty bowl used on water fills");
+        // A client only tells the server about a click that did something.
+        check(filled.consumesAction(), "filling a bowl counts as a use of the item");
         useBowls(player, pos, source, 90.0F, 1);
         check(player.getMainHandItem().is(ItemRegistry.BOWL_OF_WATER.get()), "the last bowl fills in the player's hand");
         useBowls(player, pos, source, -90.0F, 1);
@@ -283,14 +286,15 @@ public final class SmokeChecks {
         check(player.getMainHandItem().is(Items.BOWL), "a bowl used on lava stays empty");
     }
 
-    private void useBowls(ServerPlayer player, BlockPos pos, BlockState fluid, float pitch, int bowls) {
+    private InteractionResult useBowls(ServerPlayer player, BlockPos pos, BlockState fluid, float pitch, int bowls) {
         level.setBlockAndUpdate(pos.below(), Blocks.STONE.defaultBlockState());
         level.setBlockAndUpdate(pos, fluid);
         player.moveTo(pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, 0.0F, pitch);
         player.getInventory().clearContent();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL, bowls));
-        player.gameMode.useItem(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND);
+        InteractionResult result = player.gameMode.useItem(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND);
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        return result;
     }
 
     /** Eats everything the mod adds, in every variant, which has to complete the mod's whole advancement tab. */
