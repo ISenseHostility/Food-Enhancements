@@ -2,6 +2,44 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge, Modrinth and GitHub.
 
+## 26.4.7 · 26.1.6 · 21.1.7 · 20.1.7
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Jelly and ice cream give an effect that depends on their flavour, including the ones you already have:
+  - Red: Regeneration
+  - Green: Jump Boost
+  - Yellow: Haste
+  - Orange: Speed
+  - Purple: Slow Falling
+  - White: cures Nausea and Hunger
+  - Brown: Health Boost
+  - Fiery: Fire Resistance
+- Jelly's effect lasts 15 seconds and ice cream's 30; Regeneration takes a third of that. The tooltip says what each one does.
+- S'more: a smoldering marshmallow, a cookie and cocoa beans, filling 3½ drumsticks. You get the stick back.
+- Hot cocoa: chocolate milk warmed in a furnace, smoker or campfire. It gives Regeneration and Health Boost for longer than chocolate milk does, and thaws you if powder snow has frozen you.
+- Mushroom omelette: 2 eggs and a cooked mushroom, filling 5 drumsticks.
+- Mystery pie: illager flesh, a red mushroom and wheat, filling 3½ drumsticks. It gives one effect at random, as likely a good one as a bad one.
+- An advancement tab with 12 advancements, from burning a marshmallow to eating every ice cream flavour and tasting everything the mod adds.
+- Using an empty bowl on water fills it, like a glass bottle. Crafting it with a water bottle still works.
+- Fishermen sell 4 sushi rolls for an emerald from Apprentice level.
+
+### Fixed
+
+- Honeyed wheat and Farmer's Delight's honey cookies were crafted from the same ingredients, so with both mods installed only one of them could be made. Honeyed wheat now takes 3 wheat and a honey bottle and makes 3 (was 2 and 2), so a honey bottle is enough for a loaf of milk and honey bread.
+- The same went for fungi stew and Farmer's Delight's nether salad. With Farmer's Delight installed, fungi stew comes from the cooking pot only.
+
+### Changed
+
+- Food that gave far more saturation than what it's made from gives less: toast 7.2 (was 10.0), honey toast 12.8 (was 16.0), creamy honey toast 15.3 (was 18.0), marshmallows 3.6, on a stick too (was 8.0), smoldering marshmallow 4.0 (was 8.0), pumpkin soup 5.0 (was 12.0) and green apple 2.4, like an apple (was 8.0).
+- Milk and honey bread fills 4 drumsticks with 12.8 saturation, instead of 3½ and 16.9.
+
+### Compatibility
+
+- Mystery pie is in `c:foods/pie`, hot cocoa in `c:drinks/milk` and Tough As Nails' thirst and hydration tags, and s'mores and omelettes in `c:foods` (`c:foods` for all four on 1.20.1).
+
 ## 26.4.6 · 26.1.5 · 21.1.6 · 20.1.6
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).

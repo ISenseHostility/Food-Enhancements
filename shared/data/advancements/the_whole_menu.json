@@ -1,0 +1,13 @@
+{
+  "parent": "food_enhancements:worth_its_weight_in_gold",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:cake_slice"
+    },
+    "frame": "challenge"
+  },
+  "eats": "every_food",
+  "rewards": {
+    "experience": 100
+  }
+}

@@ -2,7 +2,10 @@ package com.isensehostility.food_enhancements.client;
 
 import com.isensehostility.food_enhancements.FoodEnhancements;
 import com.isensehostility.food_enhancements.item.ChorusFoodItem;
+import com.isensehostility.food_enhancements.item.FlavouredFoodItem;
+import com.isensehostility.food_enhancements.item.HotDrinkItem;
 import com.isensehostility.food_enhancements.item.MilkBottleItem;
+import com.isensehostility.food_enhancements.item.MysteryPieItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,8 +25,8 @@ import java.util.List;
 
 /**
  * Lists what the mod's food does when eaten under its name, in the style of a potion tooltip:
- * each effect with its level and duration, the chance when it is not certain, and the chorus
- * teleport and milk cure.
+ * each effect with its level and duration, the chance when it is not certain, what the flavour of
+ * jelly and ice cream does, and the likes of the chorus teleport and milk cure.
  */
 public final class FoodTooltips {
 
@@ -49,6 +52,18 @@ public final class FoodTooltips {
         }
         if (item instanceof MilkBottleItem) {
             lines.add(Component.translatable("tooltip.food_enhancements.clears_effects").withStyle(ChatFormatting.BLUE));
+        }
+        if (item instanceof FlavouredFoodItem flavoured) {
+            flavoured.effect(stack).ifPresent(effect -> lines.add(effectLine(effect, 1.0F, tickRate)));
+            if (flavoured.settlesStomach(stack)) {
+                lines.add(Component.translatable("tooltip.food_enhancements.settles_stomach").withStyle(ChatFormatting.BLUE));
+            }
+        }
+        if (item instanceof MysteryPieItem) {
+            lines.add(Component.translatable("tooltip.food_enhancements.random_effect").withStyle(ChatFormatting.DARK_PURPLE));
+        }
+        if (item instanceof HotDrinkItem) {
+            lines.add(Component.translatable("tooltip.food_enhancements.thaws").withStyle(ChatFormatting.BLUE));
         }
         tooltip.addAll(1, lines);
     }

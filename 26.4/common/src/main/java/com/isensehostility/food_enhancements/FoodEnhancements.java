@@ -3,8 +3,10 @@ package com.isensehostility.food_enhancements;
 import com.isensehostility.food_enhancements.client.FoodTooltips;
 import com.isensehostility.food_enhancements.init.ItemRegistry;
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
+import com.isensehostility.food_enhancements.item.BowlFilling;
 import com.isensehostility.food_enhancements.item.FoodVariants;
 import net.blay09.mods.balm.core.BalmRegistrar;
+import net.blay09.mods.balm.platform.event.callback.InteractionEventResult;
 import net.blay09.mods.balm.platform.event.callback.ItemCallback;
 import net.blay09.mods.balm.platform.module.BalmModule;
 import net.minecraft.core.registries.Registries;
@@ -58,6 +60,8 @@ public class FoodEnhancements implements BalmModule {
 
     @Override
     public void initialize() {
+        ItemCallback.Use.EVENT.register((player, level, hand) ->
+                BowlFilling.use(player, level, hand) ? InteractionEventResult.SUCCESS : InteractionEventResult.DEFAULT);
         // Only ever fired on the client; the handler touches no client-only classes.
         ItemCallback.Tooltip.EVENT.register((stack, lines, flag) -> FoodTooltips.addTo(stack, lines));
     }

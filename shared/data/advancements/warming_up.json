@@ -1,0 +1,11 @@
+{
+  "parent": "food_enhancements:campfire_stories",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:hot_cocoa"
+    }
+  },
+  "eats": [
+    "food_enhancements:hot_cocoa"
+  ]
+}

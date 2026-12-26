@@ -1,0 +1,11 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:full_breakfast"
+    }
+  },
+  "eats": [
+    "food_enhancements:full_breakfast"
+  ]
+}

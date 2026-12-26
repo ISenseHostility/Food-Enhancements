@@ -1,0 +1,9 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:food_enhancements:bowl_of_water"
+  ],
+  "text": [
+    "info.food_enhancements.bowl_of_water"
+  ]
+}

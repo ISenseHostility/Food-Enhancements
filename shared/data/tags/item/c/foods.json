@@ -31,6 +31,8 @@
     "food_enhancements:cave_spider_leg_skewer",
     "food_enhancements:sushi_roll",
     "food_enhancements:full_breakfast",
+    "food_enhancements:mushroom_omelette",
+    "food_enhancements:smore",
     "food_enhancements:ice_cream",
     {
       "id": "food_enhancements:apple_cider",
@@ -123,6 +125,12 @@
       ]
     },
     {
+      "id": "food_enhancements:hot_cocoa",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
       "id": "food_enhancements:chorus_juice",
       "$versions": [
         "1.20.1"
@@ -208,6 +216,12 @@
     },
     {
       "id": "food_enhancements:glow_berry_pie",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
+      "id": "food_enhancements:mystery_pie",
       "$versions": [
         "1.20.1"
       ]

@@ -1,0 +1,29 @@
+{
+  "parent": "food_enhancements:campfire_stories",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:hot_cocoa"
+    },
+    "title": {
+      "translate": "advancements.food_enhancements.warming_up.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.warming_up.description"
+    }
+  },
+  "criteria": {
+    "hot_cocoa": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:hot_cocoa"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "hot_cocoa"
+    ]
+  ]
+}

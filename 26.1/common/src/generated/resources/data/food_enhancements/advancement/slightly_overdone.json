@@ -1,0 +1,38 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:burnt_marshmallow_on_a_stick"
+    },
+    "title": {
+      "translate": "advancements.food_enhancements.slightly_overdone.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.slightly_overdone.description"
+    }
+  },
+  "criteria": {
+    "burnt_marshmallow": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:burnt_marshmallow"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "burnt_marshmallow_on_a_stick": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:burnt_marshmallow_on_a_stick"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "burnt_marshmallow",
+      "burnt_marshmallow_on_a_stick"
+    ]
+  ]
+}

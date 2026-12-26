@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "food_enhancements:smoldering_marshmallow",
+    "minecraft:cookie",
+    "minecraft:cocoa_beans"
+  ],
+  "result": {
+    "id": "food_enhancements:smore"
+  }
+}

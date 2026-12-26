@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "food_enhancements:eggs"
+    },
+    {
+      "tag": "food_enhancements:eggs"
+    },
+    {
+      "item": "food_enhancements:cooked_mushroom"
+    }
+  ],
+  "result": {
+    "item": "food_enhancements:mushroom_omelette"
+  }
+}

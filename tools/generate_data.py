@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the mod's recipes, recipe advancements, tags, compost values and villager trades for every LTS version.
+"""Writes the mod's recipes, advancements, tags, compost values and villager trades for every LTS version.
 
 The sources live in shared/data/ and are written once, in Minecraft 26.1's recipe format. This script
 turns them into the files each Minecraft version reads and puts them in
@@ -28,6 +28,18 @@ shared/data/recipes/<name>.json, or <folder>/<name>.json
     The last two are written as each loader's own load conditions, side by side in the same file:
     Fabric, Forge and NeoForge each read theirs and ignore the others'.
 
+shared/data/advancements/<name>.json
+    One advancement of the mod's own tab, which is given for eating things:
+      "parent"            the advancement it comes after; the one without a parent is the tab itself
+      "display"           "icon" (an item's "id", and "custom_data" for its variant), and if needed "frame",
+                          "background", "show_toast" and "announce_to_chat", as in 26.1's format
+      "eats"              what to eat: a list of items, "#namespace:tag"s and objects with an item's "id" and
+                          "custom_data", or "every_food" for everything the mod adds that can be eaten or drunk
+      "needs"             "all" of them (the default) or "any"
+      "rewards"           as in 26.1's format
+    The title and description are the translations advancements.food_enhancements.<name>.title and
+    .description, which every language file must have.
+
 shared/data/tags/<registry>/<namespace>/<path>.json
     A tag ("item" or "entity_type" registry). A value can be a string or an object with "id" and
     "required": false for entries from other mods. A value object, or the whole file, can carry
@@ -53,6 +65,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'shared' / 'data'
+LANG = ROOT / 'shared' / 'resources' / 'assets' / 'food_enhancements' / 'lang'
 MOD_ID = 'food_enhancements'
 JAVA_PACKAGE = 'com.isensehostility.food_enhancements.init'
 
@@ -66,6 +79,8 @@ VERSIONS = {
         'item_predicate_lists': True,   # advancement item predicates: {"items": [...]} / {"tag": ...}
         'recipe_unlocked_key': 'recipe',
         'telemetry_flag': True,
+        'nbt_items': True,              # items carry NBT, not components
+        'background_paths': True,       # advancement backgrounds are a texture's full path
         'fast_cooking_factor': 1,
         'neoforge_compostables': False,
         'data_trades': False,           # trades are registered in code, not loaded from data
@@ -80,6 +95,8 @@ VERSIONS = {
         'item_predicate_lists': False,
         'recipe_unlocked_key': 'recipe',
         'telemetry_flag': False,
+        'nbt_items': False,
+        'background_paths': True,
         'fast_cooking_factor': 1,
         'neoforge_compostables': True,
         'data_trades': False,
@@ -94,6 +111,8 @@ VERSIONS = {
         'item_predicate_lists': False,
         'recipe_unlocked_key': 'recipe',
         'telemetry_flag': False,
+        'nbt_items': False,
+        'background_paths': False,
         'fast_cooking_factor': 1,
         'neoforge_compostables': True,
         'data_trades': True,
@@ -109,6 +128,8 @@ VERSIONS = {
         # Since 26.3 the criterion takes a list of recipes.
         'recipe_unlocked_key': 'recipes',
         'telemetry_flag': False,
+        'nbt_items': False,
+        'background_paths': False,
         # Since 26.3 smokers and blast furnaces take a furnace's time and cook twice as fast.
         'fast_cooking_factor': 2,
         # NeoForge's compostables data map is gone: compost values are an item component.
@@ -132,6 +153,11 @@ COMMON_INGREDIENTS = {
 NOT_FOOD = {
     'food_enhancements:honeyed_wheat', 'food_enhancements:fish_bones', 'food_enhancements:bowl_of_water',
     'food_enhancements:bowl_of_fish_bones', 'minecraft:pumpkin',
+}
+
+# Foods whose recipe can be left out for another mod's version of them, and the tag that has both.
+FOOD_TAGS = {
+    'food_enhancements:fried_egg': '#food_enhancements:fried_eggs',
 }
 
 COMPOST_CHANCES = (0.3, 0.5, 0.65, 0.85, 1.0)
@@ -337,6 +363,78 @@ def write_recipes(out, version):
     return count
 
 
+# The mod's own advancements
+
+def foods():
+    """Everything the mod adds that can be eaten or drunk, which is every item it names except NOT_FOOD."""
+    prefix = f'item.{MOD_ID}.'
+    items = [f'{MOD_ID}:{key.removeprefix(prefix)}' for key in load(LANG / 'en_us.json') if key.startswith(prefix)]
+    return [FOOD_TAGS.get(item, item) for item in items if item not in NOT_FOOD]
+
+
+def snbt(custom_data):
+    """Custom data as text, because plain JSON numbers don't tell which kind of number they are."""
+    return '{' + ','.join(f'{key}:{value}' for key, value in custom_data.items()) + '}'
+
+
+def eaten(spec, version):
+    """The name and the conditions of the criterion for eating something."""
+    if isinstance(spec, str):
+        return spec.lstrip('#').split(':', 1)[1].replace('/', '_'), {'item': item_predicate(spec, version)}
+    item = item_predicate(spec['id'], version)
+    if VERSIONS[version]['nbt_items']:
+        item['nbt'] = snbt(spec['custom_data'])
+    else:
+        item['predicates'] = {'minecraft:custom_data': snbt(spec['custom_data'])}
+    return '_'.join(f'{key}_{value}' for key, value in spec['custom_data'].items()), {'item': item}
+
+
+def display(source, name, version):
+    settings = VERSIONS[version]
+    shown = dict(source)
+    icon = {settings['result_key']: source['icon']['id']}
+    if 'custom_data' in source['icon']:
+        if settings['nbt_items']:
+            icon['nbt'] = snbt(source['icon']['custom_data'])
+        else:
+            icon['components'] = {'minecraft:custom_data': snbt(source['icon']['custom_data'])}
+    shown['icon'] = icon
+    if 'background' in source and settings['background_paths']:
+        namespace, path = source['background'].split(':', 1)
+        shown['background'] = f'{namespace}:textures/{path}.png'
+    for text in ('title', 'description'):
+        shown[text] = {'translate': f'advancements.{MOD_ID}.{name}.{text}'}
+    return shown
+
+
+def write_advancements(out, version):
+    data, advancements_dir = data_dir(out, version, 'advancement')
+    languages = {path.name: load(path) for path in sorted(LANG.glob('*.json'))}
+    count = 0
+    for path in sorted((SOURCE / 'advancements').glob('*.json')):
+        source, name = load(path), path.stem
+        converted = {'parent': source['parent']} if 'parent' in source else {}
+        converted['display'] = display(source['display'], name, version)
+        for text in ('title', 'description'):
+            for language, translations in languages.items():
+                if converted['display'][text]['translate'] not in translations:
+                    raise ValueError(f'{language} has no {converted["display"][text]["translate"]}')
+        eats = foods() if source['eats'] == 'every_food' else source['eats']
+        criteria = {}
+        for spec in eats:
+            criterion, conditions = eaten(spec, version)
+            criteria[criterion] = {'conditions': conditions, 'trigger': 'minecraft:consume_item'}
+        converted['criteria'] = criteria
+        converted['requirements'] = [list(criteria)] if source.get('needs') == 'any' else [[criterion] for criterion in criteria]
+        if 'rewards' in source:
+            converted['rewards'] = source['rewards']
+        if VERSIONS[version]['telemetry_flag']:
+            converted['sends_telemetry_event'] = False
+        dump(data / MOD_ID / advancements_dir / f'{name}.json', converted)
+        count += 1
+    return count
+
+
 # Tags
 
 def write_tags(out, version):
@@ -465,10 +563,12 @@ def generate(out):
     for version in VERSIONS:
         shutil.rmtree(out / version / 'common' / 'src' / 'generated', ignore_errors=True)
         recipes = write_recipes(out, version)
+        advancements = write_advancements(out, version)
         tags = write_tags(out, version)
         write_compostables(out, version)
         villager_trades = write_trades(out, version)
-        print(f'Minecraft {version}: {recipes} recipes, {tags} tags, {villager_trades} villager trades')
+        print(f'Minecraft {version}: {recipes} recipes, {advancements} advancements, {tags} tags, '
+              f'{villager_trades} villager trades')
 
 
 def outputs(base, version):

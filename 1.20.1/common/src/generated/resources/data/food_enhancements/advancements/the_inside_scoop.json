@@ -1,0 +1,133 @@
+{
+  "parent": "food_enhancements:wobbly_rainbow",
+  "display": {
+    "icon": {
+      "item": "food_enhancements:ice_cream",
+      "nbt": "{ice_cream_type:1}"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.food_enhancements.the_inside_scoop.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.the_inside_scoop.description"
+    }
+  },
+  "criteria": {
+    "ice_cream_type_1": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:1}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "ice_cream_type_2": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:2}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "ice_cream_type_3": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:3}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "ice_cream_type_4": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:4}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "ice_cream_type_5": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:5}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "ice_cream_type_6": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:6}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "ice_cream_type_7": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:7}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "ice_cream_type_8": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:ice_cream"
+          ],
+          "nbt": "{ice_cream_type:8}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "ice_cream_type_1"
+    ],
+    [
+      "ice_cream_type_2"
+    ],
+    [
+      "ice_cream_type_3"
+    ],
+    [
+      "ice_cream_type_4"
+    ],
+    [
+      "ice_cream_type_5"
+    ],
+    [
+      "ice_cream_type_6"
+    ],
+    [
+      "ice_cream_type_7"
+    ],
+    [
+      "ice_cream_type_8"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

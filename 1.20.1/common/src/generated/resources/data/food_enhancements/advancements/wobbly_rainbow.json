@@ -1,0 +1,133 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "item": "food_enhancements:jelly",
+      "nbt": "{jelly_type:2}"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.food_enhancements.wobbly_rainbow.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.wobbly_rainbow.description"
+    }
+  },
+  "criteria": {
+    "jelly_type_1": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:1}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jelly_type_2": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:2}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jelly_type_3": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:3}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jelly_type_4": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:4}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jelly_type_5": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:5}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jelly_type_6": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:6}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jelly_type_7": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:7}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "jelly_type_8": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:jelly"
+          ],
+          "nbt": "{jelly_type:8}"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "jelly_type_1"
+    ],
+    [
+      "jelly_type_2"
+    ],
+    [
+      "jelly_type_3"
+    ],
+    [
+      "jelly_type_4"
+    ],
+    [
+      "jelly_type_5"
+    ],
+    [
+      "jelly_type_6"
+    ],
+    [
+      "jelly_type_7"
+    ],
+    [
+      "jelly_type_8"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

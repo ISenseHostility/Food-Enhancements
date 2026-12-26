@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "food_enhancements_smoke",
+  "version": "1",
+  "name": "Food Enhancements smoke test",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.isensehostility.food_enhancements.smoke.fabric.FabricSmokeChecks"
+    ]
+  },
+  "depends": {
+    "food_enhancements": "*"
+  }
+}

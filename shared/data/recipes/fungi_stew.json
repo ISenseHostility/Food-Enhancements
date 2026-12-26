@@ -1,4 +1,7 @@
 {
+  "$unless_mods": [
+    "farmersdelight"
+  ],
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "minecraft:crimson_fungus",

@@ -1,5 +1,9 @@
 package com.isensehostility.food_enhancements.init;
 
+import com.isensehostility.food_enhancements.item.FlavouredFoodItem;
+import com.isensehostility.food_enhancements.item.FoodVariants;
+import com.isensehostility.food_enhancements.item.HotDrinkItem;
+import com.isensehostility.food_enhancements.item.MysteryPieItem;
 import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
@@ -19,6 +23,7 @@ import net.minecraft.world.item.consume_effects.TeleportRandomlyConsumeEffect;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public class ItemRegistry {
@@ -59,17 +64,20 @@ public class ItemRegistry {
     public static Holder<Item> JERKY;
     public static Holder<Item> BACON;
     public static Holder<Item> COOKED_BACON;
+    public static Holder<Item> MUSHROOM_OMELETTE;
     public static Holder<Item> FULL_BREAKFAST;
     public static Holder<Item> GRATED_GOLDEN_CARROT;
     public static Holder<Item> GOLDEN_BERRY_PIE;
     public static Holder<Item> CREAMY_HONEY_TOAST;
     public static Holder<Item> GLOW_BERRY_PIE;
+    public static Holder<Item> MYSTERY_PIE;
     public static Holder<Item> MARSHMALLOW;
     public static Holder<Item> BURNT_MARSHMALLOW;
     public static Holder<Item> CARAMEL;
     public static Holder<Item> CARAMEL_APPLE;
     public static Holder<Item> JELLY;
     public static Holder<Item> ICE_CREAM;
+    public static Holder<Item> SMORE;
     public static Holder<Item> CARAMEL_MELON;
     public static Holder<Item> CARAMEL_CHORUS;
     public static Holder<Item> CARAMEL_PUMPKIN;
@@ -103,6 +111,7 @@ public class ItemRegistry {
     public static Holder<Item> GLISTERING_MELON_JUICE;
     public static Holder<Item> MILK_BOTTLE;
     public static Holder<Item> CHOCOLATE_MILK_BOTTLE;
+    public static Holder<Item> HOT_COCOA;
     public static Holder<Item> PUMPKIN_JUICE;
     public static Holder<Item> GOLDEN_BERRY_WINE;
     public static Holder<Item> GLOW_BERRY_WINE;
@@ -146,13 +155,13 @@ public class ItemRegistry {
         ROASTED_PUMPKIN_SEEDS = food("roasted_pumpkin_seeds", food(2, 0.5F));
         PUMPKIN_SLICE = food("pumpkin_slice", food(2, 0.5F));
         SWEET_BERRY_PIE = food("sweet_berry_pie", food(7, 0.3F));
-        GREEN_APPLE = food("green_apple", food(4, 1.0F));
+        GREEN_APPLE = food("green_apple", food(4, 0.3F));
         GRATED_CARROT = food("grated_carrot", food(2, 0.5F));
         HONEY_ROASTED_CHICKEN = food("honey_roasted_chicken", food(10, 0.65F));
-        HONEY_TOAST = food("honey_toast", food(8, 1.0F));
+        HONEY_TOAST = food("honey_toast", food(8, 0.8F));
         SEASONED_PORK = food("seasoned_pork", food(9, 0.8F));
-        TOAST = food("toast", food(6, 0.83F));
-        MILK_AND_HONEY_BREAD = food("milk_and_honey_bread", food(7, 1.21F));
+        TOAST = food("toast", food(6, 0.6F));
+        MILK_AND_HONEY_BREAD = food("milk_and_honey_bread", food(8, 0.8F));
         SPIDER_LEG = food("spider_leg", food(2, 0.25F)
                 .effect(MobEffects.POISON, 200, 0, 1.0F));
         COOKED_SPIDER_LEG = food("cooked_spider_leg", food(5, 0.6F));
@@ -193,21 +202,25 @@ public class ItemRegistry {
         // A porkchop cuts into 2 rashers.
         BACON = food("bacon", food(2, 0.3F));
         COOKED_BACON = food("cooked_bacon", food(4, 0.8F));
+        MUSHROOM_OMELETTE = food("mushroom_omelette", food(10, 0.6F));
         FULL_BREAKFAST = food("full_breakfast", food(16, 0.625F), 16);
         GRATED_GOLDEN_CARROT = food("grated_golden_carrot", food(3, 0.5F)
                 .effect(MobEffects.NIGHT_VISION, 400, 0, 1.0F));
         GOLDEN_BERRY_PIE = food("golden_berry_pie", food(7, 0.6F)
                 .effect(MobEffects.ABSORPTION, 600, 1, 1.0F));
-        CREAMY_HONEY_TOAST = food("creamy_honey_toast", food(9, 1.0F));
+        CREAMY_HONEY_TOAST = food("creamy_honey_toast", food(9, 0.85F));
         GLOW_BERRY_PIE = food("glow_berry_pie", food(7, 0.3F)
                 .effect(MobEffects.GLOWING, 600, 0, 1.0F));
-        MARSHMALLOW = food("marshmallow", food(3, 1.33F));
+        MYSTERY_PIE = register("mystery_pie", MysteryPieItem::new, properties -> food(7, 0.3F).apply(properties, Consumables.defaultFood()));
+        MARSHMALLOW = food("marshmallow", food(3, 0.6F));
         BURNT_MARSHMALLOW = food("burnt_marshmallow", food(1, 0.33F)
                 .effect(MobEffects.BLINDNESS, 100, 0, 1.0F));
         CARAMEL = food("caramel", food(2, 0.66F));
         CARAMEL_APPLE = food("caramel_apple", food(6, 0.66F));
-        JELLY = food("jelly", food(7, 0.66F));
-        ICE_CREAM = food("ice_cream", food(6, 0.35F));
+        // Both give an effect depending on their flavour: jelly is more filling, ice cream's effect lasts longer.
+        JELLY = flavoured("jelly", food(7, 0.66F), FoodVariants.JELLY_TYPE, 300);
+        ICE_CREAM = flavoured("ice_cream", food(6, 0.35F), FoodVariants.ICE_CREAM_TYPE, 600);
+        SMORE = food("smore", food(7, 0.5F));
         CARAMEL_MELON = food("caramel_melon", food(4, 0.66F));
         // Teleports like a chorus fruit, with the same cooldown.
         CARAMEL_CHORUS = register("caramel_chorus", properties -> food(6, 0.66F).teleport()
@@ -224,7 +237,7 @@ public class ItemRegistry {
                 .effect(MobEffects.ABSORPTION, 2400, 0, 1.0F)
                 .effect(MobEffects.REGENERATION, 400, 1, 1.0F)
                 .effect(MobEffects.RESISTANCE, 400, 1, 1.0F));
-        PUMPKIN_SOUP = bowl("pumpkin_soup", food(5, 1.2F));
+        PUMPKIN_SOUP = bowl("pumpkin_soup", food(5, 0.5F));
         CARROT_SALAD = bowl("carrot_salad", food(9, 0.66F));
         MASHED_POTATOES = bowl("mashed_potatoes", food(10, 0.75F));
         SPIDER_SOUP = bowl("spider_soup", food(11, 0.9F)
@@ -265,6 +278,9 @@ public class ItemRegistry {
         CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
                 .effect(MobEffects.REGENERATION, 100, 0, 1.0F)
                 .effect(MobEffects.HEALTH_BOOST, 400, 0, 1.0F));
+        HOT_COCOA = register("hot_cocoa", HotDrinkItem::new, properties -> drink(properties, food(4, 0.5F)
+                .effect(MobEffects.REGENERATION, 200, 0, 1.0F)
+                .effect(MobEffects.HEALTH_BOOST, 600, 0, 1.0F)));
         PUMPKIN_JUICE = drink("pumpkin_juice", food(3, 0.33F));
         GOLDEN_BERRY_WINE = drink("golden_berry_wine", food(3, 0.33F)
                 .effect(MobEffects.NAUSEA, 200, 1, 1.0F)
@@ -275,10 +291,11 @@ public class ItemRegistry {
 
         // Food on a stick: hands the stick back when eaten. A skewer fills you up at least as much as its
         // two pieces eaten on their own, up to the 20 points of saturation a player can hold.
-        MARSHMALLOW_ON_A_STICK = stick("marshmallow_on_a_stick", food(3, 1.33F));
+        MARSHMALLOW_ON_A_STICK = stick("marshmallow_on_a_stick", food(3, 0.6F));
         BURNT_MARSHMALLOW_ON_A_STICK = stick("burnt_marshmallow_on_a_stick", food(1, 0.33F)
                 .effect(MobEffects.BLINDNESS, 100, 0, 1.0F));
-        SMOLDERING_MARSHMALLOW = stick("smoldering_marshmallow", food(5, 0.8F));
+        // Leaves its stick in the crafting grid, as a s'more has none.
+        SMOLDERING_MARSHMALLOW = register("smoldering_marshmallow", properties -> stick(properties, food(5, 0.4F)).craftRemainder(Items.STICK));
         COOKED_CHICKEN_SKEWER = stick("cooked_chicken_skewer", food(13, 0.65F));
         COOKED_PORKCHOP_SKEWER = stick("cooked_porkchop_skewer", food(17, 0.588F));
         COOKED_MUTTON_SKEWER = stick("cooked_mutton_skewer", food(13, 0.769F));
@@ -302,7 +319,11 @@ public class ItemRegistry {
     }
 
     private static Holder<Item> register(String name, UnaryOperator<Item.Properties> properties) {
-        Holder<Item> item = items.register(name, Item::new, properties).asHolder();
+        return register(name, Item::new, properties);
+    }
+
+    private static Holder<Item> register(String name, Function<Item.Properties, Item> factory, UnaryOperator<Item.Properties> properties) {
+        Holder<Item> item = items.register(name, factory, properties).asHolder();
         ALL.add(item);
         return item;
     }
@@ -313,6 +334,12 @@ public class ItemRegistry {
 
     private static Holder<Item> food(String name, Food food, int maxStackSize) {
         return register(name, properties -> food.apply(properties, Consumables.defaultFood()).stacksTo(maxStackSize));
+    }
+
+    /** Food whose flavour, stored under {@code variantKey}, gives an effect for {@code duration} ticks. */
+    private static Holder<Item> flavoured(String name, Food food, String variantKey, int duration) {
+        return register(name, properties -> new FlavouredFoodItem(properties, variantKey, duration),
+                properties -> food.apply(properties, Consumables.defaultFood()));
     }
 
     /**
@@ -337,9 +364,13 @@ public class ItemRegistry {
     }
 
     private static Holder<Item> stick(String name, Food food) {
-        return register(name, properties -> food.apply(properties, Consumables.defaultFood())
+        return register(name, properties -> stick(properties, food));
+    }
+
+    private static Item.Properties stick(Item.Properties properties, Food food) {
+        return food.apply(properties, Consumables.defaultFood())
                 .stacksTo(16)
-                .usingConvertsTo(Items.STICK));
+                .usingConvertsTo(Items.STICK);
     }
 
     private static Food food(int nutrition, float saturation) {

@@ -1,0 +1,11 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:sushi_roll"
+    }
+  },
+  "eats": [
+    "food_enhancements:sushi_roll"
+  ]
+}

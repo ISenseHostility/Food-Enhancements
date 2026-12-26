@@ -1,0 +1,29 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:sushi_roll"
+    },
+    "title": {
+      "translate": "advancements.food_enhancements.thats_how_i_roll.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.thats_how_i_roll.description"
+    }
+  },
+  "criteria": {
+    "sushi_roll": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:sushi_roll"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "sushi_roll"
+    ]
+  ]
+}

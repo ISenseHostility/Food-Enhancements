@@ -1,0 +1,62 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 2
+      }
+    },
+    "frame": "goal"
+  },
+  "eats": [
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 1
+      }
+    },
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 2
+      }
+    },
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 3
+      }
+    },
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 4
+      }
+    },
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 5
+      }
+    },
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 6
+      }
+    },
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 7
+      }
+    },
+    {
+      "id": "food_enhancements:jelly",
+      "custom_data": {
+        "jelly_type": 8
+      }
+    }
+  ]
+}

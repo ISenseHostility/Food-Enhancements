@@ -4,6 +4,16 @@ plugins {
     id 'multiloader-publishing'
 }
 
+// Checks that only the smoke test's run loads, as a mod of their own (see tools/smoke_test_server.sh). They
+// aren't in the mod's jars.
+sourceSets {
+    smoke {
+        java.srcDir project(':common').file('src/smoke/java')
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     mappings loom.officialMojangMappings()
@@ -32,6 +42,21 @@ loom {
             setConfigName('Fabric Server')
             ideConfigGenerated(true)
             runDir('runs/server')
+        }
+        smokeServer {
+            server()
+            setConfigName('Fabric Smoke Test')
+            ideConfigGenerated(false)
+            source(sourceSets.smoke)
+            runDir('runs/server')
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        "${mod_id}_smoke" {
+            sourceSet sourceSets.smoke
         }
     }
 }

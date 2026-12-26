@@ -1,0 +1,15 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "food_enhancements_smoke"
+version = "1"
+displayName = "Food Enhancements smoke test"
+
+[[dependencies.food_enhancements_smoke]]
+modId = "food_enhancements"
+mandatory = true
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

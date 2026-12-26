@@ -1,0 +1,107 @@
+{
+  "parent": "food_enhancements:the_most_important_meal",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:golden_berry_pie"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.food_enhancements.worth_its_weight_in_gold.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.worth_its_weight_in_gold.description"
+    }
+  },
+  "criteria": {
+    "golden_berries": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:golden_berries"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "golden_berry_pie": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:golden_berry_pie"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "golden_berry_wine": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:golden_berry_wine"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "golden_apple_cider": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:golden_apple_cider"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "grated_golden_carrot": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:grated_golden_carrot"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "golden_carrot_salad": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:golden_carrot_salad"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "glistering_fruit_bowl": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:glistering_fruit_bowl"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "glistering_melon_juice": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:glistering_melon_juice"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "golden_berries"
+    ],
+    [
+      "golden_berry_pie"
+    ],
+    [
+      "golden_berry_wine"
+    ],
+    [
+      "golden_apple_cider"
+    ],
+    [
+      "grated_golden_carrot"
+    ],
+    [
+      "golden_carrot_salad"
+    ],
+    [
+      "glistering_fruit_bowl"
+    ],
+    [
+      "glistering_melon_juice"
+    ]
+  ]
+}

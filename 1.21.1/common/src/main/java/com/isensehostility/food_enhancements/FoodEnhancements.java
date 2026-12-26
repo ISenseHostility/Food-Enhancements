@@ -3,9 +3,12 @@ package com.isensehostility.food_enhancements;
 import com.isensehostility.food_enhancements.init.Compostables;
 import com.isensehostility.food_enhancements.init.ItemRegistry;
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
+import com.isensehostility.food_enhancements.item.BowlFilling;
 import net.blay09.mods.balm.api.Balm;
+import net.blay09.mods.balm.api.event.UseItemEvent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -26,6 +29,14 @@ public class FoodEnhancements {
         Balm.getItems().registerCreativeModeTab(() -> new ItemStack(ItemRegistry.SQUID_TENTACLE.get()), id(MOD_ID));
         ItemRegistry.initialize(Balm.getItems());
         RecipeRegistry.initialize(Balm.getRecipes());
+        Balm.getEvents().onEvent(UseItemEvent.class, FoodEnhancements::onUseItem);
+    }
+
+    private static void onUseItem(UseItemEvent event) {
+        if (BowlFilling.use(event.getPlayer(), event.getLevel(), event.getHand())) {
+            event.setResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+            event.setCanceled(true);
+        }
     }
 
     /**

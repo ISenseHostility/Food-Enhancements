@@ -1,0 +1,176 @@
+{
+  "parent": "food_enhancements:thats_how_i_roll",
+  "display": {
+    "icon": {
+      "item": "food_enhancements:mixed_grill_skewer"
+    },
+    "frame": "goal",
+    "title": {
+      "translate": "advancements.food_enhancements.stick_to_the_plan.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.stick_to_the_plan.description"
+    }
+  },
+  "criteria": {
+    "cooked_chicken_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:cooked_chicken_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "cooked_porkchop_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:cooked_porkchop_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "cooked_mutton_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:cooked_mutton_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "steak_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:steak_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "cooked_rabbit_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:cooked_rabbit_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "honey_roasted_chicken_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:honey_roasted_chicken_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "mixed_grill_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:mixed_grill_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "seasoned_pork_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:seasoned_pork_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "squid_tentacle_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:squid_tentacle_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "glow_squid_tentacle_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:glow_squid_tentacle_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "spider_leg_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:spider_leg_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "cave_spider_leg_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:cave_spider_leg_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "cooked_chicken_skewer"
+    ],
+    [
+      "cooked_porkchop_skewer"
+    ],
+    [
+      "cooked_mutton_skewer"
+    ],
+    [
+      "steak_skewer"
+    ],
+    [
+      "cooked_rabbit_skewer"
+    ],
+    [
+      "honey_roasted_chicken_skewer"
+    ],
+    [
+      "mixed_grill_skewer"
+    ],
+    [
+      "seasoned_pork_skewer"
+    ],
+    [
+      "squid_tentacle_skewer"
+    ],
+    [
+      "glow_squid_tentacle_skewer"
+    ],
+    [
+      "spider_leg_skewer"
+    ],
+    [
+      "cave_spider_leg_skewer"
+    ]
+  ],
+  "sends_telemetry_event": false
+}

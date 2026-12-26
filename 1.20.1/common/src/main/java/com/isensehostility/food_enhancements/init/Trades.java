@@ -18,7 +18,8 @@ public final class Trades {
             new Trade("butcher", 2, "minecraft:emerald", 1, "food_enhancements:cooked_chicken_skewer", 4, 16, 5, 0.05F),
             new Trade("butcher", 3, "minecraft:emerald", 1, "food_enhancements:seasoned_pork", 4, 12, 10, 0.05F),
             new Trade("farmer", 2, "minecraft:emerald", 1, "food_enhancements:green_apple", 4, 16, 5, 0.05F),
-            new Trade("farmer", 3, "minecraft:emerald", 1, "food_enhancements:sweet_berry_pie", 3, 12, 10, 0.05F)
+            new Trade("farmer", 3, "minecraft:emerald", 1, "food_enhancements:sweet_berry_pie", 3, 12, 10, 0.05F),
+            new Trade("fisherman", 2, "minecraft:emerald", 1, "food_enhancements:sushi_roll", 4, 16, 5, 0.05F)
     );
 
     private Trades() {

@@ -1,0 +1,11 @@
+{
+  "parent": "food_enhancements:slightly_overdone",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:smore"
+    }
+  },
+  "eats": [
+    "food_enhancements:smore"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "display": {
+    "icon": {
+      "id": "food_enhancements:fruit_bowl"
+    },
+    "background": "food_enhancements:gui/advancements/backgrounds/tablecloth",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "eats": "every_food",
+  "needs": "any"
+}

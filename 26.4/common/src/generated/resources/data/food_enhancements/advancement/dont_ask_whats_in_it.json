@@ -1,0 +1,29 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:mystery_pie"
+    },
+    "title": {
+      "translate": "advancements.food_enhancements.dont_ask_whats_in_it.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.dont_ask_whats_in_it.description"
+    }
+  },
+  "criteria": {
+    "mystery_pie": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:mystery_pie"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "mystery_pie"
+    ]
+  ]
+}

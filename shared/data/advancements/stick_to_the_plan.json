@@ -1,0 +1,23 @@
+{
+  "parent": "food_enhancements:thats_how_i_roll",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:mixed_grill_skewer"
+    },
+    "frame": "goal"
+  },
+  "eats": [
+    "food_enhancements:cooked_chicken_skewer",
+    "food_enhancements:cooked_porkchop_skewer",
+    "food_enhancements:cooked_mutton_skewer",
+    "food_enhancements:steak_skewer",
+    "food_enhancements:cooked_rabbit_skewer",
+    "food_enhancements:honey_roasted_chicken_skewer",
+    "food_enhancements:mixed_grill_skewer",
+    "food_enhancements:seasoned_pork_skewer",
+    "food_enhancements:squid_tentacle_skewer",
+    "food_enhancements:glow_squid_tentacle_skewer",
+    "food_enhancements:spider_leg_skewer",
+    "food_enhancements:cave_spider_leg_skewer"
+  ]
+}

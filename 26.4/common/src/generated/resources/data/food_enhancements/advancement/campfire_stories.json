@@ -1,0 +1,29 @@
+{
+  "parent": "food_enhancements:slightly_overdone",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:smore"
+    },
+    "title": {
+      "translate": "advancements.food_enhancements.campfire_stories.title"
+    },
+    "description": {
+      "translate": "advancements.food_enhancements.campfire_stories.description"
+    }
+  },
+  "criteria": {
+    "smore": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:smore"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    }
+  },
+  "requirements": [
+    [
+      "smore"
+    ]
+  ]
+}

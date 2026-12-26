@@ -9,23 +9,30 @@
 #   - illagers (pillager, illusioner) drop illager flesh and other mobs don't, and the other mob
 #     drops the mod adds (loot rolled as if each mob had been killed);
 #   - village house chests hold green apples and apple cider (loot rolled from the vanilla tables);
-#   - farmers and butchers offer the mod's food (level 2 villagers pick their trades as a zombie
-#     turns them into zombie villagers, which keep them);
+#   - farmers, butchers and fishermen offer the mod's food (level 2 villagers pick their trades as a
+#     zombie turns them into zombie villagers, which keep them);
 #   - a composter takes the mod's food (a hopper feeds it toast);
 #   - a furnace boils an egg and a smoker fries one, the recipes that make way for Farmer's Delight's
 #     fried egg when it's installed;
 #   - a smoker dries rotten flesh into jerky while a furnace doesn't, and a furnace roasts beetroot
-#     and cooks bacon;
+#     and cooks bacon, and a smoker warms chocolate milk into hot cocoa;
 #   - shears cut a pumpkin into slices and lose one point of durability, or break on their last
 #     one, while a pumpkin on its own still crafts into vanilla's pumpkin seeds (1.21.1 and newer,
 #     which have the crafter);
 #   - a cake crafts into 7 slices and suspicious substance no longer crafts into slime balls (1.21.1
 #     and newer);
 #   - a bowl of water hands the glass bottle back and isn't food, shears cut a porkchop into 2
-#     rashers, and sushi rolls and full breakfasts craft (1.21.1 and newer);
+#     rashers, and sushi rolls, full breakfasts, s'mores, omelettes and mystery pies craft (1.21.1
+#     and newer);
 #   - jelly, ice cream and caramel apples take their colour from the item tags, including from
 #     ingredients a data pack adds to them (1.21.1 and newer);
+#   - ice cream and jelly give the effect of their flavour (1.21.1 and newer: a fox that holds food
+#     eats it after 30 seconds);
 #   - the mod's items are in the tags other mods read (1.21.1 and newer, which have `execute if items`).
+#
+# On 1.20.1, crafting, flavours and tags are checked by a small test mod instead, which also checks
+# filling a bowl on water and that eating everything completes the mod's advancements, with a player:
+# 1.20.1/common/src/smoke. It's only loaded by the run this script starts and isn't in the mod's jars.
 set -euo pipefail
 
 if [ $# -ne 2 ]; then
@@ -57,15 +64,15 @@ PROPS
 # crafters and the hopper have had time to work.
 case "$version" in
   1.20.1)
-    functions=functions
+    functions=functions item_tags=tags/items task=runSmokeServer
     mcmeta='{"pack":{"pack_format":15,"description":"Food Enhancements smoke test"}}'
     newer=false ;;
   1.21.1)
-    functions=function
+    functions=function item_tags=tags/item task=runServer
     mcmeta='{"pack":{"pack_format":48,"description":"Food Enhancements smoke test"}}'
     newer=true ;;
   *)
-    functions=function
+    functions=function item_tags=tags/item task=runServer
     mod_mcmeta="$project/common/src/main/resources/pack.mcmeta"
     min=$(grep -o '"min_format": *[0-9]*' "$mod_mcmeta" | grep -o '[0-9]*$')
     max=$(grep -o '"max_format": *[0-9]*' "$mod_mcmeta" | grep -o '[0-9]*$')
@@ -82,13 +89,15 @@ mkdir -p "$pack/data/fe_smoke/$functions" "$pack/data/minecraft/tags/$functions"
 echo "$mcmeta" > "$pack/pack.mcmeta"
 echo '{"values":["fe_smoke:start"]}' > "$pack/data/minecraft/tags/$functions/load.json"
 # Ingredients a data pack adds: beetroot flavours jelly and ice cream red, a potato passes for a green apple
-if $newer; then
-  mkdir -p "$pack/data/food_enhancements/tags/item/flavours" "$pack/data/food_enhancements/tags/item/apples"
-  echo '{"values":["minecraft:beetroot"]}' > "$pack/data/food_enhancements/tags/item/flavours/red.json"
-  echo '{"values":["minecraft:potato"]}' > "$pack/data/food_enhancements/tags/item/apples/green.json"
-fi
+mkdir -p "$pack/data/food_enhancements/$item_tags/flavours" "$pack/data/food_enhancements/$item_tags/apples"
+echo '{"values":["minecraft:beetroot"]}' > "$pack/data/food_enhancements/$item_tags/flavours/red.json"
+echo '{"values":["minecraft:potato"]}' > "$pack/data/food_enhancements/$item_tags/apples/green.json"
 start="$pack/data/fe_smoke/$functions/start.mcfunction"
 check="$pack/data/fe_smoke/$functions/check.mcfunction"
+finish="$pack/data/fe_smoke/$functions/finish.mcfunction"
+
+# The effect each flavour of ice cream gives, in the order of the numbers it stores; white (6) cures instead
+flavour_effects=(regeneration jump_boost haste speed slow_falling cure health_boost fire_resistance)
 
 negate() { # turns "if ..." into "unless ..." and back
   case "$1" in if\ *) echo "unless ${1#if }" ;; unless\ *) echo "if ${1#unless }" ;; esac
@@ -133,7 +142,7 @@ check_line() { # <condition> <description>
   # level's trades, so with 20 of them one is all but sure to offer the mod's.
   echo "difficulty hard"
   echo "summon minecraft:zombie 10 -50 14 {NoAI:1b,Silent:1b,Invulnerable:1b,PersistenceRequired:1b,Tags:[\"fe_smoke_zombie\"]}"
-  for test in farmer:green_apple butcher:cooked_chicken_skewer; do
+  for test in farmer:green_apple butcher:cooked_chicken_skewer fisherman:sushi_roll; do
     profession=${test%%:*} item=${test#*:}
     for _ in $(seq 1 20); do
       echo "summon minecraft:villager 6 -50 14 {NoAI:1b,Silent:1b,Tags:[\"fe_smoke_$profession\"],VillagerData:{profession:\"minecraft:$profession\",level:2,type:\"minecraft:plains\"}}"
@@ -153,9 +162,10 @@ check_line() { # <condition> <description>
   echo "item replace block 6 -50 4 container.0 with $egg"
   echo "item replace block 6 -50 4 container.1 with minecraft:coal"
 
-  # A smoker dries rotten flesh into jerky and a furnace doesn't; a furnace roasts beetroot and cooks bacon
+  # A smoker dries rotten flesh into jerky and a furnace doesn't; a furnace roasts beetroot and cooks
+  # bacon; a smoker warms chocolate milk
   for cook in "8:smoker:minecraft:rotten_flesh" "10:furnace:minecraft:rotten_flesh" "12:furnace:minecraft:beetroot" \
-              "14:furnace:food_enhancements:bacon"; do
+              "14:furnace:food_enhancements:bacon" "16:smoker:food_enhancements:chocolate_milk_bottle"; do
     IFS=: read -r fx block input_ns input <<< "$cook"
     echo "setblock $fx -50 4 minecraft:$block"
     echo "item replace block $fx -50 4 container.0 with $input_ns:$input"
@@ -181,24 +191,46 @@ check_line() { # <condition> <description>
     done
 
     # The same with any number of ingredients, one per slot
-    for c in "4 minecraft:bowl minecraft:potion[minecraft:potion_contents=\"minecraft:water\"]" \
-             "8 minecraft:porkchop minecraft:shears" \
-             "12 minecraft:dried_kelp food_enhancements:fish_fillet" \
-             "16 food_enhancements:fried_egg food_enhancements:toast food_enhancements:cooked_bacon" \
-             "20 food_enhancements:golden_berries minecraft:snowball minecraft:sugar food_enhancements:milk_bottle" \
-             "24 minecraft:sugar food_enhancements:gelatin food_enhancements:gelatin minecraft:beetroot" \
-             "28 minecraft:potato food_enhancements:caramel" \
-             "0 food_enhancements:marshmallow minecraft:snowball minecraft:sugar food_enhancements:milk_bottle"; do
-      read -r cx ingredients <<< "$c"
-      echo "setblock $cx -51 10 minecraft:chest"
-      echo "setblock $cx -50 10 minecraft:crafter[orientation=down_north]"
+    for c in "4 -40 food_enhancements:smoldering_marshmallow minecraft:cookie minecraft:cocoa_beans" \
+             "8 -40 $egg $egg food_enhancements:cooked_mushroom" \
+             "12 -40 food_enhancements:illager_flesh minecraft:red_mushroom minecraft:wheat" \
+             "4 -50 minecraft:bowl minecraft:potion[minecraft:potion_contents=\"minecraft:water\"]" \
+             "8 -50 minecraft:porkchop minecraft:shears" \
+             "12 -50 minecraft:dried_kelp food_enhancements:fish_fillet" \
+             "16 -50 food_enhancements:fried_egg food_enhancements:toast food_enhancements:cooked_bacon" \
+             "20 -50 food_enhancements:golden_berries minecraft:snowball minecraft:sugar food_enhancements:milk_bottle" \
+             "24 -50 minecraft:sugar food_enhancements:gelatin food_enhancements:gelatin minecraft:beetroot" \
+             "28 -50 minecraft:potato food_enhancements:caramel" \
+             "0 -50 food_enhancements:marshmallow minecraft:snowball minecraft:sugar food_enhancements:milk_bottle"; do
+      read -r cx cy ingredients <<< "$c"
+      echo "setblock $cx $((cy - 1)) 10 minecraft:chest"
+      echo "setblock $cx $cy 10 minecraft:crafter[orientation=down_north]"
       slot=0
       for ingredient in $ingredients; do
-        echo "item replace block $cx -50 10 container.$slot with $ingredient"
+        echo "item replace block $cx $cy 10 container.$slot with $ingredient"
         slot=$((slot + 1))
       done
-      echo "setblock $((cx + 1)) -50 10 minecraft:redstone_block"
+      echo "setblock $((cx + 1)) $cy 10 minecraft:redstone_block"
     done
+
+    # Foxes that hold ice cream in each flavour, and one with jelly, each in a glass box. The one with white
+    # ice cream has Nausea and Hunger. They are all in the first chunk, because the entities in the other
+    # one can't be selected yet when this runs.
+    fox=0
+    for flavour in 1 2 3 4 5 6 7 8 jelly; do
+      fx=$((fox % 4 * 3 + 2)) fz=$((fox / 4 * 4 + 2))
+      fox=$((fox + 1))
+      echo "fill $((fx - 1)) -31 $((fz - 1)) $((fx + 1)) -28 $((fz + 1)) minecraft:glass hollow"
+      echo "summon minecraft:fox $fx -30 $fz {Silent:1b,PersistenceRequired:1b,Tags:[\"fe_smoke_fox_$flavour\"]}"
+      if [ "$flavour" = jelly ]; then
+        food="food_enhancements:jelly[minecraft:custom_data={jelly_type:5}]"
+      else
+        food="food_enhancements:ice_cream[minecraft:custom_data={ice_cream_type:$flavour}]"
+      fi
+      echo "item replace entity @e[tag=fe_smoke_fox_$flavour] weapon.mainhand with $food"
+    done
+    echo "effect give @e[tag=fe_smoke_fox_6] minecraft:nausea 600"
+    echo "effect give @e[tag=fe_smoke_fox_6] minecraft:hunger 600"
 
     # Tags other mods read
     echo "setblock 0 -50 12 minecraft:chest"
@@ -226,6 +258,9 @@ check_line() { # <condition> <description>
                 "food_enhancements:bacon #minecraft:meat" \
                 "food_enhancements:sushi_roll #c:foods" \
                 "minecraft:cocoa_beans #food_enhancements:jelly_ingredients" \
+                "food_enhancements:hot_cocoa #c:drinks/milk" \
+                "food_enhancements:mystery_pie #c:foods/pie" \
+                "food_enhancements:smore #c:foods" \
                 "!food_enhancements:bowl_of_water #c:foods"; do
       item=${test%% *} tag=${test#* }
       if [ "${item:0:1}" = "!" ]; then
@@ -242,6 +277,13 @@ check_line() { # <condition> <description>
 
   # Long enough for the furnace to cook an egg
   echo "schedule function fe_smoke:check 220t"
+  # Long enough for the foxes to eat, but not for the effects to run out
+  if $newer; then
+    echo "schedule function fe_smoke:finish 650t"
+    echo "tick sprint 700"
+  else
+    echo "schedule function fe_smoke:finish 221t"
+  fi
 } > "$start"
 
 {
@@ -252,6 +294,7 @@ check_line() { # <condition> <description>
   check_line "unless data block 10 -50 4 Items[{id:\"food_enhancements:jerky\"}]" "a furnace makes no jerky"
   check_line "if data block 12 -50 4 Items[{id:\"food_enhancements:roasted_beetroot\"}]" "a furnace roasts beetroot"
   check_line "if data block 14 -50 4 Items[{id:\"food_enhancements:cooked_bacon\"}]" "a furnace cooks bacon"
+  check_line "if data block 16 -50 4 Items[{id:\"food_enhancements:hot_cocoa\"}]" "a smoker warms chocolate milk into hot cocoa"
   if $newer; then
     check_line "if data block 4 -51 8 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "shears cut a pumpkin into 9 slices"
     check_line "if data block 4 -51 8 Items[{id:\"minecraft:shears\",components:{\"minecraft:damage\":1}}]" "shears lose one point of durability"
@@ -272,15 +315,36 @@ check_line() { # <condition> <description>
     check_line "if data block 20 -51 10 Items[{id:\"minecraft:glass_bottle\",count:1}]" "ice cream hands the glass bottle back"
     check_line "if data block 24 -51 10 Items[{id:\"food_enhancements:jelly\",components:{\"minecraft:custom_data\":{jelly_type:1}}}]" "a flavour a data pack adds colours jelly"
     check_line "if data block 28 -51 10 Items[{id:\"food_enhancements:caramel_apple\",components:{\"minecraft:custom_data\":{apple_type:2}}}]" "an apple a data pack adds colours a caramel apple"
+    check_line "if entity @e[type=minecraft:fox,tag=fe_smoke_fox_6,nbt={active_effects:[{id:\"minecraft:nausea\"}]}]" "a fox has nausea before it eats white ice cream"
+    check_line "if data block 4 -41 10 Items[{id:\"food_enhancements:smore\"}]" "a smoldering marshmallow, a cookie and cocoa beans craft into a s'more"
+    check_line "if data block 4 -41 10 Items[{id:\"minecraft:stick\",count:1}]" "a s'more hands the stick back"
+    check_line "if data block 8 -41 10 Items[{id:\"food_enhancements:mushroom_omelette\"}]" "eggs and a cooked mushroom craft into an omelette"
+    check_line "if data block 12 -41 10 Items[{id:\"food_enhancements:mystery_pie\"}]" "illager flesh, a red mushroom and wheat craft into a mystery pie"
+  fi
+} > "$check"
+
+{
+  if $newer; then
+    for flavour in 1 2 3 4 5 6 7 8; do
+      fox="@e[type=minecraft:fox,tag=fe_smoke_fox_$flavour"
+      effect=${flavour_effects[$((flavour - 1))]}
+      if [ "$effect" = cure ]; then
+        check_line "unless items entity $fox] weapon.mainhand food_enhancements:ice_cream" "a fox eats white ice cream"
+        check_line "if entity $fox,nbt=!{active_effects:[{id:\"minecraft:nausea\"}]},nbt=!{active_effects:[{id:\"minecraft:hunger\"}]}]" "ice cream $flavour cures nausea and hunger"
+      else
+        check_line "if entity $fox,nbt={active_effects:[{id:\"minecraft:$effect\"}]}]" "ice cream $flavour gives $effect"
+      fi
+    done
+    check_line "if entity @e[type=minecraft:fox,tag=fe_smoke_fox_jelly,nbt={active_effects:[{id:\"minecraft:slow_falling\"}]}]" "purple jelly gives slow_falling"
   fi
   echo "say SMOKE DONE"
   echo "stop"
-} > "$check"
+} > "$finish"
 
 echo "Starting the $loader server for Minecraft $version (log: $log)"
 cd "$project"
 status=0
-timeout 1500 ./gradlew --console=plain ":$loader:runServer" > "$log" 2>&1 < /dev/null || status=$?
+timeout 1500 ./gradlew --console=plain ":$loader:$task" > "$log" 2>&1 < /dev/null || status=$?
 if [ "$status" -eq 124 ]; then
   echo "The server did not stop within 25 minutes."
 fi
@@ -304,6 +368,12 @@ fi
 if ! echo "$results" | grep -q 'SMOKE DONE'; then
   echo "The checks did not finish. The end of the log:"
   tail -40 "$log"
+  failed=true
+fi
+
+if [ "$task" = runSmokeServer ] && ! grep -q 'SMOKE MOD DONE' "$log"; then
+  echo "The test mod's checks did not finish. Its errors, if any:"
+  grep -n -A15 -E 'SmokeChecks|smoke\.' "$log" | head -60
   failed=true
 fi
 

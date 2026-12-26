@@ -1,0 +1,11 @@
+{
+  "parent": "food_enhancements:root",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:mystery_pie"
+    }
+  },
+  "eats": [
+    "food_enhancements:mystery_pie"
+  ]
+}

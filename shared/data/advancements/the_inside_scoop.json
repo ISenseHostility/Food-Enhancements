@@ -1,0 +1,62 @@
+{
+  "parent": "food_enhancements:wobbly_rainbow",
+  "display": {
+    "icon": {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 1
+      }
+    },
+    "frame": "goal"
+  },
+  "eats": [
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 1
+      }
+    },
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 2
+      }
+    },
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 3
+      }
+    },
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 4
+      }
+    },
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 5
+      }
+    },
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 6
+      }
+    },
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 7
+      }
+    },
+    {
+      "id": "food_enhancements:ice_cream",
+      "custom_data": {
+        "ice_cream_type": 8
+      }
+    }
+  ]
+}

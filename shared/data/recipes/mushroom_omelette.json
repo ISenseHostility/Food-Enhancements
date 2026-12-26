@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#food_enhancements:eggs",
+    "#food_enhancements:eggs",
+    "food_enhancements:cooked_mushroom"
+  ],
+  "$unlocked_by": [
+    "food_enhancements:cooked_mushroom"
+  ],
+  "result": {
+    "id": "food_enhancements:mushroom_omelette"
+  }
+}
