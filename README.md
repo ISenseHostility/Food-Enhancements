@@ -149,7 +149,7 @@ Caramel, jelly, ice cream, pies and other treats.
 </details>
 
 <details>
-<summary><b>🍳 Snacks & mains</b> (26 items)</summary>
+<summary><b>🍳 Snacks & mains</b> (27 items)</summary>
 
 Breakfast, roasts and everything that comes out of the furnace.
 
@@ -162,6 +162,7 @@ Breakfast, roasts and everything that comes out of the furnace.
 | <img src="branding/items/fried_egg.png" alt="" width="32" height="32"> **Fried Egg** | 2 | 4.8 | – | Cook Egg (Smoker); with Farmer's Delight installed, cooking an egg gives its fried egg instead |
 | <img src="branding/items/boiled_egg.png" alt="" width="32" height="32"> **Boiled Egg** | 1½ | 3.6 | – | Cook Egg (Furnace); Egg in a cooking pot with Farmer's Delight |
 | <img src="branding/items/full_breakfast.png" alt="" width="32" height="32"> **Full Breakfast** | 8 | 20.0 | – | Fried Egg + Toast + Cooked Bacon |
+| <img src="branding/items/pancakes.png" alt="" width="32" height="32"> **Pancakes** | 4 | 9.6 | – | 2× Wheat + Egg + Milk Bottle (you get the glass bottle back) |
 | <img src="branding/items/mushroom_omelette.png" alt="" width="32" height="32"> **Mushroom Omelette** | 5 | 12.0 | – | 2× Egg + Cooked Mushroom |
 | <img src="branding/items/honey_roasted_chicken.png" alt="" width="32" height="32"> **Honey Roasted Chicken** | 5 | 13.0 | – | Honey Bottle + Cooked Chicken + Spruce Leaves |
 | <img src="branding/items/seasoned_pork.png" alt="" width="32" height="32"> **Seasoned Pork** | 4½ | 14.4 | – | Oak Leaves + Cooked Porkchop + Birch Leaves |
@@ -202,7 +203,7 @@ Edible in a pinch, but much better cooked or crafted into something.
 | <img src="branding/items/gelatin.png" alt="" width="32" height="32"> **Gelatin** | 1 | 2.0 | – | Cook Bone (Furnace, Smoker, Campfire) |
 | <img src="branding/items/honeyed_wheat.png" alt="" width="32" height="32"> **Honeyed Wheat** | – | – | – | 3× Wheat + Honey Bottle → 3 |
 | <img src="branding/items/fish_bones.png" alt="" width="32" height="32"> **Fish Bones** | – | – | – | Cook any fish (Blast Furnace) |
-| <img src="branding/items/bowl_of_water.png" alt="" width="32" height="32"> **Bowl of Water** | – | – | – | Use a Bowl on water<br>Bowl + Water Bottle (you get the glass bottle back) |
+| <img src="branding/items/bowl_of_water.png" alt="" width="32" height="32"> **Bowl of Water** | – | – | – | Use a Bowl on water or a cauldron of water<br>Bowl + Water Bottle (you get the glass bottle back) |
 | <img src="branding/items/bowl_of_fish_bones.png" alt="" width="32" height="32"> **Bowl of Fish Bones** | – | – | – | Bowl of Water + Fish Bones |
 
 </details>
@@ -256,7 +257,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 **Fish soup, step by step.**
 
 1. Cook any fish in a **blast furnace** to get <img src="branding/items/fish_bones.png" alt="" width="16" height="16"> fish bones.
-2. Use a bowl on water, or craft it with a water bottle, for a <img src="branding/items/bowl_of_water.png" alt="" width="16" height="16"> bowl of water, then add the fish bones.
+2. Use a bowl on water or on a cauldron of water, or craft it with a water bottle, for a <img src="branding/items/bowl_of_water.png" alt="" width="16" height="16"> bowl of water, then add the fish bones.
 3. Cook the <img src="branding/items/bowl_of_fish_bones.png" alt="" width="16" height="16"> bowl of fish bones in a furnace or smoker to get <img src="branding/items/fish_stock.png" alt="" width="16" height="16"> fish stock.
 4. Craft a raw cod or salmon into a fish fillet and cook it.
 5. Craft the fish stock with the <img src="branding/items/cooked_fish_fillet.png" alt="" width="16" height="16"> cooked fish fillet and some kelp: <img src="branding/items/fish_soup.png" alt="" width="16" height="16"> **fish soup**.
@@ -289,7 +290,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes, and the 26.4 jar on the 26.4.1 hotfix. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
-**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, omelettes or mystery pies, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, and a suspicious substance still crafts into slime balls.
+**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, omelettes, mystery pies or pancakes, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, horses, cats and pigs don't eat the mod's food, and a suspicious substance still crafts into slime balls.
 
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes, drops and advancements, so it's safe to add to an existing world.
 
@@ -298,12 +299,13 @@ For multiplayer, install it on the server and on every client. The mod only adds
 
 - **Loot:** the new mob and leaf drops are added through each loader's loot table event, on top of whatever is already there, including tables that a datapack or another mod replaces.
 - **Wolves:** the meaty foods count as meat, so you can feed them to your dog.
+- **Other animals:** horses, donkeys and mules eat green apples just like red ones, cats and ocelots eat fish fillets, and pigs eat roasted beetroot, which heals, tames or breeds them like the vanilla food does. On 26.1 and 26.4, dogs eat fish fillets too, raw and cooked. On 1.20.1, cats, ocelots and pigs eat them from your hand but don't follow you for them. On the other versions, a datapack can change what they eat with Minecraft's own tags, such as `minecraft:cat_food`.
 - **Common tags:** the food is in the `c:` tags other mods read, such as `c:foods/raw_meat`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/golden` and `c:drinks/milk` (`c:foods` and the `forge:` food tags on 1.20.1).
 - **Ingredients from other mods:** recipes take eggs, milk bottles, pumpkin slices and cooked fish fillets from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices`, `cooked_fish_fillets` and `shears` item tags.
 - **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg and fungi stew come from the cooking pot only (its nether salad is crafted from the same fungi), so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, its cooked cod and salmon slices go into fish soup, and its fried egg and cooked bacon into a full breakfast. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
 - **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
 - **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
-- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot and cake slices.
+- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot, cake slices and pancakes.
 - **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly and ice cream colour and both caramel apples are listed on their own, and their recipes show up for each of them. JEI, REI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it, and for the bowl of water. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
 - **Diet:** the mob drops and jerky are in `diet:proteins`, fungi stew in `diet:vegetables` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
 - **Tough As Nails:** the 14 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water.

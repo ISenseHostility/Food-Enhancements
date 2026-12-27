@@ -2,6 +2,25 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge and GitHub.
 
+## 26.4.8 · 26.1.7 · 21.1.8 · 20.1.8
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Pancakes: 2 wheat, an egg and a milk bottle, filling 4 drumsticks with 9.6 saturation. You get the glass bottle back. Composters take them like toast.
+- Animals eat the mod's food:
+  - Horses, donkeys and mules eat green apples, which heal, tame and grow them exactly like red ones. A wild horse used to throw a fit when you offered it one.
+  - Cats and ocelots eat fish fillets, like raw cod and salmon.
+  - Pigs eat roasted beetroot, like beetroot.
+  - Dogs eat fish fillets, raw and cooked. This is for 26.1 and 26.4 only, where Minecraft lets dogs eat fish.
+  - On 1.20.1, cats, ocelots and pigs eat these from your hand, but holding them doesn't make the animals follow you.
+- Using an empty bowl on a cauldron of water fills it and takes a third of a full cauldron's water, like a glass bottle.
+
+### Compatibility
+
+- Pancakes are in `c:foods`. On 1.21.1 and newer, green apples are in `minecraft:horse_food`, fish fillets in `minecraft:cat_food` and `minecraft:ocelot_food`, and roasted beetroot in `minecraft:pig_food`. On 26.1 and 26.4, both fish fillets are in `minecraft:wolf_food`.
+
 ## 26.4.7 · 26.1.6 · 21.1.7 · 20.1.7
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
