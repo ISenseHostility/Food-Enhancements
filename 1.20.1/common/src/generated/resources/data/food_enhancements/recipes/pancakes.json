@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "tag": "food_enhancements:eggs"
+    },
+    {
+      "tag": "food_enhancements:milk_bottles"
+    }
+  ],
+  "result": {
+    "item": "food_enhancements:pancakes"
+  }
+}

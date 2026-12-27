@@ -781,6 +781,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "pancakes": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:pancakes"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "ice_cream": {
       "conditions": {
         "item": {
@@ -1078,6 +1086,9 @@
     ],
     [
       "mushroom_omelette"
+    ],
+    [
+      "pancakes"
     ],
     [
       "ice_cream"

@@ -13,12 +13,15 @@ import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Fills an empty bowl from a water source, the way a glass bottle is filled. */
+/** Fills an empty bowl from a water source or a cauldron, the way a glass bottle is filled. */
 public final class BowlFilling {
 
     /** How far a player reaches when using an item on water, as for a glass bottle. */
@@ -28,7 +31,7 @@ public final class BowlFilling {
     }
 
     /**
-     * Fills one of the bowls the player holds if they look at water.
+     * Fills one of the bowls the player holds if they look at water, or at a cauldron with water in it.
      *
      * @return whether the player filled a bowl, so nothing else should happen with the click
      */
@@ -42,7 +45,9 @@ public final class BowlFilling {
             return false;
         }
         BlockPos pos = hit.getBlockPos();
-        if (!level.mayInteract(player, pos) || !level.getFluidState(pos).is(FluidTags.WATER)) {
+        BlockState state = level.getBlockState(pos);
+        boolean cauldron = state.is(Blocks.WATER_CAULDRON);
+        if (!level.mayInteract(player, pos) || !cauldron && !state.getFluidState().is(FluidTags.WATER)) {
             return false;
         }
 
@@ -51,6 +56,10 @@ public final class BowlFilling {
         player.awardStat(Stats.ITEM_USED.get(Items.BOWL));
         // The client gets the filled bowl from the server.
         if (!level.isClientSide) {
+            if (cauldron) {
+                player.awardStat(Stats.USE_CAULDRON);
+                LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+            }
             player.setItemInHand(hand, ItemUtils.createFilledResult(bowls, player, new ItemStack(ItemRegistry.BOWL_OF_WATER.get())));
         }
         return true;

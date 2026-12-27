@@ -65,6 +65,7 @@ public class ItemRegistry {
     public static Holder<Item> BACON;
     public static Holder<Item> COOKED_BACON;
     public static Holder<Item> MUSHROOM_OMELETTE;
+    public static Holder<Item> PANCAKES;
     public static Holder<Item> FULL_BREAKFAST;
     public static Holder<Item> GRATED_GOLDEN_CARROT;
     public static Holder<Item> GOLDEN_BERRY_PIE;
@@ -203,6 +204,7 @@ public class ItemRegistry {
         BACON = food("bacon", food(2, 0.3F));
         COOKED_BACON = food("cooked_bacon", food(4, 0.8F));
         MUSHROOM_OMELETTE = food("mushroom_omelette", food(10, 0.6F));
+        PANCAKES = food("pancakes", food(8, 0.6F));
         FULL_BREAKFAST = food("full_breakfast", food(16, 0.625F), 16);
         GRATED_GOLDEN_CARROT = food("grated_golden_carrot", food(3, 0.5F)
                 .effect(MobEffects.NIGHT_VISION, 400, 0, 1.0F));

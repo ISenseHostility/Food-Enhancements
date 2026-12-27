@@ -17,6 +17,7 @@ public final class Compostables {
             Map.entry("honeyed_wheat", 0.65F),
             Map.entry("cooked_mushroom", 0.65F),
             Map.entry("cake_slice", 0.85F),
+            Map.entry("pancakes", 0.85F),
             Map.entry("roasted_beetroot", 0.65F)
     );
 

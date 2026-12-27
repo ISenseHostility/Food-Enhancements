@@ -22,16 +22,17 @@
 #   - a cake crafts into 7 slices and suspicious substance no longer crafts into slime balls (1.21.1
 #     and newer);
 #   - a bowl of water hands the glass bottle back and isn't food, shears cut a porkchop into 2
-#     rashers, and sushi rolls, full breakfasts, s'mores, omelettes and mystery pies craft (1.21.1
-#     and newer);
+#     rashers, and sushi rolls, full breakfasts, s'mores, omelettes, mystery pies and pancakes craft
+#     (1.21.1 and newer);
 #   - jelly, ice cream and caramel apples take their colour from the item tags, including from
 #     ingredients a data pack adds to them (1.21.1 and newer);
 #   - ice cream and jelly give the effect of their flavour (1.21.1 and newer: a fox that holds food
 #     eats it after 30 seconds);
-#   - the mod's items are in the tags other mods read (1.21.1 and newer, which have `execute if items`).
+#   - the mod's items are in the tags other mods read and in the ones that say what animals eat (1.21.1
+#     and newer, which have `execute if items`).
 #
 # On 1.20.1, crafting, flavours and tags are checked by a small test mod instead, which also checks
-# filling a bowl on water and that eating everything completes the mod's advancements, with a player:
+# filling a bowl on water and at a cauldron, feeding animals, and that eating everything completes the mod's advancements, with a player:
 # 1.20.1/common/src/smoke. It's only loaded by the run this script starts and isn't in the mod's jars.
 set -euo pipefail
 
@@ -194,6 +195,7 @@ check_line() { # <condition> <description>
     for c in "4 -40 food_enhancements:smoldering_marshmallow minecraft:cookie minecraft:cocoa_beans" \
              "8 -40 $egg $egg food_enhancements:cooked_mushroom" \
              "12 -40 food_enhancements:illager_flesh minecraft:red_mushroom minecraft:wheat" \
+             "16 -40 minecraft:wheat minecraft:wheat $egg food_enhancements:milk_bottle" \
              "4 -50 minecraft:bowl minecraft:potion[minecraft:potion_contents=\"minecraft:water\"]" \
              "8 -50 minecraft:porkchop minecraft:shears" \
              "12 -50 minecraft:dried_kelp food_enhancements:fish_fillet" \
@@ -232,8 +234,17 @@ check_line() { # <condition> <description>
     echo "effect give @e[tag=fe_smoke_fox_6] minecraft:nausea 600"
     echo "effect give @e[tag=fe_smoke_fox_6] minecraft:hunger 600"
 
-    # Tags other mods read
+    # Tags other mods read, and the ones that say what animals eat. A chest holds 27 of the items.
+    animal_tests=("food_enhancements:pancakes #c:foods" \
+                  "food_enhancements:green_apple #minecraft:horse_food" \
+                  "food_enhancements:fish_fillet #minecraft:cat_food" \
+                  "food_enhancements:fish_fillet #minecraft:ocelot_food" \
+                  "food_enhancements:roasted_beetroot #minecraft:pig_food")
+    case "$version" in
+      26.*) animal_tests+=("food_enhancements:cooked_fish_fillet #minecraft:wolf_food") ;;
+    esac
     echo "setblock 0 -50 12 minecraft:chest"
+    echo "setblock 2 -50 12 minecraft:chest"
     slot=0
     for test in "food_enhancements:golden_berries #minecraft:piglin_loved" \
                 "food_enhancements:illager_flesh #c:foods/raw_meat" \
@@ -261,15 +272,16 @@ check_line() { # <condition> <description>
                 "food_enhancements:hot_cocoa #c:drinks/milk" \
                 "food_enhancements:mystery_pie #c:foods/pie" \
                 "food_enhancements:smore #c:foods" \
-                "!food_enhancements:bowl_of_water #c:foods"; do
+                "!food_enhancements:bowl_of_water #c:foods" "${animal_tests[@]}"; do
       item=${test%% *} tag=${test#* }
+      chest="$((slot / 27 * 2)) -50 12 container.$((slot % 27))"
       if [ "${item:0:1}" = "!" ]; then
         item=${item:1}
-        echo "item replace block 0 -50 12 container.$slot with $item"
-        check_line "unless items block 0 -50 12 container.$slot $tag" "$item is not in $tag"
+        echo "item replace block $chest with $item"
+        check_line "unless items block $chest $tag" "$item is not in $tag"
       else
-        echo "item replace block 0 -50 12 container.$slot with $item"
-        check_line "if items block 0 -50 12 container.$slot $tag" "$item is in $tag"
+        echo "item replace block $chest with $item"
+        check_line "if items block $chest $tag" "$item is in $tag"
       fi
       slot=$((slot + 1))
     done
@@ -320,6 +332,8 @@ check_line() { # <condition> <description>
     check_line "if data block 4 -41 10 Items[{id:\"minecraft:stick\",count:1}]" "a s'more hands the stick back"
     check_line "if data block 8 -41 10 Items[{id:\"food_enhancements:mushroom_omelette\"}]" "eggs and a cooked mushroom craft into an omelette"
     check_line "if data block 12 -41 10 Items[{id:\"food_enhancements:mystery_pie\"}]" "illager flesh, a red mushroom and wheat craft into a mystery pie"
+    check_line "if data block 16 -41 10 Items[{id:\"food_enhancements:pancakes\"}]" "wheat, an egg and a milk bottle craft into pancakes"
+    check_line "if data block 16 -41 10 Items[{id:\"minecraft:glass_bottle\",count:1}]" "pancakes hand the glass bottle back"
   fi
 } > "$check"
 

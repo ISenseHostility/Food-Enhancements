@@ -2,6 +2,7 @@ package com.isensehostility.food_enhancements.forge;
 
 import com.isensehostility.food_enhancements.FoodEnhancements;
 import com.isensehostility.food_enhancements.forge.client.ForgeFoodEnhancementsClient;
+import com.isensehostility.food_enhancements.item.AnimalFeeding;
 import com.isensehostility.food_enhancements.item.FoodVariants;
 import com.isensehostility.food_enhancements.loot.LootInjections;
 import com.isensehostility.food_enhancements.village.ModTrades;
@@ -10,6 +11,7 @@ import net.blay09.mods.balm.forge.ForgeLoadContext;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +20,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.LootTableLoadEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -41,6 +44,7 @@ public class ForgeFoodEnhancements {
         modEventBus.addListener(this::onCommonSetup);
         MinecraftForge.EVENT_BUS.addListener(this::onLootTableLoad);
         MinecraftForge.EVENT_BUS.addListener(this::onVillagerTrades);
+        MinecraftForge.EVENT_BUS.addListener(this::onEntityInteract);
     }
 
     private void onCommonSetup(FMLCommonSetupEvent event) {
@@ -63,6 +67,13 @@ public class ForgeFoodEnhancements {
                 event.getTrades().get(level).add(listing);
             }
         });
+    }
+
+    private void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        if (AnimalFeeding.feed(event.getEntity(), event.getHand(), event.getTarget())) {
+            event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
+            event.setCanceled(true);
+        }
     }
 
     /** Balm adds the plain Caramel Apple, Jelly and Ice Cream to the tab; list each variant instead, so recipe viewers show every colour. */

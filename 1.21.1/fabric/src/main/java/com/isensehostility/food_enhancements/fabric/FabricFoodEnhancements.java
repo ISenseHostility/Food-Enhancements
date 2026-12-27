@@ -1,12 +1,14 @@
 package com.isensehostility.food_enhancements.fabric;
 
 import com.isensehostility.food_enhancements.FoodEnhancements;
+import com.isensehostility.food_enhancements.item.AnimalFeeding;
 import com.isensehostility.food_enhancements.item.FoodVariants;
 import com.isensehostility.food_enhancements.loot.LootInjections;
 import com.isensehostility.food_enhancements.village.ModTrades;
 import net.blay09.mods.balm.api.Balm;
 import net.blay09.mods.balm.api.EmptyLoadContext;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
@@ -14,6 +16,7 @@ import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.InteractionResult;
 
 public class FabricFoodEnhancements implements ModInitializer {
 
@@ -38,5 +41,9 @@ public class FabricFoodEnhancements implements ModInitializer {
 
         ModTrades.forEach((profession, level, listing) -> TradeOfferHelper.registerVillagerOffers(
                 BuiltInRegistries.VILLAGER_PROFESSION.get(profession), level, offers -> offers.add(listing)));
+
+        // The client only tells the server about a click that ends in SUCCESS.
+        UseEntityCallback.EVENT.register((player, level, hand, entity, hit) ->
+                AnimalFeeding.feed(player, hand, entity) ? InteractionResult.SUCCESS : InteractionResult.PASS);
     }
 }

@@ -14,6 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +26,11 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -37,6 +43,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.slf4j.Logger;
@@ -63,6 +70,8 @@ public final class SmokeChecks {
 
     private final MinecraftServer server;
     private final ServerLevel level;
+    /** The block the last bowl was used on, as it was afterwards. */
+    private BlockState blockAfterUse;
 
     private SmokeChecks(MinecraftServer server) {
         this.server = server;
@@ -104,6 +113,7 @@ public final class SmokeChecks {
         crafts("1 smore, leaves stick", food("smoldering_marshmallow"), item("cookie"), item("cocoa_beans"));
         crafts("1 mushroom_omelette", item("egg"), item("egg"), food("cooked_mushroom"));
         crafts("1 mystery_pie", food("illager_flesh"), item("red_mushroom"), item("wheat"));
+        crafts("1 pancakes, leaves glass_bottle", item("wheat"), item("wheat"), item("egg"), food("milk_bottle"));
 
         // Jelly, ice cream and caramel apples take their colour from the ingredients, whatever order they are
         // in. The script's data pack adds beetroot to the red flavours and potatoes to the green apples.
@@ -184,6 +194,7 @@ public final class SmokeChecks {
         tagged(food("cooked_bacon"), "forge:cooked_bacon");
         tagged(food("hot_cocoa"), "c:foods");
         tagged(food("smore"), "c:foods");
+        tagged(food("pancakes"), "c:foods");
     }
 
     private void tagged(ItemStack stack, String tag) {
@@ -204,6 +215,8 @@ public final class SmokeChecks {
         flavours(player);
         foodsWithTheirOwnEffects(player);
         bowlOnWater(player);
+        bowlAtCauldron(player);
+        feeding(player);
         advancements(player);
 
         server.getPlayerList().remove(player);
@@ -293,8 +306,79 @@ public final class SmokeChecks {
         player.getInventory().clearContent();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOWL, bowls));
         InteractionResult result = player.gameMode.useItem(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND);
+        blockAfterUse = level.getBlockState(pos);
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         return result;
+    }
+
+    private void bowlAtCauldron(ServerPlayer player) {
+        BlockPos pos = new BlockPos(100, 0, 100);
+        BlockState full = Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 3);
+
+        useBowls(player, pos, full, 90.0F, 1);
+        check(player.getMainHandItem().is(ItemRegistry.BOWL_OF_WATER.get()) && blockAfterUse.is(Blocks.WATER_CAULDRON)
+                && blockAfterUse.getValue(LayeredCauldronBlock.LEVEL) == 2, "a bowl fills from a cauldron, which loses a third of its water");
+        useBowls(player, pos, full.setValue(LayeredCauldronBlock.LEVEL, 1), 90.0F, 1);
+        check(player.getMainHandItem().is(ItemRegistry.BOWL_OF_WATER.get()) && blockAfterUse.is(Blocks.CAULDRON),
+                "a bowl takes the last water out of a cauldron");
+        for (BlockState other : List.of(Blocks.CAULDRON.defaultBlockState(), Blocks.LAVA_CAULDRON.defaultBlockState(),
+                Blocks.POWDER_SNOW_CAULDRON.defaultBlockState())) {
+            useBowls(player, pos, other, 90.0F, 1);
+            check(player.getMainHandItem().is(Items.BOWL) && blockAfterUse == other, "a bowl stays empty at " + other);
+        }
+    }
+
+    // Feeding animals
+
+    private void feeding(ServerPlayer player) {
+        Horse horse = animal(EntityType.HORSE);
+        horse.setTamed(true);
+        horse.setHealth(1.0F);
+        feeds(player, horse, "green_apple", true, "a hurt horse eats a green apple");
+        check(horse.getHealth() == 4.0F, "a green apple heals a horse as much as an apple");
+        check(player.getVehicle() == null, "feeding a horse doesn't mount it");
+        horse.discard();
+
+        Horse wild = animal(EntityType.HORSE);
+        feeds(player, wild, "green_apple", true, "a wild horse eats a green apple");
+        check(wild.getTemper() == 3, "a green apple calms a wild horse as much as an apple");
+        wild.discard();
+
+        Pig pig = animal(EntityType.PIG);
+        feeds(player, pig, "green_apple", false, "a pig doesn't eat a green apple");
+        feeds(player, pig, "roasted_beetroot", true, "a pig eats roasted beetroot");
+        check(pig.isInLove(), "roasted beetroot breeds pigs");
+        feeds(player, pig, "roasted_beetroot", false, "a pig in love eats no more roasted beetroot");
+        pig.discard();
+
+        Cat cat = animal(EntityType.CAT);
+        for (int i = 0; i < 100 && !cat.isTame(); i++) {
+            click(player, cat, food("fish_fillet"));
+        }
+        check(cat.isTame(), "fish fillets tame a cat");
+        cat.discard();
+    }
+
+    private <T extends Mob> T animal(EntityType<T> type) {
+        T animal = type.create(level);
+        animal.moveTo(100.5D, 1.0D, 100.5D);
+        level.addFreshEntity(animal);
+        return animal;
+    }
+
+    private void feeds(ServerPlayer player, Mob animal, String food, boolean eats, String description) {
+        ItemStack stack = new ItemStack(food(food).getItem(), 3);
+        click(player, animal, stack);
+        ItemStack left = player.getMainHandItem();
+        check(left.is(stack.getItem()) && left.getCount() == (eats ? 2 : 3), description);
+    }
+
+    /** Clicks the animal the way the game does when a client says the player did. */
+    private void click(ServerPlayer player, Mob animal, ItemStack stack) {
+        player.moveTo(100.5D, 1.0D, 100.5D);
+        player.getInventory().clearContent();
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        player.connection.handleInteract(ServerboundInteractPacket.createInteractionPacket(animal, false, InteractionHand.MAIN_HAND));
     }
 
     /** Eats everything the mod adds, in every variant, which has to complete the mod's whole advancement tab. */
