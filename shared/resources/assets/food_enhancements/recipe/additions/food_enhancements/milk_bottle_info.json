@@ -1,0 +1,9 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:food_enhancements:milk_bottle"
+  ],
+  "text": [
+    "info.food_enhancements.milk_bottle"
+  ]
+}

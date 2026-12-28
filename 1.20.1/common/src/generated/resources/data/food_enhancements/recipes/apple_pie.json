@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "food_enhancements:apples"
+    },
+    {
+      "tag": "food_enhancements:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "food_enhancements:apple_pie"
+  }
+}

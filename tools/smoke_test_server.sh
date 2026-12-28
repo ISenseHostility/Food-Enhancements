@@ -8,6 +8,7 @@
 # The data pack checks that:
 #   - illagers (pillager, illusioner) drop illager flesh and other mobs don't, and the other mob
 #     drops the mod adds (loot rolled as if each mob had been killed);
+#   - cows, mooshrooms and goats are in the entity tag that says what can be milked into a bottle;
 #   - village house chests hold green apples and apple cider (loot rolled from the vanilla tables);
 #   - farmers, butchers and fishermen offer the mod's food (level 2 villagers pick their trades as a
 #     zombie turns them into zombie villagers, which keep them);
@@ -17,13 +18,14 @@
 #   - a smoker dries rotten flesh into jerky while a furnace doesn't, and a furnace roasts beetroot
 #     and cooks bacon, and a smoker warms chocolate milk into hot cocoa;
 #   - shears cut a pumpkin into slices and lose one point of durability, or break on their last
-#     one, while a pumpkin on its own still crafts into vanilla's pumpkin seeds (1.21.1 and newer,
+#     one, while unbreakable ones stay as they are, and a pumpkin on its own still crafts into
+#     vanilla's pumpkin seeds (1.21.1 and newer,
 #     which have the crafter);
 #   - a cake crafts into 7 slices and suspicious substance no longer crafts into slime balls (1.21.1
 #     and newer);
 #   - a bowl of water hands the glass bottle back and isn't food, shears cut a porkchop into 2
-#     rashers, and sushi rolls, full breakfasts, s'mores, omelettes, mystery pies and pancakes craft
-#     (1.21.1 and newer);
+#     rashers, and sushi rolls, full breakfasts, s'mores, omelettes, mystery pies, pancakes and
+#     apple pies craft (1.21.1 and newer);
 #   - jelly, ice cream and caramel apples take their colour from the item tags, including from
 #     ingredients a data pack adds to them (1.21.1 and newer);
 #   - ice cream and jelly give the effect of their flavour (1.21.1 and newer: a fox that holds food
@@ -32,7 +34,7 @@
 #     and newer, which have `execute if items`).
 #
 # On 1.20.1, crafting, flavours and tags are checked by a small test mod instead, which also checks
-# filling a bowl on water and at a cauldron, feeding animals, and that eating everything completes the mod's advancements, with a player:
+# filling a bowl on water and at a cauldron, feeding and milking animals, and that eating everything completes the mod's advancements, with a player:
 # 1.20.1/common/src/smoke. It's only loaded by the run this script starts and isn't in the mod's jars.
 set -euo pipefail
 
@@ -129,6 +131,16 @@ check_line() { # <condition> <description>
   done
   echo "tp @e[tag=fe_smoke] 0 -400 0"
 
+  # The animals that can be milked into a glass bottle
+  for mob in cow mooshroom goat pig; do
+    echo "summon minecraft:$mob 4 -50 6 {NoAI:1b,Silent:1b,Invulnerable:1b,Tags:[\"fe_smoke_milk\"]}"
+    if [ "$mob" = pig ]; then expect=unless; else expect=if; fi
+    check_line "$expect entity @e[type=#food_enhancements:gives_milk,tag=fe_smoke_milk]" "$mob is $([ "$mob" = pig ] && echo "not ")in #food_enhancements:gives_milk"
+    echo "tag @e[tag=fe_smoke_milk] add fe_smoke_milked"
+    echo "tag @e[tag=fe_smoke_milk] remove fe_smoke_milk"
+    echo "tp @e[tag=fe_smoke_milked] 0 -400 0"
+  done
+
   # Village house chests, rolled 15 times each; the items land on the ground, as there are too many for a chest
   for house in plains taiga savanna snowy desert; do
     for _ in $(seq 1 15); do echo "loot spawn 2 -60 14 loot minecraft:chests/village/village_${house}_house"; done
@@ -196,6 +208,9 @@ check_line() { # <condition> <description>
              "8 -40 $egg $egg food_enhancements:cooked_mushroom" \
              "12 -40 food_enhancements:illager_flesh minecraft:red_mushroom minecraft:wheat" \
              "16 -40 minecraft:wheat minecraft:wheat $egg food_enhancements:milk_bottle" \
+             "20 -40 minecraft:pumpkin minecraft:shears[minecraft:unbreakable={}]" \
+             "24 -40 minecraft:apple $egg minecraft:sugar" \
+             "28 -40 food_enhancements:green_apple $egg minecraft:sugar" \
              "4 -50 minecraft:bowl minecraft:potion[minecraft:potion_contents=\"minecraft:water\"]" \
              "8 -50 minecraft:porkchop minecraft:shears" \
              "12 -50 minecraft:dried_kelp food_enhancements:fish_fillet" \
@@ -271,6 +286,7 @@ check_line() { # <condition> <description>
                 "minecraft:cocoa_beans #food_enhancements:jelly_ingredients" \
                 "food_enhancements:hot_cocoa #c:drinks/milk" \
                 "food_enhancements:mystery_pie #c:foods/pie" \
+                "food_enhancements:apple_pie #c:foods/pie" \
                 "food_enhancements:smore #c:foods" \
                 "!food_enhancements:bowl_of_water #c:foods" "${animal_tests[@]}"; do
       item=${test%% *} tag=${test#* }
@@ -334,6 +350,10 @@ check_line() { # <condition> <description>
     check_line "if data block 12 -41 10 Items[{id:\"food_enhancements:mystery_pie\"}]" "illager flesh, a red mushroom and wheat craft into a mystery pie"
     check_line "if data block 16 -41 10 Items[{id:\"food_enhancements:pancakes\"}]" "wheat, an egg and a milk bottle craft into pancakes"
     check_line "if data block 16 -41 10 Items[{id:\"minecraft:glass_bottle\",count:1}]" "pancakes hand the glass bottle back"
+    check_line "if data block 20 -41 10 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "unbreakable shears cut a pumpkin"
+    check_line "if data block 20 -41 10 Items[{id:\"minecraft:shears\"}]" "unbreakable shears aren't used up"
+    check_line "if data block 24 -41 10 Items[{id:\"food_enhancements:apple_pie\"}]" "an apple, an egg and sugar craft into an apple pie"
+    check_line "if data block 28 -41 10 Items[{id:\"food_enhancements:apple_pie\"}]" "a green apple makes an apple pie too"
   fi
 } > "$check"
 

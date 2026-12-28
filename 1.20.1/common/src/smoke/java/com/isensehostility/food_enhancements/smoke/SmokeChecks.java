@@ -99,9 +99,12 @@ public final class SmokeChecks {
         ItemStack healing = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.HEALING);
         ItemStack wornShears = item("shears");
         wornShears.setDamageValue(wornShears.getMaxDamage() - 1);
+        ItemStack unbreakableShears = item("shears");
+        unbreakableShears.getOrCreateTag().putBoolean("Unbreakable", true);
 
         crafts("9 pumpkin_slice, leaves shears{Damage:1}", item("pumpkin"), item("shears"));
         crafts("9 pumpkin_slice", item("pumpkin"), wornShears);
+        crafts("9 pumpkin_slice, leaves shears{Damage:0,Unbreakable:1b}", item("pumpkin"), unbreakableShears);
         crafts("4 pumpkin_seeds", item("pumpkin"));
         crafts("7 cake_slice", item("cake"));
         crafts("nothing", food("suspicious_substance"));
@@ -114,6 +117,8 @@ public final class SmokeChecks {
         crafts("1 mushroom_omelette", item("egg"), item("egg"), food("cooked_mushroom"));
         crafts("1 mystery_pie", food("illager_flesh"), item("red_mushroom"), item("wheat"));
         crafts("1 pancakes, leaves glass_bottle", item("wheat"), item("wheat"), item("egg"), food("milk_bottle"));
+        crafts("1 apple_pie", item("apple"), item("egg"), item("sugar"));
+        crafts("1 apple_pie", food("green_apple"), item("egg"), item("sugar"));
 
         // Jelly, ice cream and caramel apples take their colour from the ingredients, whatever order they are
         // in. The script's data pack adds beetroot to the red flavours and potatoes to the green apples.
@@ -195,6 +200,7 @@ public final class SmokeChecks {
         tagged(food("hot_cocoa"), "c:foods");
         tagged(food("smore"), "c:foods");
         tagged(food("pancakes"), "c:foods");
+        tagged(food("apple_pie"), "c:foods");
     }
 
     private void tagged(ItemStack stack, String tag) {
@@ -217,6 +223,7 @@ public final class SmokeChecks {
         bowlOnWater(player);
         bowlAtCauldron(player);
         feeding(player);
+        milking(player);
         advancements(player);
 
         server.getPlayerList().remove(player);
@@ -359,6 +366,30 @@ public final class SmokeChecks {
         cat.discard();
     }
 
+    // Milking animals
+
+    private void milking(ServerPlayer player) {
+        for (EntityType<? extends Mob> type : List.of(EntityType.COW, EntityType.MOOSHROOM, EntityType.GOAT)) {
+            Mob animal = animal(type);
+            String name = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+            click(player, animal, item("glass_bottle", 3));
+            check(player.getMainHandItem().is(Items.GLASS_BOTTLE) && player.getMainHandItem().getCount() == 2
+                    && player.getInventory().countItem(ItemRegistry.MILK_BOTTLE.get()) == 1, "a glass bottle used on a " + name + " fills with milk");
+            click(player, animal, item("glass_bottle"));
+            check(player.getMainHandItem().is(ItemRegistry.MILK_BOTTLE.get()), "the last bottle fills with " + name + " milk in the player's hand");
+            click(player, animal, item("bucket"));
+            check(player.getMainHandItem().is(Items.MILK_BUCKET), "a bucket still milks a " + name);
+            animal.setBaby(true);
+            click(player, animal, item("glass_bottle"));
+            check(player.getMainHandItem().is(Items.GLASS_BOTTLE), "a baby " + name + " gives no milk");
+            animal.discard();
+        }
+        Pig pig = animal(EntityType.PIG);
+        click(player, pig, item("glass_bottle"));
+        check(player.getMainHandItem().is(Items.GLASS_BOTTLE), "a pig gives no milk");
+        pig.discard();
+    }
+
     private <T extends Mob> T animal(EntityType<T> type) {
         T animal = type.create(level);
         animal.moveTo(100.5D, 1.0D, 100.5D);
@@ -410,6 +441,10 @@ public final class SmokeChecks {
 
     private static ItemStack item(String name) {
         return stack(new ResourceLocation(name));
+    }
+
+    private static ItemStack item(String name, int count) {
+        return item(name).copyWithCount(count);
     }
 
     private static ItemStack stack(ResourceLocation id) {

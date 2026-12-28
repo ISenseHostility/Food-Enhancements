@@ -384,6 +384,12 @@
       ]
     },
     {
+      "id": "food_enhancements:apple_pie",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
       "id": "food_enhancements:sweet_berry_pie",
       "$versions": [
         "1.20.1"

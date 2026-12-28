@@ -32,6 +32,7 @@ public class ItemRegistry {
     public static Holder<Item> BOILED_EGG;
     public static Holder<Item> ROASTED_PUMPKIN_SEEDS;
     public static Holder<Item> PUMPKIN_SLICE;
+    public static Holder<Item> APPLE_PIE;
     public static Holder<Item> SWEET_BERRY_PIE;
     public static Holder<Item> GREEN_APPLE;
     public static Holder<Item> GRATED_CARROT;
@@ -155,6 +156,8 @@ public class ItemRegistry {
         BOILED_EGG = food("boiled_egg", food(3, 0.6F), 16);
         ROASTED_PUMPKIN_SEEDS = food("roasted_pumpkin_seeds", food(2, 0.5F));
         PUMPKIN_SLICE = food("pumpkin_slice", food(2, 0.5F));
+        // As filling as vanilla's pumpkin pie.
+        APPLE_PIE = food("apple_pie", food(8, 0.3F));
         SWEET_BERRY_PIE = food("sweet_berry_pie", food(7, 0.3F));
         GREEN_APPLE = food("green_apple", food(4, 0.3F));
         GRATED_CARROT = food("grated_carrot", food(2, 0.5F));

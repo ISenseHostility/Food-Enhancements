@@ -3,6 +3,7 @@ package com.isensehostility.food_enhancements.fabric;
 import com.isensehostility.food_enhancements.FoodEnhancements;
 import com.isensehostility.food_enhancements.item.AnimalFeeding;
 import com.isensehostility.food_enhancements.item.FoodVariants;
+import com.isensehostility.food_enhancements.item.Milking;
 import com.isensehostility.food_enhancements.loot.LootInjections;
 import com.isensehostility.food_enhancements.village.ModTrades;
 import net.blay09.mods.balm.api.Balm;
@@ -44,6 +45,6 @@ public class FabricFoodEnhancements implements ModInitializer {
 
         // The client only tells the server about a click that ends in SUCCESS.
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) ->
-                AnimalFeeding.feed(player, hand, entity) ? InteractionResult.SUCCESS : InteractionResult.PASS);
+                AnimalFeeding.feed(player, hand, entity) || Milking.milk(player, hand, entity) ? InteractionResult.SUCCESS : InteractionResult.PASS);
     }
 }

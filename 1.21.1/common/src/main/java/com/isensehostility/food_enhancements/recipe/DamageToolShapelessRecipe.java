@@ -1,6 +1,7 @@
 package com.isensehostility.food_enhancements.recipe;
 
 import com.isensehostility.food_enhancements.init.RecipeRegistry;
+import com.isensehostility.food_enhancements.tag.ModTags;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ItemStack;
@@ -10,7 +11,8 @@ import net.minecraft.world.item.crafting.ShapelessRecipe;
 
 /**
  * A shapeless recipe that keeps the tools used in it: each one stays in the grid with one more
- * point of damage, and breaks once it runs out. Used to cut a pumpkin into slices with shears.
+ * point of damage, and breaks once it runs out. Shears that can't wear out stay as they are. Used to
+ * cut a pumpkin into slices with shears.
  */
 public class DamageToolShapelessRecipe extends ShapelessRecipe {
 
@@ -25,6 +27,9 @@ public class DamageToolShapelessRecipe extends ShapelessRecipe {
             ItemStack ingredient = input.getItem(slot);
             if (remaining.get(slot).isEmpty() && ingredient.isDamageableItem()) {
                 remaining.set(slot, damaged(ingredient));
+            } else if (remaining.get(slot).isEmpty() && ingredient.is(ModTags.SHEARS)) {
+                // Unbreakable, or from a mod that gives its shears no durability.
+                remaining.set(slot, ingredient.copyWithCount(1));
             }
         }
         return remaining;

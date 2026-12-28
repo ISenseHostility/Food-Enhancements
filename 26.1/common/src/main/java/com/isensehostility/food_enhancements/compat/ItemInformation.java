@@ -26,6 +26,7 @@ public final class ItemInformation {
         page(page, ItemRegistry.ILLAGER_FLESH.value(), "illager_flesh");
         page(page, ItemRegistry.GREEN_APPLE.value(), "green_apple");
         page(page, ItemRegistry.BOWL_OF_WATER.value(), "bowl_of_water");
+        page(page, ItemRegistry.MILK_BOTTLE.value(), "milk_bottle");
     }
 
     private static void page(BiConsumer<Item, Component> page, Item item, String name) {

@@ -108,6 +108,7 @@
   "item.food_enhancements.full_breakfast": "丰盛早餐",
   "item.food_enhancements.mushroom_omelette": "蘑菇煎蛋卷",
   "item.food_enhancements.pancakes": "松饼",
+  "item.food_enhancements.apple_pie": "苹果派",
   "item.food_enhancements.ice_cream": "冰淇淋",
 
   "info.food_enhancements.spider_leg": "由蜘蛛掉落，每次最多3个。抢夺可以掉落更多。",
@@ -118,6 +119,7 @@
   "info.food_enhancements.illager_flesh": "由掠夺者、卫道士、唤魔者、幻术师以及其他模组的灾厄村民掉落，每次最多3个。抢夺可以掉落更多。",
   "info.food_enhancements.green_apple": "白桦树叶偶尔会掉落青苹果，就像橡树树叶掉落苹果一样；时运可以提高几率，剪刀和精准采集则不行。也可以在村庄房屋的箱子里找到，农民也会出售。",
   "info.food_enhancements.bowl_of_water": "拿着空碗对着水使用即可盛满，也可以用碗和水瓶合成。",
+  "info.food_enhancements.milk_bottle": "拿着玻璃瓶对着奶牛、哞菇或山羊使用即可装满，也可以用奶桶和三个玻璃瓶合成三瓶。",
 
   "advancements.food_enhancements.root.title": "食物扩增",
   "advancements.food_enhancements.root.description": "菜单上可不只有面包和牛排",

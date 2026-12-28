@@ -981,6 +981,16 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "apple_pie": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:apple_pie"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "ice_cream": {
       "conditions": {
         "item": {
@@ -1283,6 +1293,9 @@
     ],
     [
       "pancakes"
+    ],
+    [
+      "apple_pie"
     ],
     [
       "ice_cream"

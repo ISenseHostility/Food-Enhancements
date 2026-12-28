@@ -26,6 +26,7 @@ public final class ItemInformation {
         page(page, ItemRegistry.ILLAGER_FLESH.get(), "illager_flesh");
         page(page, ItemRegistry.GREEN_APPLE.get(), "green_apple");
         page(page, ItemRegistry.BOWL_OF_WATER.get(), "bowl_of_water");
+        page(page, ItemRegistry.MILK_BOTTLE.get(), "milk_bottle");
     }
 
     private static void page(BiConsumer<Item, Component> page, Item item, String name) {

@@ -108,6 +108,7 @@
   "item.food_enhancements.full_breakfast": "Full Breakfast",
   "item.food_enhancements.mushroom_omelette": "Mushroom Omelette",
   "item.food_enhancements.pancakes": "Pancakes",
+  "item.food_enhancements.apple_pie": "Apple Pie",
   "item.food_enhancements.ice_cream": "Ice Cream",
 
   "info.food_enhancements.spider_leg": "Dropped by spiders, up to 3 at a time. Looting drops more.",
@@ -118,6 +119,7 @@
   "info.food_enhancements.illager_flesh": "Dropped by pillagers, vindicators, evokers, illusioners and illagers from other mods, up to 3 at a time. Looting drops more.",
   "info.food_enhancements.green_apple": "Birch leaves drop it now and then, the way oak leaves drop apples; Fortune helps, shears and Silk Touch don't. Also found in village house chests and sold by farmers.",
   "info.food_enhancements.bowl_of_water": "Use an empty bowl on water to fill it, or craft it from a bowl and a water bottle.",
+  "info.food_enhancements.milk_bottle": "Use a glass bottle on a cow, mooshroom or goat to fill it, or craft three from a bucket of milk and three glass bottles.",
 
   "advancements.food_enhancements.root.title": "Food Enhancements",
   "advancements.food_enhancements.root.description": "There's more on the menu than bread and steak",

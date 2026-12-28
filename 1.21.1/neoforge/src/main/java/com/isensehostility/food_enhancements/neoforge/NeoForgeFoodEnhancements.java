@@ -3,6 +3,7 @@ package com.isensehostility.food_enhancements.neoforge;
 import com.isensehostility.food_enhancements.FoodEnhancements;
 import com.isensehostility.food_enhancements.item.AnimalFeeding;
 import com.isensehostility.food_enhancements.item.FoodVariants;
+import com.isensehostility.food_enhancements.item.Milking;
 import com.isensehostility.food_enhancements.loot.LootInjections;
 import com.isensehostility.food_enhancements.village.ModTrades;
 import net.blay09.mods.balm.api.Balm;
@@ -56,7 +57,8 @@ public class NeoForgeFoodEnhancements {
     }
 
     private void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        if (AnimalFeeding.feed(event.getEntity(), event.getHand(), event.getTarget())) {
+        if (AnimalFeeding.feed(event.getEntity(), event.getHand(), event.getTarget())
+                || Milking.milk(event.getEntity(), event.getHand(), event.getTarget())) {
             event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
             event.setCanceled(true);
         }
