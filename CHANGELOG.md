@@ -2,6 +2,24 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge and GitHub.
 
+## 26.4.9 · 26.1.8 · 21.1.9 · 20.1.9
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Milk straight into a glass bottle: use an empty glass bottle on a cow, mooshroom or goat for a milk bottle, no bucket needed. Baby animals give no milk. JEI, REI and EMI say so on the milk bottle's information page.
+- Apple pie: any apple, red or green, with an egg and sugar, filling 4 drumsticks with 4.8 saturation, like a pumpkin pie.
+
+### Fixed
+
+- Shears that can't wear out, such as unbreakable ones from a data pack or another mod, were used up when you cut a pumpkin into slices or a porkchop into bacon. They now stay in the crafting grid. Ordinary shears still lose one point of durability.
+
+### Compatibility
+
+- Apple pie is in `c:foods/pie` (`c:foods` on 1.20.1).
+- The animals that can be milked into a bottle are in the `food_enhancements:gives_milk` entity tag, so data packs and other mods can add theirs.
+
 ## 26.4.8 · 26.1.7 · 21.1.8 · 20.1.8
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
