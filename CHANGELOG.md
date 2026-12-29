@@ -2,6 +2,20 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge and GitHub.
 
+## 26.4.10 · 26.1.9 · 21.1.10 · 20.1.10
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Mulled cider: apple cider warmed in a furnace, smoker or campfire, filling 2 drumsticks with 4.0 saturation. It gives Speed for 20 seconds and thaws you if powder snow has frozen you, like hot cocoa. You get the glass bottle back.
+- Composters take apple pie, sweet berry pie and glow berry pie, which always add a layer, like a pumpkin pie, and milk and honey bread, like bread.
+
+### Compatibility
+
+- With Tough As Nails, ice cream cools you down, and hot cocoa, mulled cider and fiery stew warm you up. They are in its `toughasnails:cooling_consumed_items` and `heating_consumed_items` item tags.
+- Mulled cider is in Tough As Nails' thirst and hydration tags with the same values as apple cider, and in `c:drinks/juice` (`c:foods` on 1.20.1).
+
 ## 26.4.9 · 26.1.8 · 21.1.9 · 20.1.9
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).

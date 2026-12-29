@@ -70,7 +70,7 @@ Served in a bowl, and you get the bowl back.
 </details>
 
 <details>
-<summary><b>🧃 Drinks</b> (14 items)</summary>
+<summary><b>🧃 Drinks</b> (15 items)</summary>
 
 Bottled, so you get the glass bottle back, and you can drink them even when you are full.
 
@@ -85,6 +85,7 @@ Bottled, so you get the glass bottle back, and you can drink them even when you 
 | <img src="branding/items/milk_bottle.png" alt="" width="32" height="32"> **Milk Bottle** | 1 | 2.0 | Clears all effects, like a bucket of milk | Use a Glass Bottle on a cow, mooshroom or goat<br>Milk Bucket + 3× Glass Bottle → 3 |
 | <img src="branding/items/chocolate_milk_bottle.png" alt="" width="32" height="32"> **Chocolate Milk Bottle** | 1½ | 3.0 | Regeneration (0:05)<br>Health Boost (0:20) | Milk Bottle + Cocoa Beans |
 | <img src="branding/items/hot_cocoa.png" alt="" width="32" height="32"> **Hot Cocoa** | 2 | 4.0 | Regeneration (0:10)<br>Health Boost (0:30)<br>Thaws you after powder snow | Cook Chocolate Milk Bottle (Furnace, Smoker, Campfire) |
+| <img src="branding/items/mulled_cider.png" alt="" width="32" height="32"> **Mulled Cider** | 2 | 4.0 | Speed (0:20)<br>Thaws you after powder snow | Cook Apple Cider (Furnace, Smoker, Campfire) |
 | <img src="branding/items/sweet_berry_wine.png" alt="" width="32" height="32"> **Sweet Berry Wine** | 1½ | 2.0 | Nausea II (0:10) | 2× Glass Bottle + Sugar + Sweet Berries → 2 |
 | <img src="branding/items/glow_berry_wine.png" alt="" width="32" height="32"> **Glow Berry Wine** | 1½ | 2.0 | Nausea II (0:10)<br>Glowing (0:40) | Glow Berries + Sugar + 2× Glass Bottle → 2 |
 | <img src="branding/items/golden_berry_wine.png" alt="" width="32" height="32"> **Golden Berry Wine** | 1½ | 2.0 | Nausea II (0:10)<br>Absorption II (0:20) | Golden Berries + Sugar + 2× Glass Bottle → 2 |
@@ -267,7 +268,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 
 **Full breakfast.** Cut a raw porkchop with shears for 2 rashers of bacon and cook them, then craft a cooked rasher with a fried egg and toast.
 
-**Hot cocoa.** Craft a milk bottle with cocoa beans and warm the chocolate milk in a furnace, smoker or campfire. It thaws you if powder snow has frozen you.
+**Hot cocoa and mulled cider.** Craft a milk bottle with cocoa beans and warm the chocolate milk in a furnace, smoker or campfire. Warm apple cider the same way for mulled cider. Both thaw you if powder snow has frozen you.
 
 **Handy extras.**
 
@@ -291,7 +292,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes, and the 26.4 jar on the 26.4.1 hotfix. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
-**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, omelettes, mystery pies, pancakes or apple pies, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, horses, cats and pigs don't eat the mod's food, a glass bottle doesn't milk cows or goats, and a suspicious substance still crafts into slime balls.
+**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, mulled cider, omelettes, mystery pies, pancakes or apple pies, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, horses, cats and pigs don't eat the mod's food, a glass bottle doesn't milk cows or goats, and a suspicious substance still crafts into slime balls.
 
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes, drops and advancements, so it's safe to add to an existing world.
 
@@ -307,10 +308,10 @@ For multiplayer, install it on the server and on every client. The mod only adds
 - **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg and fungi stew come from the cooking pot only (its nether salad is crafted from the same fungi), so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, its cooked cod and salmon slices go into fish soup, and its fried egg and cooked bacon into a full breakfast. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
 - **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
 - **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
-- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot, cake slices and pancakes.
+- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot, cake slices, pancakes, milk and honey bread, and apple, sweet berry and glow berry pies.
 - **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly and ice cream colour and both caramel apples are listed on their own, and their recipes show up for each of them. JEI, REI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it, and for the bowl of water and the milk bottle. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
 - **Diet:** the mob drops and jerky are in `diet:proteins`, fungi stew in `diet:vegetables` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
-- **Tough As Nails:** the 14 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water.
+- **Tough As Nails:** the 15 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water. Ice cream cools you down, and hot cocoa, mulled cider and fiery stew warm you up, through its `toughasnails:cooling_consumed_items` and `heating_consumed_items` item tags.
 - **Datapacks:** every recipe, loot table and tag can be overridden with a datapack.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Food-Enhancements/issues).
