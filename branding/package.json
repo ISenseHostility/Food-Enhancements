@@ -6,6 +6,8 @@
     "render": "node render.js"
   },
   "devDependencies": {
-    "playwright": "^1.50.0"
+    "gifenc": "^1.0.3",
+    "playwright": "^1.50.0",
+    "pngjs": "^7.0.0"
   }
 }
