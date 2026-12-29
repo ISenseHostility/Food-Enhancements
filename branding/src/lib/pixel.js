@@ -288,7 +288,8 @@
     // Drip line: the caramel covers the top and runs down in a few drips.
     const base = Math.round(h * 0.46);
     const dw = d >= 14 ? 1 : 0.5;
-    const drips = [[0.2, Math.round(h * 0.2)], [0.47, Math.round(h * 0.12)], [0.76, Math.round(h * 0.26)]];
+    const drip = opts.drip || [0, 0, 0]; // extra length of each drip
+    const drips = [[0.2, Math.round(h * 0.2) + drip[0]], [0.47, Math.round(h * 0.12) + drip[1]], [0.76, Math.round(h * 0.26) + drip[2]]];
     const coatTo = (x) => {
       let y = base;
       drips.forEach(([f, len]) => {
@@ -650,8 +651,20 @@
     return inside;
   }
 
+  /** The icon moves in icon.gif: this many frames, then it starts over. The first frame is icon.png. */
+  const ICON_FRAMES = 24;
+
+  /** A sparkle that shrinks to its core and grows back. It is full on the first frame. */
+  function twinkle(ctx, spr, x, y, f, times = 1) {
+    const reach = Math.round(1 + 1.4 * Math.cos(2 * Math.PI * f * times / ICON_FRAMES));
+    const m = (spr.w - 1) / 2;
+    for (let j = 0; j < spr.h; j++) for (let i = 0; i < spr.w; i++) {
+      if (Math.hypot(i - m, j - m) <= reach) px(ctx, x + i, y + j, spr.data[j][i]);
+    }
+  }
+
   /** The 32×32 mod icon: a caramel apple on a gingham picnic cloth. */
-  function icon() {
+  function icon(f = 0) {
     const W = 32, H = 32;
     const sub = canvas(W, H);
     const c = sub.getContext('2d');
@@ -672,11 +685,20 @@
     });
     draw(c, plate, 2, 22);
 
-    const apple = S.caramelApple(17, { stick: 5 });
-    draw(c, apple, Math.round((W - apple.w) / 2), 27 - apple.h);
+    // The caramel runs: every drip grows, lets go of a drop, and starts over.
+    const runs = [6, 0, 3].map((start) => (f - start + ICON_FRAMES) % ICON_FRAMES);
+    const grown = runs.map((age) => (age === 0 || age > 9 ? 0 : Math.min(2, Math.floor((age + 2) / 3))));
+    const up = f > 1 && f < 12 ? 1 : 0; // a little hop on the plate
+    const apple = S.caramelApple(17, { stick: 5, drip: grown });
+    const ax = Math.round((W - apple.w) / 2), ay = 27 - apple.h - up;
+    draw(c, apple, ax, ay);
+    [[4, 17], [8, 16], [13, 18]].forEach(([x, y], i) => {
+      const fall = runs[i] - 10, Y = ay + y + fall;
+      if (fall >= 0 && Y < 25) { px(c, ax + x, Y, C.caramelLight); px(c, ax + x, Y + 1, C.caramelDark); }
+    });
 
-    draw(c, S.sparkle(), 3, 5);
-    draw(c, S.sparkle(C.cream, C.white, C.caramelLight), 24, 4);
+    twinkle(c, S.sparkle(), 3, 5, f);
+    twinkle(c, S.sparkle(C.cream, C.white, C.caramelLight), 24, 4, f, 2);
 
     frame(c, W, H, 3, C.ink, null);
     return sub;
