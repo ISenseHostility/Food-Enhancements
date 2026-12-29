@@ -132,6 +132,12 @@
       ]
     },
     {
+      "id": "food_enhancements:mulled_cider",
+      "$versions": [
+        "1.20.1"
+      ]
+    },
+    {
       "id": "food_enhancements:chorus_juice",
       "$versions": [
         "1.20.1"

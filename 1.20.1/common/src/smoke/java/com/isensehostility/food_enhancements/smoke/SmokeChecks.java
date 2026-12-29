@@ -196,7 +196,14 @@ public final class SmokeChecks {
         tagged(food("spider_leg"), "diet:proteins");
         tagged(food("apple_cider"), "toughasnails:thirst/8_thirst_drinks");
         tagged(food("hot_cocoa"), "toughasnails:thirst/2_thirst_drinks");
+        tagged(food("mulled_cider"), "toughasnails:thirst/8_thirst_drinks");
+        tagged(food("mulled_cider"), "toughasnails:hydration/70_hydration_drinks");
+        tagged(food("mulled_cider"), "toughasnails:heating_consumed_items");
+        tagged(food("hot_cocoa"), "toughasnails:heating_consumed_items");
+        tagged(food("fiery_stew"), "toughasnails:heating_consumed_items");
+        tagged(food("ice_cream"), "toughasnails:cooling_consumed_items");
         tagged(food("cooked_bacon"), "forge:cooked_bacon");
+        tagged(food("mulled_cider"), "c:foods");
         tagged(food("hot_cocoa"), "c:foods");
         tagged(food("smore"), "c:foods");
         tagged(food("pancakes"), "c:foods");
@@ -274,6 +281,15 @@ public final class SmokeChecks {
         ItemStack left = food("hot_cocoa").finishUsingItem(level, player);
         check(player.getTicksFrozen() == 0, "hot cocoa thaws whoever drinks it");
         check(left.is(Items.GLASS_BOTTLE), "hot cocoa leaves a glass bottle");
+
+        player.removeAllEffects();
+        player.setTicksFrozen(player.getTicksRequiredToFreeze());
+        left = food("mulled_cider").finishUsingItem(level, player);
+        MobEffectInstance speed = player.getEffect(MobEffects.MOVEMENT_SPEED);
+        check(player.getTicksFrozen() == 0, "mulled cider thaws whoever drinks it");
+        check(player.getActiveEffects().size() == 1 && speed != null && speed.getDuration() == 400 && speed.getAmplifier() == 0,
+                "mulled cider gives speed for 400 ticks");
+        check(left.is(Items.GLASS_BOTTLE), "mulled cider leaves a glass bottle");
 
         Set<MobEffectCategory> kinds = EnumSet.noneOf(MobEffectCategory.class);
         boolean always = true;

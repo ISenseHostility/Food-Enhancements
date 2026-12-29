@@ -32,6 +32,18 @@
     },
     "food_enhancements:roasted_beetroot": {
       "chance": 0.65
+    },
+    "food_enhancements:milk_and_honey_bread": {
+      "chance": 0.85
+    },
+    "food_enhancements:apple_pie": {
+      "chance": 1.0
+    },
+    "food_enhancements:sweet_berry_pie": {
+      "chance": 1.0
+    },
+    "food_enhancements:glow_berry_pie": {
+      "chance": 1.0
     }
   }
 }

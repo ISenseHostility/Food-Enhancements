@@ -12,11 +12,12 @@
 #   - village house chests hold green apples and apple cider (loot rolled from the vanilla tables);
 #   - farmers, butchers and fishermen offer the mod's food (level 2 villagers pick their trades as a
 #     zombie turns them into zombie villagers, which keep them);
-#   - a composter takes the mod's food (a hopper feeds it toast);
+#   - composters take the mod's food (hoppers feed them toast, pies and bread);
 #   - a furnace boils an egg and a smoker fries one, the recipes that make way for Farmer's Delight's
 #     fried egg when it's installed;
 #   - a smoker dries rotten flesh into jerky while a furnace doesn't, and a furnace roasts beetroot
-#     and cooks bacon, and a smoker warms chocolate milk into hot cocoa;
+#     and cooks bacon, and a smoker warms chocolate milk into hot cocoa and a furnace apple cider into
+#     mulled cider;
 #   - shears cut a pumpkin into slices and lose one point of durability, or break on their last
 #     one, while unbreakable ones stay as they are, and a pumpkin on its own still crafts into
 #     vanilla's pumpkin seeds (1.21.1 and newer,
@@ -29,7 +30,7 @@
 #   - jelly, ice cream and caramel apples take their colour from the item tags, including from
 #     ingredients a data pack adds to them (1.21.1 and newer);
 #   - ice cream and jelly give the effect of their flavour (1.21.1 and newer: a fox that holds food
-#     eats it after 30 seconds);
+#     eats it after 30 seconds), and so does mulled cider;
 #   - the mod's items are in the tags other mods read and in the ones that say what animals eat (1.21.1
 #     and newer, which have `execute if items`).
 #
@@ -101,6 +102,9 @@ finish="$pack/data/fe_smoke/$functions/finish.mcfunction"
 
 # The effect each flavour of ice cream gives, in the order of the numbers it stores; white (6) cures instead
 flavour_effects=(regeneration jump_boost haste speed slow_falling cure health_boost fire_resistance)
+
+# Food a hopper feeds into a composter of its own, besides toast
+composted=(apple_pie sweet_berry_pie glow_berry_pie milk_and_honey_bread)
 
 negate() { # turns "if ..." into "unless ..." and back
   case "$1" in if\ *) echo "unless ${1#if }" ;; unless\ *) echo "if ${1#unless }" ;; esac
@@ -176,9 +180,11 @@ check_line() { # <condition> <description>
   echo "item replace block 6 -50 4 container.1 with minecraft:coal"
 
   # A smoker dries rotten flesh into jerky and a furnace doesn't; a furnace roasts beetroot and cooks
-  # bacon; a smoker warms chocolate milk
+  # bacon; a smoker warms chocolate milk and a furnace apple cider. Furnaces are in the first chunk, as the
+  # other one starts ticking too late for them to finish in time
   for cook in "8:smoker:minecraft:rotten_flesh" "10:furnace:minecraft:rotten_flesh" "12:furnace:minecraft:beetroot" \
-              "14:furnace:food_enhancements:bacon" "16:smoker:food_enhancements:chocolate_milk_bottle"; do
+              "14:furnace:food_enhancements:bacon" "16:smoker:food_enhancements:chocolate_milk_bottle" \
+              "2:furnace:food_enhancements:apple_cider"; do
     IFS=: read -r fx block input_ns input <<< "$cook"
     echo "setblock $fx -50 4 minecraft:$block"
     echo "item replace block $fx -50 4 container.0 with $input_ns:$input"
@@ -189,6 +195,14 @@ check_line() { # <condition> <description>
   echo "setblock 0 -51 8 minecraft:composter"
   echo "setblock 0 -50 8 minecraft:hopper[facing=down]"
   echo "item replace block 0 -50 8 container.0 with food_enhancements:toast 64"
+  # The same for pies and bread: a hopper hands over enough of them to fill the composter
+  x=0
+  for item in "${composted[@]}"; do
+    echo "setblock $x -21 8 minecraft:composter"
+    echo "setblock $x -20 8 minecraft:hopper[facing=down]"
+    echo "item replace block $x -20 8 container.0 with food_enhancements:$item 64"
+    x=$((x + 2))
+  done
 
   if $newer; then
     # Crafters craft into the chest below them when powered
@@ -230,17 +244,19 @@ check_line() { # <condition> <description>
       echo "setblock $((cx + 1)) $cy 10 minecraft:redstone_block"
     done
 
-    # Foxes that hold ice cream in each flavour, and one with jelly, each in a glass box. The one with white
+    # Foxes that hold ice cream in each flavour, one with jelly and one with mulled cider, each in a glass box. The one with white
     # ice cream has Nausea and Hunger. They are all in the first chunk, because the entities in the other
     # one can't be selected yet when this runs.
     fox=0
-    for flavour in 1 2 3 4 5 6 7 8 jelly; do
+    for flavour in 1 2 3 4 5 6 7 8 jelly cider; do
       fx=$((fox % 4 * 3 + 2)) fz=$((fox / 4 * 4 + 2))
       fox=$((fox + 1))
       echo "fill $((fx - 1)) -31 $((fz - 1)) $((fx + 1)) -28 $((fz + 1)) minecraft:glass hollow"
       echo "summon minecraft:fox $fx -30 $fz {Silent:1b,PersistenceRequired:1b,Tags:[\"fe_smoke_fox_$flavour\"]}"
       if [ "$flavour" = jelly ]; then
         food="food_enhancements:jelly[minecraft:custom_data={jelly_type:5}]"
+      elif [ "$flavour" = cider ]; then
+        food="food_enhancements:mulled_cider"
       else
         food="food_enhancements:ice_cream[minecraft:custom_data={ice_cream_type:$flavour}]"
       fi
@@ -276,6 +292,14 @@ check_line() { # <condition> <description>
                 "food_enhancements:spider_leg #diet:proteins" \
                 "food_enhancements:apple_cider #toughasnails:thirst/8_thirst_drinks" \
                 "food_enhancements:cactus_sap #toughasnails:hydration/100_hydration_drinks" \
+                "food_enhancements:mulled_cider #toughasnails:thirst/8_thirst_drinks" \
+                "food_enhancements:mulled_cider #toughasnails:hydration/70_hydration_drinks" \
+                "food_enhancements:mulled_cider #toughasnails:heating_consumed_items" \
+                "food_enhancements:hot_cocoa #toughasnails:heating_consumed_items" \
+                "food_enhancements:fiery_stew #toughasnails:heating_consumed_items" \
+                "food_enhancements:ice_cream #toughasnails:cooling_consumed_items" \
+                "!food_enhancements:apple_cider #toughasnails:heating_consumed_items" \
+                "food_enhancements:mulled_cider #c:drinks/juice" \
                 "food_enhancements:jerky #c:foods/cooked_meat" \
                 "food_enhancements:jerky #minecraft:meat" \
                 "food_enhancements:fungi_stew #c:foods/soup" \
@@ -316,6 +340,11 @@ check_line() { # <condition> <description>
 
 {
   check_line "unless block 0 -51 8 minecraft:composter[level=0]" "toast composts"
+  x=0
+  for item in "${composted[@]}"; do
+    check_line "if block $x -21 8 minecraft:composter[level=8]" "$item composts"
+    x=$((x + 2))
+  done
   check_line "if data block 4 -50 4 Items[{id:\"food_enhancements:boiled_egg\"}]" "a furnace boils an egg"
   check_line "if data block 6 -50 4 Items[{id:\"food_enhancements:fried_egg\"}]" "a smoker fries an egg"
   check_line "if data block 8 -50 4 Items[{id:\"food_enhancements:jerky\"}]" "a smoker dries rotten flesh into jerky"
@@ -323,6 +352,7 @@ check_line() { # <condition> <description>
   check_line "if data block 12 -50 4 Items[{id:\"food_enhancements:roasted_beetroot\"}]" "a furnace roasts beetroot"
   check_line "if data block 14 -50 4 Items[{id:\"food_enhancements:cooked_bacon\"}]" "a furnace cooks bacon"
   check_line "if data block 16 -50 4 Items[{id:\"food_enhancements:hot_cocoa\"}]" "a smoker warms chocolate milk into hot cocoa"
+  check_line "if data block 2 -50 4 Items[{id:\"food_enhancements:mulled_cider\"}]" "a furnace warms apple cider into mulled cider"
   if $newer; then
     check_line "if data block 4 -51 8 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "shears cut a pumpkin into 9 slices"
     check_line "if data block 4 -51 8 Items[{id:\"minecraft:shears\",components:{\"minecraft:damage\":1}}]" "shears lose one point of durability"
@@ -370,6 +400,7 @@ check_line() { # <condition> <description>
       fi
     done
     check_line "if entity @e[type=minecraft:fox,tag=fe_smoke_fox_jelly,nbt={active_effects:[{id:\"minecraft:slow_falling\"}]}]" "purple jelly gives slow_falling"
+    check_line "if entity @e[type=minecraft:fox,tag=fe_smoke_fox_cider,nbt={active_effects:[{id:\"minecraft:speed\"}]}]" "mulled cider gives speed"
   fi
   echo "say SMOKE DONE"
   echo "stop"

@@ -481,6 +481,16 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "mulled_cider": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:mulled_cider"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "pumpkin_juice": {
       "conditions": {
         "item": {
@@ -1143,6 +1153,9 @@
     ],
     [
       "hot_cocoa"
+    ],
+    [
+      "mulled_cider"
     ],
     [
       "pumpkin_juice"

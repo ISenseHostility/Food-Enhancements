@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "food_enhancements:apple_cider"
+  },
+  "result": {
+    "id": "food_enhancements:mulled_cider"
+  },
+  "experience": 0.1,
+  "cookingtime": 100
+}

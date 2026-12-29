@@ -110,6 +110,7 @@ public class ItemRegistry {
     public static DeferredObject<Item> MILK_BOTTLE;
     public static DeferredObject<Item> CHOCOLATE_MILK_BOTTLE;
     public static DeferredObject<Item> HOT_COCOA;
+    public static DeferredObject<Item> MULLED_CIDER;
     public static DeferredObject<Item> PUMPKIN_JUICE;
     public static DeferredObject<Item> GOLDEN_BERRY_WINE;
     public static DeferredObject<Item> GLOW_BERRY_WINE;
@@ -274,6 +275,8 @@ public class ItemRegistry {
         HOT_COCOA = register("hot_cocoa", () -> new HotDrinkItem(drinkProperties(food(4, 0.5F)
                 .effect(effect(MobEffects.REGENERATION, 200, 0), 1.0F)
                 .effect(effect(MobEffects.HEALTH_BOOST, 600, 0), 1.0F)), Items.GLASS_BOTTLE));
+        MULLED_CIDER = register("mulled_cider", () -> new HotDrinkItem(drinkProperties(food(4, 0.5F)
+                .effect(effect(MobEffects.MOVEMENT_SPEED, 400, 0), 1.0F)), Items.GLASS_BOTTLE));
         PUMPKIN_JUICE = drink("pumpkin_juice", food(3, 0.33F));
         GOLDEN_BERRY_WINE = drink("golden_berry_wine", food(3, 0.33F)
                 .effect(effect(MobEffects.CONFUSION, 200, 1), 1.0F)

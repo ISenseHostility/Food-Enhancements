@@ -122,6 +122,7 @@ public class ItemRegistry {
     public static Supplier<Item> MILK_BOTTLE;
     public static Supplier<Item> CHOCOLATE_MILK_BOTTLE;
     public static Supplier<Item> HOT_COCOA;
+    public static Supplier<Item> MULLED_CIDER;
     public static Supplier<Item> PUMPKIN_JUICE;
     public static Supplier<Item> GOLDEN_BERRY_WINE;
     public static Supplier<Item> GLOW_BERRY_WINE;
@@ -295,6 +296,8 @@ public class ItemRegistry {
         HOT_COCOA = register("hot_cocoa", HotDrinkItem::new, properties -> drink(properties, food(4, 0.5F)
                 .effect(MobEffects.REGENERATION, 200, 0, 1.0F)
                 .effect(MobEffects.HEALTH_BOOST, 600, 0, 1.0F)));
+        MULLED_CIDER = register("mulled_cider", HotDrinkItem::new, properties -> drink(properties, food(4, 0.5F)
+                .effect(MobEffects.SPEED, 400, 0, 1.0F)));
         PUMPKIN_JUICE = drink("pumpkin_juice", food(3, 0.33F));
         GOLDEN_BERRY_WINE = drink("golden_berry_wine", food(3, 0.33F)
                 .effect(MobEffects.NAUSEA, 200, 1, 1.0F)
