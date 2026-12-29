@@ -21,31 +21,32 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, gingham, dither, draw, compose, S, frame, scaled, ready, param } = PX;
+  const { C, px, vGradient, glow, gingham, dither, draw, compose, shade, S, frame, sway, loop, hop, bent, show, param } = PX;
   const W = 200, H = 20, SCALE = 8;
   const title = param('title', 'Section');
   const iconName = param('icon', 'star');
   document.querySelector('.back').textContent = title;
   document.querySelector('.front i').textContent = title;
 
-  document.fonts.ready.then(paint);
+  document.fonts.ready.then(() => show(W, H, SCALE, paint, 24));
 
-  function paint() {
-    const art = canvas(W, H);
-    const c = art.getContext('2d');
+  function paint(c) {
     vGradient(c, 0, 0, W, H, [C.b4, C.b3, C.b2]);
     const inside = frame(c, W, H, 3, C.ink, null);
 
     // Bevel: warm light on the top edge, shadow at the bottom.
     for (let x = 2; x < W - 2; x++) { px(c, x, 1, C.b6); px(c, x, H - 2, C.b1); }
 
-    // A gingham cloth slides in from the right, behind a little apple.
+    // A gingham cloth slides in from the right, behind a little apple. A ripple runs through it and lifts the apple.
     const titleEnd = Math.ceil((200 + document.querySelector('.title').offsetWidth) / SCALE) + 8;
+    const step = (W + 34 - titleEnd) / 24, ripple = titleEnd - 8 + loop() * 24 * step; // pixels per frame, and where it is
     for (let y = 3; y < H - 3; y++) {
       for (let x = titleEnd; x < W - 2; x++) {
         const t = Math.min(1, (x - titleEnd) / 36);
         if (!inside(x, y) || !dither(x, y, t, false, true)) continue;
-        px(c, x, y, gingham(x, y - 3, 2, { both: C.tomatoDark, one: '#b9574c', none: '#d9b98f' }));
+        const crest = Math.floor(ripple - x - 0.5 * y); // light in front of the fold, shadow behind it
+        const cloth = gingham(x, y - 3 + (crest >= 0 && crest < 6 ? 1 : 0), 2, { both: C.tomatoDark, one: '#b9574c', none: '#d9b98f' });
+        px(c, x, y, shade(cloth, crest >= 0 && crest < 4 ? 1.1 : crest >= 4 && crest < 8 ? 0.88 : 1));
       }
     }
     for (let x = titleEnd; x < W - 2; x++) {
@@ -53,33 +54,51 @@
       if (dither(x, 2, t, false, true)) px(c, x, 2, C.ink);
       if (dither(x, H - 3, t, false, true)) px(c, x, H - 3, C.ink);
     }
-    draw(c, S.redApple(), W - 19, 4);
+    draw(c, S.redApple(), W - 19, 4 - hop((ripple - (W - 18)) / (5 * step)));
 
-    // Icon slot on the left.
+    // Icon slot on the left. Every icon moves a little.
+    const bob = Math.round(0.8 * sway()), dot = (color) => ({ w: 1, h: 1, data: [[color]] });
     const icons = {
-      leaf: () => S.leaf(),
-      star: () => S.star(),
-      bowl: () => S.bowl(),
-      sword: () => S.sword(),
-      book: () => S.book(),
+      leaf: () => bent(S.leaf(), (y) => Math.round(1.6 * sway() * (1 - y / 10))),
+      star: () => {
+        // Twinkles in two corners
+        const shine = sway(), parts = [[S.star(), 2, 2]];
+        [[2, 3], [12, 11]].forEach(([x, y]) => {
+          if (shine > 0.75) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([i, j]) => parts.push([dot(C.caramelLight), x + i, y + j]));
+          if (shine > 0.3) parts.push([dot(C.white), x, y]);
+        });
+        return compose(15, 15, parts);
+      },
+      bowl: () => compose(18, 17, [
+        ...(loop() > 0.1 && loop() < 0.6 ? [[S.steam(0, 2), 4, 1]] : []), ...(loop() > 0.35 && loop() < 0.95 ? [[S.steam(1, 2), 10, 1]] : []), [S.bowl(), 0, 3]]),
+      sword: () => {
+        // Stabs twice, then its tip sparkles
+        const stab = sway(2) > 0.5 && loop() < 0.6 ? 1 : 0, spark = [0, 0, 1, 2, 2, 1][Math.floor(loop() * 12) - 6] || 0;
+        const parts = [[S.sword(), 2 + stab, 2 - stab]];
+        if (spark) [[0, 0], ...(spark > 1 ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : [])].forEach(([i, j]) => parts.push([dot(C.white), 13 + i, 3 + j]));
+        return compose(17, 17, parts);
+      },
+      book: () => {
+        const turned = (loop() - 0.2) / 0.5; // one page turns over
+        return compose(17, 18, [[S.book(), 0, 3], ...(turned > 0 && turned < 1 ? [[S.page(turned), 0, 0]] : [])]);
+      },
       apple: () => S.caramelApple(9, { stick: 4 }),
       puzzle: () => S.puzzle(),
       question: () => S.question(),
       hammer: () => S.hammer(),
-      bubble: () => S.bubble(),
+      bubble: () => S.bubble([3, 0, 1, 2][Math.floor(loop() * 4)]),
       arrow: () => {
         const a = S.arrow(), t = S.tray();
-        return compose(t.w, a.h + t.h - 2, [[t, 0, a.h - 2], [a, 1, 0]]);
+        return compose(t.w, a.h + t.h, [[t, 0, a.h - 1], [a, 1, 1 + bob]]);
       },
     };
     const spr = icons[iconName]();
+    const dx = iconName === 'puzzle' ? Math.max(0, bob) : 0, dy = { question: bob, hammer: sway(2) > 0.6 ? 1 : 0 }[iconName] || 0;
     const slot = { x: 3, y: 1, w: 18, h: 18 };
     glow(c, slot.x + slot.w / 2, slot.y + slot.h / 2, 11, [C.b4, C.b5], (x, y) => inside(x, y) && y > 1 && y < H - 2);
-    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2), slot.y + Math.floor((slot.h - spr.h) / 2));
+    draw(c, spr, slot.x + Math.floor((slot.w - spr.w) / 2) + dx, slot.y + Math.floor((slot.h - spr.h) / 2) + dy);
 
     frame(c, W, H, 3, C.ink, null);
-    document.getElementById('art').prepend(scaled(art, SCALE));
-    ready();
   }
 </script>
 </body>
