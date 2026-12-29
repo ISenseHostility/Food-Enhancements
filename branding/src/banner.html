@@ -31,11 +31,9 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, gingham, draw, S, heights, tree, frame, scaled, rng, ready } = PX;
+  const { C, px, vGradient, glow, gingham, draw, S, heights, tree, ant, frame, rng, clock, sway, loop, hop, drippingApple, show } = PX;
   const W = 200, H = 64, SCALE = 8;
-  const art = canvas(W, H);
-  const c = art.getContext('2d');
-
+  show(W, H, SCALE, (c) => {
   // Golden-hour sky: plum overhead, warm gold on the horizon.
   vGradient(c, 0, 0, W, 52, [C.sky0, C.sky1, C.sky2, C.sky3, C.sky4, C.sky5, C.sky6, C.sky7]);
   c.fillStyle = C.sky7; c.fillRect(0, 52, W, H - 52);
@@ -44,7 +42,7 @@
 
   // The setting sun, low over the hills behind the picnic.
   const sun = { x: 34, y: 39, r: 8 };
-  glow(c, sun.x, sun.y, 30, [C.sky5, C.sky6, C.sky7, '#ffe9a6'], (x, y) => inner(x, y) && y < 52);
+  glow(c, sun.x, sun.y, 30 + 0.8 * sway(0.5), [C.sky5, C.sky6, C.sky7, '#ffe9a6'], (x, y) => inner(x, y) && y < 52);
   for (let y = sun.y - sun.r; y <= sun.y + sun.r; y++) {
     for (let x = sun.x - sun.r; x <= sun.x + sun.r; x++) {
       const d = Math.hypot(x + 0.5 - sun.x, y + 0.5 - sun.y);
@@ -52,22 +50,28 @@
     }
   }
 
-  // Long, thin evening clouds, kept away from the title.
+  // Long, thin evening clouds, kept away from the title. They drift to and fro.
   function cloud(x, y, w, col, top) {
     for (let i = 0; i < w; i++) px(c, x + i, y, col);
     for (let i = 2; i < w - 3; i++) px(c, x + i, y - 1, top);
     for (let i = 4; i < Math.min(w - 6, 9); i++) px(c, x + i, y - 2, top);
   }
-  cloud(6, 12, 22, '#b4475f', '#d0606a');
-  cloud(40, 7, 16, '#8f3a5d', '#b04a63');
-  cloud(52, 22, 12, '#d8655e', '#ec8466');
-  cloud(170, 6, 18, '#7d3159', '#9a3d5f');
-  cloud(184, 17, 12, '#a3425e', '#c05866');
+  const drift = Math.round(2 * sway(0.5));
+  cloud(6 + drift, 12, 22, '#b4475f', '#d0606a');
+  cloud(40 - drift, 7, 16, '#8f3a5d', '#b04a63');
+  cloud(52 + drift, 22, 12, '#d8655e', '#ec8466');
+  cloud(170 + drift, 6, 18, '#7d3159', '#9a3d5f');
+  cloud(184 - drift, 17, 12, '#a3425e', '#c05866');
 
-  // A few birds heading home.
-  [[60, 14], [65, 12], [69, 15]].forEach(([x, y]) => {
-    px(c, x, y, C.sky0); px(c, x - 1, y - 1, C.sky0); px(c, x + 1, y - 1, C.sky0);
+  // A few birds heading home. They make one last round, and every one of them flaps at its own pace.
+  [[60, 14, 8], [65, 12, 12], [69, 15, 16]].forEach(([x0, y0, pace]) => {
+    const x = x0 - Math.round(4 * (1 - Math.cos(2 * Math.PI * loop()))), y = y0 + Math.round(2.4 * sway(0.5));
+    const wing = [-1, 0, 1, 0][Math.floor((clock.at % pace) / pace * 4)];
+    px(c, x, y, C.sky0); px(c, x - 1, y + wing, C.sky0); px(c, x + 1, y + wing, C.sky0);
   });
+
+  // A breeze from the left, once per loop: how strongly it blows at `x` (0..1).
+  const breeze = (x) => Math.max(0, 1 - Math.abs(x + 30 - loop() * (W + 80)) / 24);
 
   // Far hills, hazy in the evening light.
   const far = heights(W, 11, 47, 3, 2);
@@ -84,7 +88,7 @@
   const birch = { trunk: '#e9e2d0', trunkDark: '#8d8577', leaf: '#5e9a36', leafLight: '#86bf45', leafDark: '#45772b' };
   [[80, 4, appleTree, C.apple], [96, 3, birch, C.greenLight], [110, 4, appleTree, C.apple], [131, 3, birch, C.greenLight],
     [146, 4, appleTree, C.apple], [163, 3, appleTree, C.apple]]
-    .forEach(([x, h, col, fruit], i) => tree(c, x, mid[x], h, col, fruit, i + 3));
+    .forEach(([x, h, col, fruit], i) => tree(c, x, mid[x], h, col, fruit, i + 3, 1.6 * breeze(x)));
 
   // Near meadow, with room for the picnic on the left and the big tree on the right.
   const near = heights(W, 23, 58, 2, 1, [[2, 72, 56], [176, 198, 57]]);
@@ -96,12 +100,32 @@
   }
   // Grass tufts.
   const rand = rng(9);
-  for (let x = 74; x < 176; x += 3 + Math.floor(rand() * 5)) px(c, x, near[x] - 1, C.grassTop);
+  for (let x = 74; x < 176; x += 3 + Math.floor(rand() * 5)) {
+    const lean = breeze(x) > 0.3 ? 1 : 0;
+    px(c, x + lean, near[x + lean] - 1, C.grassTop);
+  }
 
-  // A big birch on the right, dropping a green apple.
-  tree(c, 188, 57, 13, birch, null, 2);
-  [[183, 33], [192, 31], [186, 38], [195, 36], [189, 29]].forEach(([x, y]) => px(c, x, y, C.greenLight));
-  draw(c, S.greenApple(), 177, 51);
+  // A butterfly comes out of the big birch, flutters over the meadow and goes back.
+  const flown = (loop() - 0.1) / 0.8;
+  if (flown > 0 && flown < 1) {
+    const x = 181 - Math.round(29 * Math.sin(Math.PI * flown)), y = 45 + Math.round(7 * Math.sin(2 * Math.PI * flown) + 1.4 * sway(3)), up = clock.at % 4 < 2;
+    px(c, x, y, C.ink);
+    (up ? [[-1, -1], [1, -1]] : [[-1, 0], [1, 0], [-2, -1], [2, -1]]).forEach(([i, j]) => px(c, x + i, y + j, C.cream));
+  }
+
+  // A big birch on the right, dropping a green apple. The breeze takes a few leaves along.
+  const bend = tree(c, 188, 57, 13, birch, null, 2, 2.2 * breeze(188));
+  [[183, 33], [192, 31], [195, 36], [189, 29]].forEach(([x, y]) => px(c, x + bend(y), y, C.greenLight));
+  // One small apple lets go, lands behind the big one, and grows back.
+  const fallen = clock.at - 20, landed = 7;
+  if (fallen < 0) px(c, 186 + bend(38), 38, C.greenLight);
+  else if (fallen <= landed) px(c, 186, 38 + Math.round(17 * (fallen / landed) ** 2), C.greenLight);
+  else if (clock.at > 42) px(c, 186, 38, clock.at > 45 ? C.greenLight : birch.leafLight);
+  [[181, 41, 0.74, 0], [193, 43, 0.6, 2], [195, 42, 0.68, 4]].forEach(([x, y, from, k]) => {
+    const t = (loop() - from) / 0.25;
+    if (t > 0 && t < 1) px(c, x + Math.round(3 * t + 1.4 * Math.sin(9 * t + k)), y + Math.round((56 - y) * t), k ? birch.leafLight : birch.leafDark);
+  });
+  draw(c, S.greenApple(), 177, 51 - hop((fallen - landed) / 7));
 
   // The picnic blanket: gingham, drawn with a little perspective.
   const blanket = { x0: 4, x1: 70, y0: 50, y1: 62 };
@@ -119,19 +143,21 @@
     }
   }
 
+  // Two ants run off with a crumb of the pie: from behind the red apple to behind the skewer.
+  [0.04, 0.18].forEach((from, i) => ant(c, [[66, 56], [57, 59], [33, 59]], (loop() - from) / 0.78, i ? C.berryLight : C.caramelLight));
+
   // The spread: soup, juice, a caramel apple, pie, and a skewer in front.
   draw(c, S.steam(0), 13, 33);
   draw(c, S.steam(1), 18, 31);
   draw(c, S.bowl(), 8, 42);
   draw(c, S.bottle(), 27, 38);
-  draw(c, S.caramelApple(12), 38, 37);
+  drippingApple(c, 38, 37, 12);
   draw(c, S.pie(), 52, 43);
   draw(c, S.redApple(), 63, 46);
   draw(c, S.skewer(), 14, 53);
 
   frame(c, W, H, 4, C.ink, null);
-  document.getElementById('art').prepend(scaled(art, SCALE));
-  ready();
+  }, 48);
 </script>
 </body>
 </html>

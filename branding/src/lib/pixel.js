@@ -269,6 +269,9 @@
   // -------------------------------------------------------- sprite library
   const S = {};
 
+  /** Where the caramel runs down: how far across the apple, and how long the drip is. */
+  const DRIPS = [[0.2, 0.2], [0.47, 0.12], [0.76, 0.26]];
+
   /**
    * A caramel apple on a stick. `d` is the apple's width; the caramel coat
    * covers the top and drips down the sides.
@@ -289,7 +292,7 @@
     const base = Math.round(h * 0.46);
     const dw = d >= 14 ? 1 : 0.5;
     const drip = opts.drip || [0, 0, 0]; // extra length of each drip
-    const drips = [[0.2, Math.round(h * 0.2) + drip[0]], [0.47, Math.round(h * 0.12) + drip[1]], [0.76, Math.round(h * 0.26) + drip[2]]];
+    const drips = DRIPS.map(([f, len], i) => [f, Math.round(h * len) + drip[i]]);
     const coatTo = (x) => {
       let y = base;
       drips.forEach(([f, len]) => {
@@ -348,8 +351,8 @@
     o: C.ink, l: C.woodDark, L: C.greenDark, h: C.appleLight, w: '#ffd0c4', a: C.apple, d: C.appleDark,
   });
 
-  /** A wooden bowl of soup, seen from slightly above. `soup` picks the colour. */
-  S.bowl = (soup = { fill: C.pumpkin, light: C.pumpkinLight, dark: C.pumpkinDark }) => sprite([
+  /** A wooden bowl of simmering soup, seen from slightly above. `soup` picks the colour. */
+  S.bowl = (soup = { fill: C.pumpkin, light: C.pumpkinLight, dark: C.pumpkinDark }) => speckle(sprite([
     '....oooooooooo....',
     '..ooRRRRRRRRRRoo..',
     '.oRdSSSsSSSSsSSdRo',
@@ -364,16 +367,18 @@
   ], {
     o: C.ink, S: soup.fill, s: soup.light, d: soup.dark,
     R: C.woodLight, r: C.wood, W: C.woodLight, w: C.wood, D: C.woodDark,
-  });
+  }), soup.fill, soup.light, [[4, 3, 0.12], [5, 3, 0.12], [12, 3, 0.36], [13, 3, 0.36], [8, 3, 0.62], [9, 3, 0.62], [9, 2, 0.66], [14, 3, 0.84]]
+    .filter(([, , from]) => beat() > from && beat() < from + 0.17));
 
-  /** Curling steam above something hot. `phase` shifts the curl. */
-  S.steam = (phase = 0) => {
-    const rows = ['.s.', 's..', 's..', '.s.', '..s', '..s', '.s.', 's..'];
-    return sprite(phase ? rows.map((r) => [...r].reverse().join('')) : rows, { s: '#fff4ddb0' });
+  /** Curling steam above something hot, `h` pixels tall. It curls upwards, with a gap now and then. `mirrored` starts the other way. */
+  S.steam = (mirrored = 0, h = 8) => {
+    const curl = ['.s.', 's..', 's..', '.s.', '..s', '..s'], risen = Math.floor(beat() * 12);
+    const rows = Array.from({ length: h }, (_, j) => ((j + risen) % 12 < 10 ? curl[(j + risen) % 6] : '...'));
+    return sprite(mirrored ? rows.map((r) => [...r].reverse().join('')) : rows, { s: '#fff4ddb0' });
   };
 
-  /** A glass bottle with a cork, filled with `juice`. */
-  S.bottle = (juice = { fill: C.berry, light: C.berryLight, dark: C.berryDark }) => sprite([
+  /** A glass bottle with a cork, filled with fizzy `juice`. */
+  S.bottle = (juice = { fill: C.berry, light: C.berryLight, dark: C.berryDark }) => speckle(sprite([
     '...ooooo...',
     '...occco...',
     '...oCCCo...',
@@ -391,7 +396,7 @@
   ], {
     o: C.ink, c: C.woodLight, C: C.wood, G: C.glass, g: C.white,
     J: juice.light, j: juice.fill, d: juice.dark,
-  });
+  }), juice.fill, juice.light, [[4, 0.05], [7, 0.3], [5, 0.5], [6, 0.68]].map(([x, from]) => [x, Math.round(12.4 - 6 * (beat() - from) / 0.27)]));
 
   /** A skewer of grilled food, lying on its side. */
   S.skewer = () => sprite([
@@ -509,7 +514,8 @@
     '############....',
   ], { fill: C.green, light: C.greenLight, dark: C.greenDark, outline: C.ink });
 
-  S.bubble = () => {
+  /** A speech bubble. `typed` is how many of its three dots are there. */
+  S.bubble = (typed = 3) => {
     const inside = (x, y) => {
       const X = x + 0.5, Y = y + 0.5;
       const inRect = (X >= 1 && X <= 14 && Y >= 0 && Y <= 9) && !(
@@ -517,7 +523,7 @@
       const tail = Y > 9 && Y <= 12 && X >= 3 && X <= 3 + (12 - Y) * 1.4 + 0.5;
       return inRect || tail;
     };
-    const dots = [[4, 4], [5, 4], [7, 4], [8, 4], [10, 4], [11, 4], [4, 5], [5, 5], [7, 5], [8, 5], [10, 5], [11, 5]];
+    const dots = [[4, 4], [5, 4], [4, 5], [5, 5], [7, 4], [8, 4], [7, 5], [8, 5], [10, 4], [11, 4], [10, 5], [11, 5]].slice(0, typed * 4);
     return bevel(15, 12, inside, {
       fill: C.cream, light: C.white, dark: C.creamDark, outline: C.ink,
       paint: (x, y) => (dots.some(([a, b]) => a === x && b === y) ? C.b3 : null),
@@ -551,6 +557,17 @@
     'orrrrrrrrrrrrrrro',
     '.ooooooooooooooo.',
   ], { o: C.ink, P: C.cream, l: C.creamDark, R: C.tomatoLight, r: C.tomato });
+
+  /** The loose page of the book, `t` (0..1) of the way from the right to the left. It goes over the book with 3 rows above it. */
+  S.page = (t) => {
+    const data = Array.from({ length: 13 }, () => Array(17).fill(null));
+    const wide = 8 * Math.cos(Math.PI * t), lift = 2.4 * Math.sin(Math.PI * t);
+    for (let k = 0; k <= 8; k++) {
+      const x = 8 + Math.round(wide * k / 8), top = 3 - Math.round(lift * k / 8);
+      for (let y = top; y <= top + 9; y++) data[y][x] = y === top || y === top + 9 || k === 8 ? C.ink : t > 0.5 ? C.white : C.creamDim;
+    }
+    return { w: 17, h: 13, data };
+  };
 
   /** A small iron sword, for mob drops. */
   S.sword = () => sprite([
@@ -600,12 +617,14 @@
 
   /**
    * An orchard tree: a trunk under a lumpy crown made of three overlapping
-   * blobs, lit from the top left. `fruit` dots the crown with apples.
+   * blobs, lit from the top left. `fruit` dots the crown with apples. The top
+   * of the crown bends `lean` pixels to the right. Returns how far each row bends.
    */
-  function tree(ctx, x, ground, h, col, fruit, seed = 1) {
+  function tree(ctx, x, ground, h, col, fruit, seed = 1, lean = 0) {
     const rand = rng(seed);
     const r = Math.max(3, Math.round(h * 0.6));
     const cy = ground - h - r + 2;
+    const bend = (y) => Math.round(lean * Math.max(0, 0.65 - 0.5 * (y - cy) / r));
     for (let j = 0; j < h; j++) px(ctx, x, ground - j - 1, col.trunk);
     if (h > 5) for (let j = 0; j < h - 2; j++) px(ctx, x + 1, ground - j - 1, col.trunkDark || col.trunk);
     const blobs = [[0, -r * 0.25, r], [-r * 0.65, r * 0.25, r * 0.72], [r * 0.7, r * 0.2, r * 0.75]];
@@ -621,16 +640,34 @@
         if (col.leafLight && (!inCrown(I, J - 1) || !inCrown(I - 1, J)) && I < r * 0.5) c = col.leafLight;
         else if (col.leafDark && (!inCrown(I, J + 1) || !inCrown(I + 1, J) || J > r * 0.55)) c = col.leafDark;
         cells.push([I, J]);
-        px(ctx, x + I, cy + J, c);
+        px(ctx, x + I + bend(cy + J), cy + J, c);
       }
     }
     if (fruit) {
       const n = Math.round(r * 1.3);
       for (let k = 0; k < n && cells.length; k++) {
         const [I, J] = cells[Math.floor(rand() * cells.length)];
-        px(ctx, x + I, cy + J, fruit);
+        px(ctx, x + I + bend(cy + J), cy + J, fruit);
       }
     }
+    return bend;
+  }
+
+  /**
+   * An ant that carries a crumb along `path` ([x, y] of its feet) while `t` goes from 0 to 1.
+   * Let it start and end behind something.
+   */
+  function ant(ctx, path, t, crumb = C.caramelLight) {
+    if (t <= 0 || t >= 1) return;
+    const far = path.slice(1).map(([x, y], i) => Math.hypot(x - path[i][0], y - path[i][1]));
+    let left = t * far.reduce((a, b) => a + b), i = 0;
+    while (left > far[i]) left -= far[i++];
+    const [x, y] = path[i].map((v, k) => Math.round(v + (path[i + 1][k] - v) * left / far[i]));
+    const back = path[i + 1][0] < path[i][0] ? 1 : -1; // where its tail is
+    for (let k = 0; k < 4; k++) px(ctx, x + k * back, y - 1, C.ink);
+    (x % 2 ? [0, 2] : [1, 3]).forEach((k) => px(ctx, x + k * back, y, C.ink));
+    px(ctx, x + back, y - 2, crumb);
+    px(ctx, x + 2 * back, y - 2, shade(crumb, 0.86));
   }
 
   /** Rounded-rectangle frame: clears the corners and draws a 1px outline. */
@@ -651,12 +688,77 @@
     return inside;
   }
 
-  /** The icon moves in icon.gif: this many frames, then it starts over. The first frame is icon.png. */
-  const ICON_FRAMES = 24;
+  // ------------------------------------------------------------- movement
+  /** Where the loop is: frame `at` of `frames`. `show` sets it and everything that moves reads it. A PNG is frame 0. */
+  const clock = { at: 0, frames: 24 };
 
+  /** A sine wave from -1 to 1 that fits `times` whole periods into 24 frames. It is 0 on the first frame. */
+  function sway(times = 1) {
+    return Math.sin(2 * Math.PI * clock.at * times / 24);
+  }
+
+  /** How far (0..1) something is on its way that starts over `times` times per loop. It is 0 on the first frame. */
+  function loop(times = 1) {
+    return (clock.at * times / clock.frames) % 1;
+  }
+
+  /** The same for things that start over every 24 frames, however long the loop is. */
+  function beat() {
+    return (clock.at / 24) % 1;
+  }
+
+  /** How high something is that hops up to `h` pixels while `t` goes from 0 to 1. */
+  function hop(t, h = 2) {
+    return t > 0 && t < 1 ? Math.round(h * 4 * t * (1 - t)) : 0;
+  }
+
+  /** Bends a sprite sideways: row `y` moves `by(y)` pixels to the right. It gets a fresh outline, and 2 pixels of room on both sides. */
+  function bent(spr, by) {
+    const body = spr.data.map((row, y) => Array.from({ length: spr.w + 4 }, (_, x) => { const c = row[x - 2 - by(y)]; return c && c !== C.ink ? c : null; }));
+    const at = (x, y) => body[y] && body[y][x];
+    return { w: spr.w + 4, h: spr.h, data: body.map((row, y) => row.map((c, x) => c || (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1) ? C.ink : null))) };
+  }
+
+  /** Gives the pixels at `spots` ([x, y]) another colour, but only where the sprite has the colour `from`. */
+  function speckle(spr, from, to, spots) {
+    spots.forEach(([x, y]) => { if (spr.data[y] && spr.data[y][x] === from) spr.data[y][x] = to; });
+    return spr;
+  }
+
+  /** Draws a caramel apple whose caramel runs: every drip grows, lets go of a drop, and starts over. */
+  function drippingApple(ctx, x, y, d, opts = {}) {
+    const runs = [6, 0, 3].map((start) => (clock.at - start + 24) % 24);
+    const apple = S.caramelApple(d, { ...opts, drip: runs.map((age) => (age === 0 || age > 9 ? 0 : Math.min(2, Math.floor((age + 2) / 3)))) });
+    draw(ctx, apple, x, y);
+    const h = Math.round(d * 0.92), top = apple.h - h - 1;
+    DRIPS.forEach(([across, len], i) => {
+      const X = x + 1 + Math.floor(across * d), Y = y + top + Math.round(h * 0.46) + Math.round(h * len) + 1 + runs[i] - 10;
+      if (runs[i] >= 10 && Y < y + apple.h - 2) { px(ctx, X, Y, C.caramelLight); px(ctx, X, Y + 1, C.caramelDark); }
+    });
+  }
+
+  /** Paints the art `scale` times as big into `into`, and lets the renderer ask for every other frame of the loop. */
+  function show(w, h, scale, paint, frames = 1, into = document.getElementById('art')) {
+    const big = canvas(w * scale, h * scale), out = big.getContext('2d');
+    out.imageSmoothingEnabled = false;
+    into.prepend(big);
+    global.FRAMES = frames;
+    global.renderFrame = (at) => {
+      clock.at = at;
+      clock.frames = frames;
+      const art = canvas(w, h);
+      paint(art.getContext('2d', { willReadFrequently: true }));
+      out.clearRect(0, 0, big.width, big.height);
+      out.drawImage(art, 0, 0, big.width, big.height);
+    };
+    global.renderFrame(0);
+    ready();
+  }
+
+  // ----------------------------------------------------------------- icon
   /** A sparkle that shrinks to its core and grows back. It is full on the first frame. */
-  function twinkle(ctx, spr, x, y, f, times = 1) {
-    const reach = Math.round(1 + 1.4 * Math.cos(2 * Math.PI * f * times / ICON_FRAMES));
+  function twinkle(ctx, spr, x, y, times = 1) {
+    const reach = Math.round(1 + 1.4 * Math.cos(2 * Math.PI * clock.at * times / 24));
     const m = (spr.w - 1) / 2;
     for (let j = 0; j < spr.h; j++) for (let i = 0; i < spr.w; i++) {
       if (Math.hypot(i - m, j - m) <= reach) px(ctx, x + i, y + j, spr.data[j][i]);
@@ -664,7 +766,7 @@
   }
 
   /** The 32×32 mod icon: a caramel apple on a gingham picnic cloth. */
-  function icon(f = 0) {
+  function icon() {
     const W = 32, H = 32;
     const sub = canvas(W, H);
     const c = sub.getContext('2d');
@@ -685,20 +787,11 @@
     });
     draw(c, plate, 2, 22);
 
-    // The caramel runs: every drip grows, lets go of a drop, and starts over.
-    const runs = [6, 0, 3].map((start) => (f - start + ICON_FRAMES) % ICON_FRAMES);
-    const grown = runs.map((age) => (age === 0 || age > 9 ? 0 : Math.min(2, Math.floor((age + 2) / 3))));
-    const up = f > 1 && f < 12 ? 1 : 0; // a little hop on the plate
-    const apple = S.caramelApple(17, { stick: 5, drip: grown });
-    const ax = Math.round((W - apple.w) / 2), ay = 27 - apple.h - up;
-    draw(c, apple, ax, ay);
-    [[4, 17], [8, 16], [13, 18]].forEach(([x, y], i) => {
-      const fall = runs[i] - 10, Y = ay + y + fall;
-      if (fall >= 0 && Y < 25) { px(c, ax + x, Y, C.caramelLight); px(c, ax + x, Y + 1, C.caramelDark); }
-    });
+    const up = clock.at > 1 && clock.at < 12 ? 1 : 0; // a little hop on the plate
+    drippingApple(c, 7, 4 - up, 17, { stick: 5 });
 
-    twinkle(c, S.sparkle(), 3, 5, f);
-    twinkle(c, S.sparkle(C.cream, C.white, C.caramelLight), 24, 4, f, 2);
+    twinkle(c, S.sparkle(), 3, 5);
+    twinkle(c, S.sparkle(C.cream, C.white, C.caramelLight), 24, 4, 2);
 
     frame(c, W, H, 3, C.ink, null);
     return sub;
@@ -716,6 +809,7 @@
 
   global.PX = {
     C, rng, canvas, px, rect, scaled, shade, dither, vGradient, glow, gingham,
-    sprite, bevel, mask, draw, compose, spriteCanvas, S, heights, tree, frame, icon, ready, param,
+    sprite, bevel, mask, draw, compose, spriteCanvas, S, heights, tree, ant, frame,
+    clock, sway, loop, hop, bent, drippingApple, show, icon, ready, param,
   };
 })(window);

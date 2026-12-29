@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="branding/banner.png" alt="Food Enhancements" width="100%">
+<img src="branding/banner.gif" alt="Food Enhancements" width="100%">
 
 [![CurseForge downloads](https://img.shields.io/curseforge/dt/430471?style=for-the-badge&logo=curseforge&logoColor=white&label=CurseForge&labelColor=200f0b&color=f16436)](https://www.curseforge.com/minecraft/mc-mods/food-enhancements)
 [![Latest release](https://img.shields.io/github/v/tag/ISenseHostility/Food-Enhancements?style=for-the-badge&label=Release&labelColor=200f0b&color=e39a34)](https://github.com/ISenseHostility/Food-Enhancements/releases)
@@ -19,12 +19,12 @@
 </div>
 
 <a name="about"></a>
-<img src="branding/headers/about.png" alt="About" width="100%">
+<img src="branding/headers/about.gif" alt="About" width="100%">
 
 **Food Enhancements** fills out Minecraft's menu with **over 100 new foods, drinks and ingredients** that feel like they could have shipped with the game. Everything is made from things you already have: berries, pumpkins, honey, eggs, and the spider legs, bones and rotten flesh piling up in your chests. There are no new crops, blocks or machines to learn, just new things to do with your crafting table, furnace, smoker and campfire.
 
 <a name="features"></a>
-<img src="branding/headers/features.png" alt="Features" width="100%">
+<img src="branding/headers/features.gif" alt="Features" width="100%">
 
 - **🍲 A full menu:** soups, stews, salads, skewers, pies, juices, ciders, wines, caramel treats, jelly, toast and more, each with its own pixel-art texture.
 - **🕷️ Mob drops worth keeping:** spiders, cave spiders, squid, glow squid, bats and illagers drop ingredients that turn into proper meals once cooked.
@@ -40,9 +40,9 @@
 - **🌐 Multi-loader:** Fabric and Forge on 1.20.1; Fabric, Forge and NeoForge on 1.21.1 and 26.1 to 26.4 (no Forge on 26.2), all from one codebase built on [Balm](https://www.curseforge.com/minecraft/mc-mods/balm). 1.20.1, 1.21.1, 26.1 and 26.4 are long-term support versions.
 
 <a name="the-menu"></a>
-<img src="branding/headers/the-menu.png" alt="The menu" width="100%">
+<img src="branding/headers/the-menu.gif" alt="The menu" width="100%">
 
-<img src="branding/menu.png" alt="Every food in the mod, laid out on a wooden menu board" width="100%">
+<img src="branding/menu.gif" alt="Every food in the mod, laid out on a wooden menu board" width="100%">
 
 Every item, what it does and how to make it. Hunger is in drumsticks, the way it shows on your hunger bar; saturation is the hidden bonus that keeps you full for longer (a steak gives 12.8). Click a course to open it.
 
@@ -210,7 +210,7 @@ Edible in a pinch, but much better cooked or crafted into something.
 </details>
 
 <a name="finding-ingredients"></a>
-<img src="branding/headers/ingredients.png" alt="Finding ingredients" width="100%">
+<img src="branding/headers/ingredients.gif" alt="Finding ingredients" width="100%">
 
 A few ingredients come from the world rather than the crafting table:
 
@@ -238,7 +238,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 | Fisherman | Apprentice (2) | 4 Sushi Rolls | 1 Emerald |
 
 <a name="recipes"></a>
-<img src="branding/headers/recipes.png" alt="Recipes" width="100%">
+<img src="branding/headers/recipes.gif" alt="Recipes" width="100%">
 
 **Caramel apples.** Melt sugar into caramel in a furnace or smoker, then craft it with an apple. Use a red apple or a green apple and you'll see which one is under the coat. Caramel also coats sweet berries, glow berries, melon, pumpkin, chorus fruit and cocoa beans.
 
@@ -279,7 +279,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 All recipes are ordinary data files under `data/food_enhancements`, so a datapack can change any of them. Jelly and ice cream take their flavours from one item tag per colour, `food_enhancements:flavours/red` to `flavours/fiery`, and caramel apples from `food_enhancements:apples/red` and `apples/green`: an ingredient added to one of them works in the recipe and gives that colour.
 
 <a name="installation"></a>
-<img src="branding/headers/installation.png" alt="Installation" width="100%">
+<img src="branding/headers/installation.gif" alt="Installation" width="100%">
 
 Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/food-enhancements) and put it in your `mods` folder together with its dependencies:
 
@@ -296,7 +296,7 @@ The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes, and the 26.4 jar on th
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes, drops and advancements, so it's safe to add to an existing world.
 
 <a name="compatibility"></a>
-<img src="branding/headers/compatibility.png" alt="Compatibility" width="100%">
+<img src="branding/headers/compatibility.gif" alt="Compatibility" width="100%">
 
 - **Loot:** the new mob and leaf drops are added through each loader's loot table event, on top of whatever is already there, including tables that a datapack or another mod replaces.
 - **Wolves:** the meaty foods count as meat, so you can feed them to your dog.
@@ -316,7 +316,7 @@ For multiplayer, install it on the server and on every client. The mod only adds
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Food-Enhancements/issues).
 
 <a name="faq"></a>
-<img src="branding/headers/faq.png" alt="FAQ" width="100%">
+<img src="branding/headers/faq.gif" alt="FAQ" width="100%">
 
 **Where do I get green apples?**
 From birch leaves, the same way red apples come from oak leaves. Break the leaves by hand or with a tool (shears and Silk Touch give you the leaves instead); Fortune helps. Village house chests sometimes hold a few, and some farmers sell them.
@@ -337,7 +337,7 @@ English and Simplified Chinese (简体中文), with thanks to Ginsakura for the 
 The older releases are still on CurseForge. New features and fixes go into the long-term support versions: 1.20.1, 1.21.1, 26.1 and 26.4.
 
 <a name="building-from-source"></a>
-<img src="branding/headers/building.png" alt="Building from source" width="100%">
+<img src="branding/headers/building.gif" alt="Building from source" width="100%">
 
 Each Minecraft version is its own Gradle project in this repository. You'll need JDK 17 for 1.20.1, JDK 21 for 1.21.1 and JDK 25 for 26.1 and later (their Gradle runs on Java 25 too).
 
@@ -376,10 +376,10 @@ python3 tools/generate_data.py
 Releases are published by the **Publish release** workflow in the Actions tab. Add a section for the new version to [`CHANGELOG.md`](CHANGELOG.md) (one heading can name several versions, like `## 21.1.1 · 20.1.1`), then run the workflow and pick the Minecraft versions, loaders and release type. It bumps the revision if the current version was already released, tags the commit, builds the jars, uploads them to CurseForge with that changelog section, and creates a GitHub release. It needs one repository secret, `CURSEFORGE_TOKEN` (an API token from your CurseForge author account). The CurseForge description is [`curseforge.html`](curseforge.html), pasted into the project's description editor in HTML mode.
 
 <a name="support"></a>
-<img src="branding/headers/support.png" alt="Support" width="100%">
+<img src="branding/headers/support.gif" alt="Support" width="100%">
 
 Bugs, crashes and ideas go to the [issue tracker](https://github.com/ISenseHostility/Food-Enhancements/issues). Please include your Minecraft version, mod loader and a log if something crashed.
 
 Food Enhancements is made by ISenseHostility and released under the [MIT License](LICENSE).
 
-<img src="branding/footer.png" alt="Bon appétit!" width="100%">
+<img src="branding/footer.gif" alt="Bon appétit!" width="100%">

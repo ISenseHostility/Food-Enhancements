@@ -19,8 +19,7 @@
   </div>
 </div>
 <script>
-  document.getElementById('icon').appendChild(PX.scaled(PX.icon(), 8));
-  PX.ready();
+  PX.show(32, 32, 8, (c) => c.drawImage(PX.icon(), 0, 0), 24, document.getElementById('icon'));
 </script>
 </body>
 </html>

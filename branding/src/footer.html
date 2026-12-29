@@ -26,16 +26,15 @@
   </div>
 </div>
 <script>
-  const { C, canvas, px, vGradient, glow, gingham, draw, S, frame, scaled, heights, ready } = PX;
+  const { C, px, vGradient, glow, gingham, draw, S, frame, heights, ant, sway, loop, hop, drippingApple, show } = PX;
   const W = 200, H = 26, SCALE = 8;
-  const art = canvas(W, H);
-  const c = art.getContext('2d');
+  show(W, H, SCALE, (c) => {
   vGradient(c, 0, 0, W, H, [C.sky2, C.sky3, C.sky4, C.sky5, C.sky6]);
   const inside = frame(c, W, H, 3, C.ink, null);
   const inner = (x, y) => inside(x, y) && x > 0 && y > 0 && x < W - 1 && y < H - 1;
 
   // The sun, nearly gone behind the hills on the right.
-  glow(c, 176, 20, 16, [C.sky5, C.sky6, C.sky7], inner);
+  glow(c, 176, 20, 16 + 0.8 * sway(0.5), [C.sky5, C.sky6, C.sky7], inner);
   for (let y = 14; y < 26; y++) for (let x = 170; x < 183; x++) {
     const d = Math.hypot(x + 0.5 - 176.5, y + 0.5 - 20.5);
     if (d <= 6) px(c, x, y, d > 5 ? C.sunDark : C.sun);
@@ -48,17 +47,19 @@
     if (inner(x, y)) px(c, x, y, y === 23 ? C.ink : gingham(x, y - 23, 2, { both: C.tomato, one: '#f39c86', none: C.cream }));
   }
 
-  // A little spread on each side.
+  // An ant carries a crumb from one apple to the other, and another one follows.
+  [0.06, 0.2, 0.55].forEach((from, i) => ant(c, [[169, 22], [191, 22]], (loop() - from) / 0.36, [C.caramelLight, C.cream, C.caramel][i]));
+
+  // A little spread on each side. The apples take turns to hop.
   draw(c, S.bowl(), 8, 13);
   draw(c, S.steam(1), 14, 4);
   draw(c, S.bottle(), 28, 10);
-  draw(c, S.caramelApple(10, { stick: 4 }), 160, 9);
-  draw(c, S.greenApple(), 186, 13);
-  draw(c, S.redApple(), 40, 13);
+  drippingApple(c, 160, 9, 10, { stick: 4 });
+  draw(c, S.greenApple(), 186, 13 - hop((loop() - 0.36) / 0.12));
+  draw(c, S.redApple(), 40, 13 - hop((loop() - 0.62) / 0.12) - hop((loop() - 0.74) / 0.08, 1));
 
   frame(c, W, H, 3, C.ink, null);
-  document.getElementById('art').prepend(scaled(art, SCALE));
-  ready();
+  }, 48);
 </script>
 </body>
 </html>
