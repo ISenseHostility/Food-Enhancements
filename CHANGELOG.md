@@ -2,6 +2,22 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge and GitHub.
 
+## 26.4.11 · 26.1.10 · 21.1.11 · 20.1.11
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Hot soups and stews thaw you if powder snow has frozen you, like hot cocoa and mulled cider: pumpkin soup, fish soup, spider soup, bat soup, fiery stew, fungi stew and fish stock. Their tooltips say so.
+- Baked apple: any apple, red or green, cooked in a furnace, smoker or campfire, filling 3 drumsticks with 4.8 saturation. Composters take it like an apple.
+- Fish skewer: 2 cooked fish fillets on a stick, filling 6½ drumsticks with 16.9 saturation. You get the stick back. The "Stick to the Plan" advancement, for eating every kind of skewer, asks for it too.
+
+### Compatibility
+
+- With Tough As Nails, all of these soups and stews warm you up. Only fiery stew did before. They are in its `toughasnails:heating_consumed_items` item tag.
+- With Farmer's Delight, its cooked cod and salmon slices go on a fish skewer too.
+- Baked apples and fish skewers are in `c:foods`.
+
 ## 26.4.10 · 26.1.9 · 21.1.10 · 20.1.10
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).

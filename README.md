@@ -53,13 +53,13 @@ Served in a bowl, and you get the bowl back.
 
 | Item | 🍗 Hunger | Saturation | Effects | How to get it |
 | --- | :-: | :-: | --- | --- |
-| <img src="branding/items/pumpkin_soup.png" alt="" width="32" height="32"> **Pumpkin Soup** | 2½ | 5.0 | – | Pumpkin Slice + Roasted Pumpkin Seeds + Bowl |
-| <img src="branding/items/fish_soup.png" alt="" width="32" height="32"> **Fish Soup** | 4½ | 14.4 | – | Fish Stock + Cooked Fish Fillet + Kelp |
-| <img src="branding/items/spider_soup.png" alt="" width="32" height="32"> **Spider Soup** | 5½ | 19.8 | Hunger (0:15)<br>Weakness (0:10), 20% chance | 2× any cooked spider leg + 2× Spider Eye + Bowl |
-| <img src="branding/items/bat_soup.png" alt="" width="32" height="32"> **Bat Soup** | 4 | 9.6 | Nausea (0:10), 30% chance<br>Poison (0:10), 10% chance | Mushroom Stew + Bat Wing |
-| <img src="branding/items/fiery_stew.png" alt="" width="32" height="32"> **Fiery Stew** | 3 | 14.4 | Fire Resistance (1:00), 70% chance | Bowl + Magma Cream + Blaze Powder + Nether Wart |
-| <img src="branding/items/fungi_stew.png" alt="" width="32" height="32"> **Fungi Stew** | 3 | 7.2 | – | Crimson Fungus + Warped Fungus + Bowl |
-| <img src="branding/items/fish_stock.png" alt="" width="32" height="32"> **Fish Stock** | 1 | 4.0 | – | Cook Bowl of Fish Bones (Furnace, Smoker) |
+| <img src="branding/items/pumpkin_soup.png" alt="" width="32" height="32"> **Pumpkin Soup** | 2½ | 5.0 | Thaws you after powder snow | Pumpkin Slice + Roasted Pumpkin Seeds + Bowl |
+| <img src="branding/items/fish_soup.png" alt="" width="32" height="32"> **Fish Soup** | 4½ | 14.4 | Thaws you after powder snow | Fish Stock + Cooked Fish Fillet + Kelp |
+| <img src="branding/items/spider_soup.png" alt="" width="32" height="32"> **Spider Soup** | 5½ | 19.8 | Hunger (0:15)<br>Weakness (0:10), 20% chance<br>Thaws you after powder snow | 2× any cooked spider leg + 2× Spider Eye + Bowl |
+| <img src="branding/items/bat_soup.png" alt="" width="32" height="32"> **Bat Soup** | 4 | 9.6 | Nausea (0:10), 30% chance<br>Poison (0:10), 10% chance<br>Thaws you after powder snow | Mushroom Stew + Bat Wing |
+| <img src="branding/items/fiery_stew.png" alt="" width="32" height="32"> **Fiery Stew** | 3 | 14.4 | Fire Resistance (1:00), 70% chance<br>Thaws you after powder snow | Bowl + Magma Cream + Blaze Powder + Nether Wart |
+| <img src="branding/items/fungi_stew.png" alt="" width="32" height="32"> **Fungi Stew** | 3 | 7.2 | Thaws you after powder snow | Crimson Fungus + Warped Fungus + Bowl |
+| <img src="branding/items/fish_stock.png" alt="" width="32" height="32"> **Fish Stock** | 1 | 4.0 | Thaws you after powder snow | Cook Bowl of Fish Bones (Furnace, Smoker) |
 | <img src="branding/items/mashed_potatoes.png" alt="" width="32" height="32"> **Mashed Potatoes** | 5 | 15.0 | – | 2× Baked Potato + Bowl |
 | <img src="branding/items/carrot_salad.png" alt="" width="32" height="32"> **Carrot Salad** | 4½ | 11.9 | – | Carrot + Grated Carrot + Bowl |
 | <img src="branding/items/golden_carrot_salad.png" alt="" width="32" height="32"> **Golden Carrot Salad** | 4½ | 11.9 | Night Vision (2:00) | Golden Carrot + Grated Golden Carrot + Bowl |
@@ -95,7 +95,7 @@ Bottled, so you get the glass bottle back, and you can drink them even when you 
 </details>
 
 <details>
-<summary><b>🍢 Skewers & sticks</b> (15 items)</summary>
+<summary><b>🍢 Skewers & sticks</b> (16 items)</summary>
 
 Two pieces of meat on a stick fill you up in one go, at least as much as eating them one by one, and the stick comes back.
 
@@ -111,6 +111,7 @@ Two pieces of meat on a stick fill you up in one go, at least as much as eating 
 | <img src="branding/items/mixed_grill_skewer.png" alt="" width="32" height="32"> **Mixed Grill Skewer** | 8½ | 20.0 | – | Cooked Mutton + Honey Roasted Chicken + Stick |
 | <img src="branding/items/squid_tentacle_skewer.png" alt="" width="32" height="32"> **Squid Tentacle Skewer** | 6½ | 18.2 | – | 2× Cooked Squid Tentacle + Stick |
 | <img src="branding/items/glow_squid_tentacle_skewer.png" alt="" width="32" height="32"> **Glow Squid Tentacle Skewer** | 6½ | 18.2 | Night Vision (1:00) | 2× Cooked Glow Squid Tentacle + Stick |
+| <img src="branding/items/fish_skewer.png" alt="" width="32" height="32"> **Fish Skewer** | 6½ | 16.9 | – | 2× Cooked Fish Fillet + Stick |
 | <img src="branding/items/spider_leg_skewer.png" alt="" width="32" height="32"> **Spider Leg Skewer** | 5½ | 14.3 | – | 2× Cooked Spider Leg + Stick |
 | <img src="branding/items/cave_spider_leg_skewer.png" alt="" width="32" height="32"> **Cave Spider Leg Skewer** | 5½ | 14.3 | – | 2× Cooked Cave Spider Leg + Stick |
 | <img src="branding/items/marshmallow_on_a_stick.png" alt="" width="32" height="32"> **Marshmallow on a Stick** | 1½ | 3.6 | – | Marshmallow + Stick |
@@ -151,7 +152,7 @@ Caramel, jelly, ice cream, pies and other treats.
 </details>
 
 <details>
-<summary><b>🍳 Snacks & mains</b> (27 items)</summary>
+<summary><b>🍳 Snacks & mains</b> (28 items)</summary>
 
 Breakfast, roasts and everything that comes out of the furnace.
 
@@ -179,6 +180,7 @@ Breakfast, roasts and everything that comes out of the furnace.
 | <img src="branding/items/jerky.png" alt="" width="32" height="32"> **Jerky** | 2½ | 5.0 | – | Dry Rotten Flesh (Smoker, Campfire) |
 | <img src="branding/items/cooked_mushroom.png" alt="" width="32" height="32"> **Cooked Mushroom** | 1 | 2.0 | – | Cook Brown Mushroom (Furnace, Smoker, Campfire) |
 | <img src="branding/items/roasted_beetroot.png" alt="" width="32" height="32"> **Roasted Beetroot** | 1½ | 3.6 | – | Cook Beetroot (Furnace, Smoker, Campfire) |
+| <img src="branding/items/baked_apple.png" alt="" width="32" height="32"> **Baked Apple** | 3 | 4.8 | – | Cook any apple, red or green (Furnace, Smoker, Campfire) |
 | <img src="branding/items/roasted_pumpkin_seeds.png" alt="" width="32" height="32"> **Roasted Pumpkin Seeds** | 1 | 2.0 | – | Cook Pumpkin Seeds (Furnace, Smoker, Campfire) |
 | <img src="branding/items/green_apple.png" alt="" width="32" height="32"> **Green Apple** | 2 | 2.4 | – | Rare drop from birch leaves (more with Fortune), village house chests, farmers |
 | <img src="branding/items/pumpkin_slice.png" alt="" width="32" height="32"> **Pumpkin Slice** | 1 | 2.0 | – | Pumpkin + Shears → 9 (the shears lose 1 durability) |
@@ -268,7 +270,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 
 **Full breakfast.** Cut a raw porkchop with shears for 2 rashers of bacon and cook them, then craft a cooked rasher with a fried egg and toast.
 
-**Hot cocoa and mulled cider.** Craft a milk bottle with cocoa beans and warm the chocolate milk in a furnace, smoker or campfire. Warm apple cider the same way for mulled cider. Both thaw you if powder snow has frozen you.
+**Hot cocoa and mulled cider.** Craft a milk bottle with cocoa beans and warm the chocolate milk in a furnace, smoker or campfire. Warm apple cider the same way for mulled cider. Both thaw you if powder snow has frozen you, and so do the hot soups and stews: pumpkin, fish, spider and bat soup, fiery stew, fungi stew and fish stock.
 
 **Handy extras.**
 
@@ -292,7 +294,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes, and the 26.4 jar on the 26.4.1 hotfix. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
-**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, mulled cider, omelettes, mystery pies, pancakes or apple pies, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, horses, cats and pigs don't eat the mod's food, a glass bottle doesn't milk cows or goats, and a suspicious substance still crafts into slime balls.
+**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, mulled cider, omelettes, mystery pies, pancakes, apple pies, baked apples or fish skewers, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, horses, cats and pigs don't eat the mod's food, a glass bottle doesn't milk cows or goats, soups and stews don't thaw you, and a suspicious substance still crafts into slime balls.
 
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes, drops and advancements, so it's safe to add to an existing world.
 
@@ -305,13 +307,13 @@ For multiplayer, install it on the server and on every client. The mod only adds
 - **Milking:** the animals a glass bottle milks are in the `food_enhancements:gives_milk` entity tag, so a datapack or another mod can add its own. A bucket works on them as before, and baby animals give no milk.
 - **Common tags:** the food is in the `c:` tags other mods read, such as `c:foods/raw_meat`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/golden` and `c:drinks/milk` (`c:foods` and the `forge:` food tags on 1.20.1).
 - **Ingredients from other mods:** recipes take eggs, milk bottles, pumpkin slices and cooked fish fillets from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices`, `cooked_fish_fillets` and `shears` item tags.
-- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg and fungi stew come from the cooking pot only (its nether salad is crafted from the same fungi), so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, its cooked cod and salmon slices go into fish soup, and its fried egg and cooked bacon into a full breakfast. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
+- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg and fungi stew come from the cooking pot only (its nether salad is crafted from the same fungi), so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, its cooked cod and salmon slices go into fish soup and on fish skewers, and its fried egg and cooked bacon into a full breakfast. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
 - **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
 - **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
-- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot, cake slices, pancakes, milk and honey bread, and apple, sweet berry and glow berry pies.
+- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot, baked apples, cake slices, pancakes, milk and honey bread, and apple, sweet berry and glow berry pies.
 - **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly and ice cream colour and both caramel apples are listed on their own, and their recipes show up for each of them. JEI, REI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it, and for the bowl of water and the milk bottle. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
 - **Diet:** the mob drops and jerky are in `diet:proteins`, fungi stew in `diet:vegetables` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
-- **Tough As Nails:** the 15 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water. Ice cream cools you down, and hot cocoa, mulled cider and fiery stew warm you up, through its `toughasnails:cooling_consumed_items` and `heating_consumed_items` item tags.
+- **Tough As Nails:** the 15 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water. Ice cream cools you down, and hot cocoa, mulled cider and the hot soups and stews warm you up, through its `toughasnails:cooling_consumed_items` and `heating_consumed_items` item tags.
 - **Datapacks:** every recipe, loot table and tag can be overridden with a datapack.
 
 Found a mod that doesn't get along? Please [open an issue](https://github.com/ISenseHostility/Food-Enhancements/issues).
