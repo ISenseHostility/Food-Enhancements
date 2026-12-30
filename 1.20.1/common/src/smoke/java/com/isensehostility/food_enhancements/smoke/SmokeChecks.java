@@ -35,6 +35,7 @@ import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -120,6 +121,9 @@ public final class SmokeChecks {
         crafts("1 apple_pie", item("apple"), item("egg"), item("sugar"));
         crafts("1 apple_pie", food("green_apple"), item("egg"), item("sugar"));
 
+        crafts("1 fish_skewer", ItemStack.EMPTY, ItemStack.EMPTY, food("cooked_fish_fillet"), ItemStack.EMPTY,
+                food("cooked_fish_fillet"), ItemStack.EMPTY, item("stick"));
+
         // Jelly, ice cream and caramel apples take their colour from the ingredients, whatever order they are
         // in. The script's data pack adds beetroot to the red flavours and potatoes to the green apples.
         crafts("1 ice_cream{ice_cream_type:3}, leaves glass_bottle", food("milk_bottle"), item("snowball"), item("sugar"), food("golden_berries"));
@@ -147,7 +151,9 @@ public final class SmokeChecks {
 
         List<String> names = new ArrayList<>();
         for (ItemStack ingredient : ingredients) {
-            names.add(describe(ingredient, false));
+            if (!ingredient.isEmpty()) {
+                names.add(describe(ingredient, false));
+            }
         }
         String description = String.join(" + ", names) + " crafts into " + expected;
         check(actual.equals(expected), actual.equals(expected) ? description : description + ", but it was " + actual);
@@ -201,6 +207,8 @@ public final class SmokeChecks {
         tagged(food("mulled_cider"), "toughasnails:heating_consumed_items");
         tagged(food("hot_cocoa"), "toughasnails:heating_consumed_items");
         tagged(food("fiery_stew"), "toughasnails:heating_consumed_items");
+        tagged(food("pumpkin_soup"), "toughasnails:heating_consumed_items");
+        tagged(food("fish_stock"), "toughasnails:heating_consumed_items");
         tagged(food("ice_cream"), "toughasnails:cooling_consumed_items");
         tagged(food("cooked_bacon"), "forge:cooked_bacon");
         tagged(food("mulled_cider"), "c:foods");
@@ -208,6 +216,8 @@ public final class SmokeChecks {
         tagged(food("smore"), "c:foods");
         tagged(food("pancakes"), "c:foods");
         tagged(food("apple_pie"), "c:foods");
+        tagged(food("baked_apple"), "c:foods");
+        tagged(food("fish_skewer"), "c:foods");
     }
 
     private void tagged(ItemStack stack, String tag) {
@@ -290,6 +300,19 @@ public final class SmokeChecks {
         check(player.getActiveEffects().size() == 1 && speed != null && speed.getDuration() == 400 && speed.getAmplifier() == 0,
                 "mulled cider gives speed for 400 ticks");
         check(left.is(Items.GLASS_BOTTLE), "mulled cider leaves a glass bottle");
+
+        for (String soup : List.of("pumpkin_soup", "fish_soup", "spider_soup", "bat_soup", "fiery_stew", "fungi_stew", "fish_stock")) {
+            player.setTicksFrozen(player.getTicksRequiredToFreeze());
+            left = food(soup).finishUsingItem(level, player);
+            check(player.getTicksFrozen() == 0, soup + " thaws whoever eats it");
+            check(left.is(Items.BOWL), soup + " leaves a bowl");
+        }
+        check(food("pumpkin_soup").getUseAnimation() == UseAnim.EAT && food("hot_cocoa").getUseAnimation() == UseAnim.DRINK,
+                "soup is eaten and hot cocoa is drunk");
+        player.setTicksFrozen(player.getTicksRequiredToFreeze());
+        food("apple_cider").finishUsingItem(level, player);
+        check(player.getTicksFrozen() > 0, "apple cider doesn't thaw whoever drinks it");
+        player.setTicksFrozen(0);
 
         Set<MobEffectCategory> kinds = EnumSet.noneOf(MobEffectCategory.class);
         boolean always = true;

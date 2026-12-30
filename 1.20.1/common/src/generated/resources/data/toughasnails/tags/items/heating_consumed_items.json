@@ -3,6 +3,12 @@
   "values": [
     "food_enhancements:hot_cocoa",
     "food_enhancements:mulled_cider",
-    "food_enhancements:fiery_stew"
+    "food_enhancements:pumpkin_soup",
+    "food_enhancements:fish_soup",
+    "food_enhancements:spider_soup",
+    "food_enhancements:bat_soup",
+    "food_enhancements:fiery_stew",
+    "food_enhancements:fungi_stew",
+    "food_enhancements:fish_stock"
   ]
 }

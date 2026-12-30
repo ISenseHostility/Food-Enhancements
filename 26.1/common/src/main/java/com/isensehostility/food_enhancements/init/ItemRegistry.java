@@ -2,7 +2,7 @@ package com.isensehostility.food_enhancements.init;
 
 import com.isensehostility.food_enhancements.item.FlavouredFoodItem;
 import com.isensehostility.food_enhancements.item.FoodVariants;
-import com.isensehostility.food_enhancements.item.HotDrinkItem;
+import com.isensehostility.food_enhancements.item.HotFoodItem;
 import com.isensehostility.food_enhancements.item.MysteryPieItem;
 import net.blay09.mods.balm.world.item.BalmItemRegistrar;
 import net.minecraft.core.Holder;
@@ -50,6 +50,7 @@ public class ItemRegistry {
     public static Holder<Item> COOKIE_CRUMBS;
     public static Holder<Item> COOKED_MUSHROOM;
     public static Holder<Item> ROASTED_BEETROOT;
+    public static Holder<Item> BAKED_APPLE;
     public static Holder<Item> SQUID_TENTACLE;
     public static Holder<Item> COOKED_SQUID_TENTACLE;
     public static Holder<Item> GLOW_SQUID_TENTACLE;
@@ -133,6 +134,7 @@ public class ItemRegistry {
     public static Holder<Item> SEASONED_PORK_SKEWER;
     public static Holder<Item> SQUID_TENTACLE_SKEWER;
     public static Holder<Item> GLOW_SQUID_TENTACLE_SKEWER;
+    public static Holder<Item> FISH_SKEWER;
     public static Holder<Item> SPIDER_LEG_SKEWER;
     public static Holder<Item> CAVE_SPIDER_LEG_SKEWER;
 
@@ -181,6 +183,7 @@ public class ItemRegistry {
         COOKIE_CRUMBS = food("cookie_crumbs", food(1, 0.1F));
         COOKED_MUSHROOM = food("cooked_mushroom", food(2, 0.5F));
         ROASTED_BEETROOT = food("roasted_beetroot", food(3, 0.6F));
+        BAKED_APPLE = food("baked_apple", food(6, 0.4F));
         SQUID_TENTACLE = food("squid_tentacle", food(3, 0.83F)
                 .effect(MobEffects.BLINDNESS, 100, 1, 1.0F));
         COOKED_SQUID_TENTACLE = food("cooked_squid_tentacle", food(6, 0.66F));
@@ -243,21 +246,21 @@ public class ItemRegistry {
                 .effect(MobEffects.ABSORPTION, 2400, 0, 1.0F)
                 .effect(MobEffects.REGENERATION, 400, 1, 1.0F)
                 .effect(MobEffects.RESISTANCE, 400, 1, 1.0F));
-        PUMPKIN_SOUP = bowl("pumpkin_soup", food(5, 0.5F));
+        PUMPKIN_SOUP = hotBowl("pumpkin_soup", food(5, 0.5F));
         CARROT_SALAD = bowl("carrot_salad", food(9, 0.66F));
         MASHED_POTATOES = bowl("mashed_potatoes", food(10, 0.75F));
-        SPIDER_SOUP = bowl("spider_soup", food(11, 0.9F)
+        SPIDER_SOUP = hotBowl("spider_soup", food(11, 0.9F)
                 .effect(MobEffects.HUNGER, 300, 0, 1.0F)
                 .effect(MobEffects.WEAKNESS, 200, 0, 0.2F));
-        FISH_SOUP = bowl("fish_soup", food(9, 0.8F));
-        FISH_STOCK = bowl("fish_stock", food(2, 1.0F));
-        BAT_SOUP = bowl("bat_soup", food(8, 0.6F)
+        FISH_SOUP = hotBowl("fish_soup", food(9, 0.8F));
+        FISH_STOCK = hotBowl("fish_stock", food(2, 1.0F));
+        BAT_SOUP = hotBowl("bat_soup", food(8, 0.6F)
                 .effect(MobEffects.NAUSEA, 200, 0, 0.3F)
                 .effect(MobEffects.POISON, 200, 0, 0.1F));
-        FIERY_STEW = bowl("fiery_stew", food(6, 1.2F)
+        FIERY_STEW = hotBowl("fiery_stew", food(6, 1.2F)
                 .effect(MobEffects.FIRE_RESISTANCE, 1200, 0, 0.7F));
         // Made like mushroom stew, from the Nether's fungi, and just as filling.
-        FUNGI_STEW = bowl("fungi_stew", food(6, 0.6F));
+        FUNGI_STEW = hotBowl("fungi_stew", food(6, 0.6F));
         GOLDEN_CARROT_SALAD = bowl("golden_carrot_salad", food(9, 0.66F)
                 .effect(MobEffects.NIGHT_VISION, 2400, 0, 1.0F));
         BEETROOT_SALAD = bowl("beetroot_salad", food(7, 0.66F));
@@ -284,10 +287,10 @@ public class ItemRegistry {
         CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
                 .effect(MobEffects.REGENERATION, 100, 0, 1.0F)
                 .effect(MobEffects.HEALTH_BOOST, 400, 0, 1.0F));
-        HOT_COCOA = register("hot_cocoa", HotDrinkItem::new, properties -> drink(properties, food(4, 0.5F)
+        HOT_COCOA = register("hot_cocoa", HotFoodItem::new, properties -> drink(properties, food(4, 0.5F)
                 .effect(MobEffects.REGENERATION, 200, 0, 1.0F)
                 .effect(MobEffects.HEALTH_BOOST, 600, 0, 1.0F)));
-        MULLED_CIDER = register("mulled_cider", HotDrinkItem::new, properties -> drink(properties, food(4, 0.5F)
+        MULLED_CIDER = register("mulled_cider", HotFoodItem::new, properties -> drink(properties, food(4, 0.5F)
                 .effect(MobEffects.SPEED, 400, 0, 1.0F)));
         PUMPKIN_JUICE = drink("pumpkin_juice", food(3, 0.33F));
         GOLDEN_BERRY_WINE = drink("golden_berry_wine", food(3, 0.33F)
@@ -316,6 +319,7 @@ public class ItemRegistry {
         SQUID_TENTACLE_SKEWER = stick("squid_tentacle_skewer", food(13, 0.7F));
         GLOW_SQUID_TENTACLE_SKEWER = stick("glow_squid_tentacle_skewer", food(13, 0.7F)
                 .effect(MobEffects.NIGHT_VISION, 1200, 0, 1.0F));
+        FISH_SKEWER = stick("fish_skewer", food(13, 0.65F));
         SPIDER_LEG_SKEWER = stick("spider_leg_skewer", food(11, 0.65F));
         CAVE_SPIDER_LEG_SKEWER = stick("cave_spider_leg_skewer", food(11, 0.65F));
 
@@ -355,9 +359,18 @@ public class ItemRegistry {
      * keep the bowl in their result, so giving one back in the grid would duplicate bowls.
      */
     private static Holder<Item> bowl(String name, Food food) {
-        return register(name, properties -> food.apply(properties, Consumables.defaultFood())
+        return register(name, properties -> bowl(properties, food));
+    }
+
+    /** A soup or stew, which thaws whoever eats it. */
+    private static Holder<Item> hotBowl(String name, Food food) {
+        return register(name, HotFoodItem::new, properties -> bowl(properties, food));
+    }
+
+    private static Item.Properties bowl(Item.Properties properties, Food food) {
+        return food.apply(properties, Consumables.defaultFood())
                 .stacksTo(16)
-                .usingConvertsTo(Items.BOWL));
+                .usingConvertsTo(Items.BOWL);
     }
 
     private static Holder<Item> drink(String name, Food food) {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "tag": "food_enhancements:apples"
+  },
+  "result": {
+    "id": "food_enhancements:baked_apple"
+  },
+  "experience": 0.35,
+  "cookingtime": 600
+}

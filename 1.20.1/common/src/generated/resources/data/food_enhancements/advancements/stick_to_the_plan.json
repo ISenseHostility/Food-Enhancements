@@ -113,6 +113,16 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "fish_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:fish_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "spider_leg_skewer": {
       "conditions": {
         "item": {
@@ -164,6 +174,9 @@
     ],
     [
       "glow_squid_tentacle_skewer"
+    ],
+    [
+      "fish_skewer"
     ],
     [
       "spider_leg_skewer"

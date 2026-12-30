@@ -33,6 +33,9 @@
     "food_enhancements:roasted_beetroot": {
       "chance": 0.65
     },
+    "food_enhancements:baked_apple": {
+      "chance": 0.65
+    },
     "food_enhancements:milk_and_honey_bread": {
       "chance": 0.85
     },

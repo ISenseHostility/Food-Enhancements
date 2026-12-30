@@ -17,7 +17,7 @@
 #     fried egg when it's installed;
 #   - a smoker dries rotten flesh into jerky while a furnace doesn't, and a furnace roasts beetroot
 #     and cooks bacon, and a smoker warms chocolate milk into hot cocoa and a furnace apple cider into
-#     mulled cider;
+#     mulled cider, and red and green apples bake;
 #   - shears cut a pumpkin into slices and lose one point of durability, or break on their last
 #     one, while unbreakable ones stay as they are, and a pumpkin on its own still crafts into
 #     vanilla's pumpkin seeds (1.21.1 and newer,
@@ -25,12 +25,13 @@
 #   - a cake crafts into 7 slices and suspicious substance no longer crafts into slime balls (1.21.1
 #     and newer);
 #   - a bowl of water hands the glass bottle back and isn't food, shears cut a porkchop into 2
-#     rashers, and sushi rolls, full breakfasts, s'mores, omelettes, mystery pies, pancakes and
-#     apple pies craft (1.21.1 and newer);
+#     rashers, and sushi rolls, full breakfasts, s'mores, omelettes, mystery pies, pancakes,
+#     apple pies and fish skewers craft (1.21.1 and newer);
 #   - jelly, ice cream and caramel apples take their colour from the item tags, including from
 #     ingredients a data pack adds to them (1.21.1 and newer);
 #   - ice cream and jelly give the effect of their flavour (1.21.1 and newer: a fox that holds food
-#     eats it after 30 seconds), and so does mulled cider;
+#     eats it after 30 seconds), and so does mulled cider, and hot soups, stews and drinks thaw a
+#     frozen fox while a cold drink doesn't;
 #   - the mod's items are in the tags other mods read and in the ones that say what animals eat (1.21.1
 #     and newer, which have `execute if items`).
 #
@@ -104,7 +105,10 @@ finish="$pack/data/fe_smoke/$functions/finish.mcfunction"
 flavour_effects=(regeneration jump_boost haste speed slow_falling cure health_boost fire_resistance)
 
 # Food a hopper feeds into a composter of its own, besides toast
-composted=(apple_pie sweet_berry_pie glow_berry_pie milk_and_honey_bread)
+composted=(apple_pie sweet_berry_pie glow_berry_pie milk_and_honey_bread baked_apple)
+
+# What thaws whoever has it, and at the end a drink that doesn't
+thawing=(pumpkin_soup fish_soup spider_soup bat_soup fiery_stew fungi_stew fish_stock hot_cocoa mulled_cider apple_cider)
 
 negate() { # turns "if ..." into "unless ..." and back
   case "$1" in if\ *) echo "unless ${1#if }" ;; unless\ *) echo "if ${1#unless }" ;; esac
@@ -191,6 +195,14 @@ check_line() { # <condition> <description>
     echo "item replace block $fx -50 4 container.1 with minecraft:coal"
   done
 
+  # Any apple bakes, in a furnace, a smoker or (too slow to check here) over a campfire
+  for cook in "8:furnace:minecraft:apple" "10:smoker:food_enhancements:green_apple"; do
+    IFS=: read -r fx block input_ns input <<< "$cook"
+    echo "setblock $fx -50 2 minecraft:$block"
+    echo "item replace block $fx -50 2 container.0 with $input_ns:$input"
+    echo "item replace block $fx -50 2 container.1 with minecraft:coal"
+  done
+
   # A hopper feeds toast (composts 85% of the time) into a composter
   echo "setblock 0 -51 8 minecraft:composter"
   echo "setblock 0 -50 8 minecraft:hopper[facing=down]"
@@ -232,6 +244,7 @@ check_line() { # <condition> <description>
              "20 -50 food_enhancements:golden_berries minecraft:snowball minecraft:sugar food_enhancements:milk_bottle" \
              "24 -50 minecraft:sugar food_enhancements:gelatin food_enhancements:gelatin minecraft:beetroot" \
              "28 -50 minecraft:potato food_enhancements:caramel" \
+             "0 -40 minecraft:air minecraft:air food_enhancements:cooked_fish_fillet minecraft:air food_enhancements:cooked_fish_fillet minecraft:air minecraft:stick" \
              "0 -50 food_enhancements:marshmallow minecraft:snowball minecraft:sugar food_enhancements:milk_bottle"; do
       read -r cx cy ingredients <<< "$c"
       echo "setblock $cx $((cy - 1)) 10 minecraft:chest"
@@ -265,6 +278,17 @@ check_line() { # <condition> <description>
     echo "effect give @e[tag=fe_smoke_fox_6] minecraft:nausea 600"
     echo "effect give @e[tag=fe_smoke_fox_6] minecraft:hunger 600"
 
+    # Foxes frozen for longer than the test takes, each in a glass box with something to thaw it. They
+    # can't be hurt, as being frozen hurts.
+    fox=0
+    for item in "${thawing[@]}"; do
+      fx=$((fox % 4 * 3 + 2)) fz=$((fox / 4 * 4 + 2))
+      fox=$((fox + 1))
+      echo "fill $((fx - 1)) -11 $((fz - 1)) $((fx + 1)) -8 $((fz + 1)) minecraft:glass hollow"
+      echo "summon minecraft:fox $fx -10 $fz {Silent:1b,Invulnerable:1b,PersistenceRequired:1b,TicksFrozen:100000,Tags:[\"fe_smoke_frozen_$item\"]}"
+      echo "item replace entity @e[tag=fe_smoke_frozen_$item] weapon.mainhand with food_enhancements:$item"
+    done
+
     # Tags other mods read, and the ones that say what animals eat. A chest holds 27 of the items.
     animal_tests=("food_enhancements:pancakes #c:foods" \
                   "food_enhancements:green_apple #minecraft:horse_food" \
@@ -297,6 +321,10 @@ check_line() { # <condition> <description>
                 "food_enhancements:mulled_cider #toughasnails:heating_consumed_items" \
                 "food_enhancements:hot_cocoa #toughasnails:heating_consumed_items" \
                 "food_enhancements:fiery_stew #toughasnails:heating_consumed_items" \
+                "food_enhancements:pumpkin_soup #toughasnails:heating_consumed_items" \
+                "food_enhancements:fish_stock #toughasnails:heating_consumed_items" \
+                "food_enhancements:baked_apple #c:foods" \
+                "food_enhancements:fish_skewer #c:foods" \
                 "food_enhancements:ice_cream #toughasnails:cooling_consumed_items" \
                 "!food_enhancements:apple_cider #toughasnails:heating_consumed_items" \
                 "food_enhancements:mulled_cider #c:drinks/juice" \
@@ -353,6 +381,8 @@ check_line() { # <condition> <description>
   check_line "if data block 14 -50 4 Items[{id:\"food_enhancements:cooked_bacon\"}]" "a furnace cooks bacon"
   check_line "if data block 16 -50 4 Items[{id:\"food_enhancements:hot_cocoa\"}]" "a smoker warms chocolate milk into hot cocoa"
   check_line "if data block 2 -50 4 Items[{id:\"food_enhancements:mulled_cider\"}]" "a furnace warms apple cider into mulled cider"
+  check_line "if data block 8 -50 2 Items[{id:\"food_enhancements:baked_apple\"}]" "a furnace bakes an apple"
+  check_line "if data block 10 -50 2 Items[{id:\"food_enhancements:baked_apple\"}]" "a smoker bakes a green apple"
   if $newer; then
     check_line "if data block 4 -51 8 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "shears cut a pumpkin into 9 slices"
     check_line "if data block 4 -51 8 Items[{id:\"minecraft:shears\",components:{\"minecraft:damage\":1}}]" "shears lose one point of durability"
@@ -383,6 +413,10 @@ check_line() { # <condition> <description>
     check_line "if data block 20 -41 10 Items[{id:\"food_enhancements:pumpkin_slice\",count:9}]" "unbreakable shears cut a pumpkin"
     check_line "if data block 20 -41 10 Items[{id:\"minecraft:shears\"}]" "unbreakable shears aren't used up"
     check_line "if data block 24 -41 10 Items[{id:\"food_enhancements:apple_pie\"}]" "an apple, an egg and sugar craft into an apple pie"
+    check_line "if data block 0 -41 10 Items[{id:\"food_enhancements:fish_skewer\"}]" "2 cooked fish fillets and a stick craft into a fish skewer"
+    for item in "${thawing[@]}"; do
+      check_line "if data entity @e[tag=fe_smoke_frozen_$item,limit=1] TicksFrozen" "a fox is frozen before it has $item"
+    done
     check_line "if data block 28 -41 10 Items[{id:\"food_enhancements:apple_pie\"}]" "a green apple makes an apple pie too"
   fi
 } > "$check"
@@ -401,6 +435,14 @@ check_line() { # <condition> <description>
     done
     check_line "if entity @e[type=minecraft:fox,tag=fe_smoke_fox_jelly,nbt={active_effects:[{id:\"minecraft:slow_falling\"}]}]" "purple jelly gives slow_falling"
     check_line "if entity @e[type=minecraft:fox,tag=fe_smoke_fox_cider,nbt={active_effects:[{id:\"minecraft:speed\"}]}]" "mulled cider gives speed"
+    for item in "${thawing[@]}"; do
+      check_line "unless items entity @e[tag=fe_smoke_frozen_$item] weapon.mainhand food_enhancements:$item" "a fox finishes $item"
+      if [ "$item" = apple_cider ]; then
+        check_line "if data entity @e[tag=fe_smoke_frozen_$item,limit=1] TicksFrozen" "$item doesn't thaw a fox"
+      else
+        check_line "unless data entity @e[tag=fe_smoke_frozen_$item,limit=1] TicksFrozen" "$item thaws a fox"
+      fi
+    done
   fi
   echo "say SMOKE DONE"
   echo "stop"

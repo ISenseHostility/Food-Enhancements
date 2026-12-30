@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cooked_fish_fillets": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#food_enhancements:cooked_fish_fillets"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "food_enhancements:fish_skewer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cooked_fish_fillets"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "food_enhancements:fish_skewer"
+    ]
+  }
+}

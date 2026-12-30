@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "#food_enhancements:apples",
+  "result": {
+    "id": "food_enhancements:baked_apple"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

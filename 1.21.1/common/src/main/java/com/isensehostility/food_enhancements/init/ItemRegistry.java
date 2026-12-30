@@ -4,7 +4,7 @@ import com.isensehostility.food_enhancements.item.ChorusFoodItem;
 import com.isensehostility.food_enhancements.item.ContainerFoodItem;
 import com.isensehostility.food_enhancements.item.FlavouredFoodItem;
 import com.isensehostility.food_enhancements.item.FoodVariants;
-import com.isensehostility.food_enhancements.item.HotDrinkItem;
+import com.isensehostility.food_enhancements.item.HotFoodItem;
 import com.isensehostility.food_enhancements.item.MilkBottleItem;
 import com.isensehostility.food_enhancements.item.MysteryPieItem;
 import net.blay09.mods.balm.api.DeferredObject;
@@ -46,6 +46,7 @@ public class ItemRegistry {
     public static DeferredObject<Item> COOKIE_CRUMBS;
     public static DeferredObject<Item> COOKED_MUSHROOM;
     public static DeferredObject<Item> ROASTED_BEETROOT;
+    public static DeferredObject<Item> BAKED_APPLE;
     public static DeferredObject<Item> SQUID_TENTACLE;
     public static DeferredObject<Item> COOKED_SQUID_TENTACLE;
     public static DeferredObject<Item> GLOW_SQUID_TENTACLE;
@@ -129,6 +130,7 @@ public class ItemRegistry {
     public static DeferredObject<Item> SEASONED_PORK_SKEWER;
     public static DeferredObject<Item> SQUID_TENTACLE_SKEWER;
     public static DeferredObject<Item> GLOW_SQUID_TENTACLE_SKEWER;
+    public static DeferredObject<Item> FISH_SKEWER;
     public static DeferredObject<Item> SPIDER_LEG_SKEWER;
     public static DeferredObject<Item> CAVE_SPIDER_LEG_SKEWER;
 
@@ -171,6 +173,7 @@ public class ItemRegistry {
         COOKIE_CRUMBS = food("cookie_crumbs", food(1, 0.1F));
         COOKED_MUSHROOM = food("cooked_mushroom", food(2, 0.5F));
         ROASTED_BEETROOT = food("roasted_beetroot", food(3, 0.6F));
+        BAKED_APPLE = food("baked_apple", food(6, 0.4F));
         SQUID_TENTACLE = food("squid_tentacle", food(3, 0.83F)
                 .effect(effect(MobEffects.BLINDNESS, 100, 1), 1.0F));
         COOKED_SQUID_TENTACLE = food("cooked_squid_tentacle", food(6, 0.66F));
@@ -230,21 +233,21 @@ public class ItemRegistry {
                 .effect(effect(MobEffects.ABSORPTION, 2400, 0), 1.0F)
                 .effect(effect(MobEffects.REGENERATION, 400, 1), 1.0F)
                 .effect(effect(MobEffects.DAMAGE_RESISTANCE, 400, 1), 1.0F));
-        PUMPKIN_SOUP = bowl("pumpkin_soup", food(5, 0.5F));
+        PUMPKIN_SOUP = hotBowl("pumpkin_soup", food(5, 0.5F));
         CARROT_SALAD = bowl("carrot_salad", food(9, 0.66F));
         MASHED_POTATOES = bowl("mashed_potatoes", food(10, 0.75F));
-        SPIDER_SOUP = bowl("spider_soup", food(11, 0.9F)
+        SPIDER_SOUP = hotBowl("spider_soup", food(11, 0.9F)
                 .effect(effect(MobEffects.HUNGER, 300, 0), 1.0F)
                 .effect(effect(MobEffects.WEAKNESS, 200, 0), 0.2F));
-        FISH_SOUP = bowl("fish_soup", food(9, 0.8F));
-        FISH_STOCK = bowl("fish_stock", food(2, 1.0F));
-        BAT_SOUP = bowl("bat_soup", food(8, 0.6F)
+        FISH_SOUP = hotBowl("fish_soup", food(9, 0.8F));
+        FISH_STOCK = hotBowl("fish_stock", food(2, 1.0F));
+        BAT_SOUP = hotBowl("bat_soup", food(8, 0.6F)
                 .effect(effect(MobEffects.CONFUSION, 200, 0), 0.3F)
                 .effect(effect(MobEffects.POISON, 200, 0), 0.1F));
-        FIERY_STEW = bowl("fiery_stew", food(6, 1.2F)
+        FIERY_STEW = hotBowl("fiery_stew", food(6, 1.2F)
                 .effect(effect(MobEffects.FIRE_RESISTANCE, 1200, 0), 0.7F));
         // Made like mushroom stew, from the Nether's fungi, and just as filling.
-        FUNGI_STEW = bowl("fungi_stew", food(6, 0.6F));
+        FUNGI_STEW = hotBowl("fungi_stew", food(6, 0.6F));
         GOLDEN_CARROT_SALAD = bowl("golden_carrot_salad", food(9, 0.66F)
                 .effect(effect(MobEffects.NIGHT_VISION, 2400, 0), 1.0F));
         BEETROOT_SALAD = bowl("beetroot_salad", food(7, 0.66F));
@@ -272,11 +275,11 @@ public class ItemRegistry {
         CHOCOLATE_MILK_BOTTLE = drink("chocolate_milk_bottle", food(3, 0.5F)
                 .effect(effect(MobEffects.REGENERATION, 100, 0), 1.0F)
                 .effect(effect(MobEffects.HEALTH_BOOST, 400, 0), 1.0F));
-        HOT_COCOA = register("hot_cocoa", () -> new HotDrinkItem(drinkProperties(food(4, 0.5F)
+        HOT_COCOA = register("hot_cocoa", () -> new HotFoodItem(drinkProperties(food(4, 0.5F)
                 .effect(effect(MobEffects.REGENERATION, 200, 0), 1.0F)
-                .effect(effect(MobEffects.HEALTH_BOOST, 600, 0), 1.0F)), Items.GLASS_BOTTLE));
-        MULLED_CIDER = register("mulled_cider", () -> new HotDrinkItem(drinkProperties(food(4, 0.5F)
-                .effect(effect(MobEffects.MOVEMENT_SPEED, 400, 0), 1.0F)), Items.GLASS_BOTTLE));
+                .effect(effect(MobEffects.HEALTH_BOOST, 600, 0), 1.0F)), Items.GLASS_BOTTLE, true));
+        MULLED_CIDER = register("mulled_cider", () -> new HotFoodItem(drinkProperties(food(4, 0.5F)
+                .effect(effect(MobEffects.MOVEMENT_SPEED, 400, 0), 1.0F)), Items.GLASS_BOTTLE, true));
         PUMPKIN_JUICE = drink("pumpkin_juice", food(3, 0.33F));
         GOLDEN_BERRY_WINE = drink("golden_berry_wine", food(3, 0.33F)
                 .effect(effect(MobEffects.CONFUSION, 200, 1), 1.0F)
@@ -305,6 +308,7 @@ public class ItemRegistry {
         SQUID_TENTACLE_SKEWER = stick("squid_tentacle_skewer", food(13, 0.7F));
         GLOW_SQUID_TENTACLE_SKEWER = stick("glow_squid_tentacle_skewer", food(13, 0.7F)
                 .effect(effect(MobEffects.NIGHT_VISION, 1200, 0), 1.0F));
+        FISH_SKEWER = stick("fish_skewer", food(13, 0.65F));
         SPIDER_LEG_SKEWER = stick("spider_leg_skewer", food(11, 0.65F));
         CAVE_SPIDER_LEG_SKEWER = stick("cave_spider_leg_skewer", food(11, 0.65F));
 
@@ -338,6 +342,11 @@ public class ItemRegistry {
      */
     private static DeferredObject<Item> bowl(String name, FoodProperties.Builder food) {
         return register(name, () -> new ContainerFoodItem(new Item.Properties().food(food.build()).stacksTo(16), Items.BOWL, false));
+    }
+
+    /** A soup or stew, which thaws whoever eats it. */
+    private static DeferredObject<Item> hotBowl(String name, FoodProperties.Builder food) {
+        return register(name, () -> new HotFoodItem(new Item.Properties().food(food.build()).stacksTo(16), Items.BOWL, false));
     }
 
     private static DeferredObject<Item> drink(String name, FoodProperties.Builder food) {

@@ -5,11 +5,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-/** A hot drink, which thaws whoever drinks it after they've been in powder snow. */
-public class HotDrinkItem extends ContainerFoodItem {
+/** Hot soups, stews and drinks, which thaw whoever has one after they've been in powder snow. */
+public class HotFoodItem extends ContainerFoodItem {
 
-    public HotDrinkItem(Properties properties, Item container) {
-        super(properties, container, true);
+    public HotFoodItem(Properties properties, Item container, boolean drink) {
+        super(properties, container, drink);
     }
 
     @Override

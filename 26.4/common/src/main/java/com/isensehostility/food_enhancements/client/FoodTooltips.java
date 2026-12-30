@@ -2,7 +2,7 @@ package com.isensehostility.food_enhancements.client;
 
 import com.isensehostility.food_enhancements.FoodEnhancements;
 import com.isensehostility.food_enhancements.item.FlavouredFoodItem;
-import com.isensehostility.food_enhancements.item.HotDrinkItem;
+import com.isensehostility.food_enhancements.item.HotFoodItem;
 import com.isensehostility.food_enhancements.item.MysteryPieItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
@@ -65,7 +65,7 @@ public final class FoodTooltips {
         if (item instanceof MysteryPieItem) {
             lines.add(Component.translatable("tooltip.food_enhancements.random_effect").withStyle(ChatFormatting.DARK_PURPLE));
         }
-        if (item instanceof HotDrinkItem) {
+        if (item instanceof HotFoodItem) {
             lines.add(Component.translatable("tooltip.food_enhancements.thaws").withStyle(ChatFormatting.BLUE));
         }
         tooltip.addAll(1, lines);

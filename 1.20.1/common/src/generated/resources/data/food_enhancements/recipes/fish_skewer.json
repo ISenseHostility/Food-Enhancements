@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  y",
+    " y ",
+    "x  "
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:stick"
+    },
+    "y": {
+      "tag": "food_enhancements:cooked_fish_fillets"
+    }
+  },
+  "result": {
+    "item": "food_enhancements:fish_skewer"
+  }
+}

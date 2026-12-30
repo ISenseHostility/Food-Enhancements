@@ -1001,6 +1001,26 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "baked_apple": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:baked_apple"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "fish_skewer": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:fish_skewer"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "ice_cream": {
       "conditions": {
         "item": {
@@ -1309,6 +1329,12 @@
     ],
     [
       "apple_pie"
+    ],
+    [
+      "baked_apple"
+    ],
+    [
+      "fish_skewer"
     ],
     [
       "ice_cream"
