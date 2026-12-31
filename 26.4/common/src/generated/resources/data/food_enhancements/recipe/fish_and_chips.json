@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:baked_potato",
+    "#food_enhancements:cooked_fish_fillets"
+  ],
+  "result": {
+    "id": "food_enhancements:fish_and_chips"
+  }
+}

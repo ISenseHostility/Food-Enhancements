@@ -991,6 +991,26 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "loaded_potato": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:loaded_potato"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
+    "fish_and_chips": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:fish_and_chips"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "apple_pie": {
       "conditions": {
         "item": {
@@ -1326,6 +1346,12 @@
     ],
     [
       "pancakes"
+    ],
+    [
+      "loaded_potato"
+    ],
+    [
+      "fish_and_chips"
     ],
     [
       "apple_pie"

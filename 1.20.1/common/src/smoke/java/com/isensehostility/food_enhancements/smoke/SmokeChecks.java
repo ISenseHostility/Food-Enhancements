@@ -28,7 +28,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Cat;
+import net.minecraft.world.entity.animal.Parrot;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.animal.horse.Horse;
 import net.minecraft.world.inventory.TransientCraftingContainer;
@@ -121,6 +123,8 @@ public final class SmokeChecks {
         crafts("1 apple_pie", item("apple"), item("egg"), item("sugar"));
         crafts("1 apple_pie", food("green_apple"), item("egg"), item("sugar"));
 
+        crafts("1 loaded_potato", item("baked_potato"), food("cooked_bacon"));
+        crafts("1 fish_and_chips", food("cooked_fish_fillet"), item("baked_potato"));
         crafts("1 fish_skewer", ItemStack.EMPTY, ItemStack.EMPTY, food("cooked_fish_fillet"), ItemStack.EMPTY,
                 food("cooked_fish_fillet"), ItemStack.EMPTY, item("stick"));
 
@@ -218,6 +222,8 @@ public final class SmokeChecks {
         tagged(food("apple_pie"), "c:foods");
         tagged(food("baked_apple"), "c:foods");
         tagged(food("fish_skewer"), "c:foods");
+        tagged(food("loaded_potato"), "c:foods");
+        tagged(food("fish_and_chips"), "c:foods");
     }
 
     private void tagged(ItemStack stack, String tag) {
@@ -403,6 +409,26 @@ public final class SmokeChecks {
         }
         check(cat.isTame(), "fish fillets tame a cat");
         cat.discard();
+
+        for (EntityType<? extends Animal> type : List.of(EntityType.PIG, EntityType.RABBIT, EntityType.CHICKEN)) {
+            Animal animal = animal(type);
+            String name = BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+            String food = type == EntityType.CHICKEN ? "roasted_pumpkin_seeds" : "grated_carrot";
+            feeds(player, animal, food, true, "a " + name + " eats " + food);
+            check(animal.isInLove(), food + " breeds a " + name);
+            feeds(player, animal, food, false, "a " + name + " in love eats no more " + food);
+            animal.discard();
+        }
+
+        Parrot parrot = animal(EntityType.PARROT);
+        feeds(player, parrot, "grated_carrot", false, "a parrot doesn't eat grated carrot");
+        feeds(player, parrot, "roasted_pumpkin_seeds", true, "a parrot eats roasted pumpkin seeds");
+        for (int i = 0; i < 200 && !parrot.isTame(); i++) {
+            click(player, parrot, food("roasted_pumpkin_seeds"));
+        }
+        check(parrot.isTame(), "roasted pumpkin seeds tame a parrot");
+        feeds(player, parrot, "roasted_pumpkin_seeds", false, "a tame parrot eats no roasted pumpkin seeds");
+        parrot.discard();
     }
 
     // Milking animals

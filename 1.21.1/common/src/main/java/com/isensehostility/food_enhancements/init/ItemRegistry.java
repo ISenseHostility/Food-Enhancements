@@ -64,6 +64,8 @@ public class ItemRegistry {
     public static DeferredObject<Item> COOKED_BACON;
     public static DeferredObject<Item> MUSHROOM_OMELETTE;
     public static DeferredObject<Item> PANCAKES;
+    public static DeferredObject<Item> LOADED_POTATO;
+    public static DeferredObject<Item> FISH_AND_CHIPS;
     public static DeferredObject<Item> FULL_BREAKFAST;
     public static DeferredObject<Item> GRATED_GOLDEN_CARROT;
     public static DeferredObject<Item> GOLDEN_BERRY_PIE;
@@ -201,6 +203,8 @@ public class ItemRegistry {
         COOKED_BACON = food("cooked_bacon", food(4, 0.8F));
         MUSHROOM_OMELETTE = food("mushroom_omelette", food(10, 0.6F));
         PANCAKES = food("pancakes", food(8, 0.6F));
+        LOADED_POTATO = food("loaded_potato", food(10, 0.65F));
+        FISH_AND_CHIPS = food("fish_and_chips", food(12, 0.6F));
         FULL_BREAKFAST = food("full_breakfast", food(16, 0.625F), 16);
         GRATED_GOLDEN_CARROT = food("grated_golden_carrot", food(3, 0.5F)
                 .effect(effect(MobEffects.NIGHT_VISION, 400, 0), 1.0F));

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:baked_potato"
+    },
+    {
+      "tag": "food_enhancements:cooked_bacon"
+    }
+  ],
+  "result": {
+    "id": "food_enhancements:loaded_potato"
+  }
+}

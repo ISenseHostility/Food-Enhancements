@@ -76,6 +76,8 @@ public class ItemRegistry {
     public static Supplier<Item> COOKED_BACON;
     public static Supplier<Item> MUSHROOM_OMELETTE;
     public static Supplier<Item> PANCAKES;
+    public static Supplier<Item> LOADED_POTATO;
+    public static Supplier<Item> FISH_AND_CHIPS;
     public static Supplier<Item> FULL_BREAKFAST;
     public static Supplier<Item> GRATED_GOLDEN_CARROT;
     public static Supplier<Item> GOLDEN_BERRY_PIE;
@@ -221,6 +223,8 @@ public class ItemRegistry {
         COOKED_BACON = food("cooked_bacon", food(4, 0.8F));
         MUSHROOM_OMELETTE = food("mushroom_omelette", food(10, 0.6F));
         PANCAKES = food("pancakes", food(8, 0.6F));
+        LOADED_POTATO = food("loaded_potato", food(10, 0.65F));
+        FISH_AND_CHIPS = food("fish_and_chips", food(12, 0.6F));
         FULL_BREAKFAST = food("full_breakfast", food(16, 0.625F), 16);
         GRATED_GOLDEN_CARROT = food("grated_golden_carrot", food(3, 0.5F)
                 .effect(MobEffects.NIGHT_VISION, 400, 0, 1.0F));

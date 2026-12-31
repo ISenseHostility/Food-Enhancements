@@ -26,7 +26,7 @@
 #     and newer);
 #   - a bowl of water hands the glass bottle back and isn't food, shears cut a porkchop into 2
 #     rashers, and sushi rolls, full breakfasts, s'mores, omelettes, mystery pies, pancakes,
-#     apple pies and fish skewers craft (1.21.1 and newer);
+#     apple pies, fish skewers, loaded potatoes and fish and chips craft (1.21.1 and newer);
 #   - jelly, ice cream and caramel apples take their colour from the item tags, including from
 #     ingredients a data pack adds to them (1.21.1 and newer);
 #   - ice cream and jelly give the effect of their flavour (1.21.1 and newer: a fox that holds food
@@ -245,6 +245,8 @@ check_line() { # <condition> <description>
              "24 -50 minecraft:sugar food_enhancements:gelatin food_enhancements:gelatin minecraft:beetroot" \
              "28 -50 minecraft:potato food_enhancements:caramel" \
              "0 -40 minecraft:air minecraft:air food_enhancements:cooked_fish_fillet minecraft:air food_enhancements:cooked_fish_fillet minecraft:air minecraft:stick" \
+             "4 -45 minecraft:baked_potato food_enhancements:cooked_bacon" \
+             "8 -45 food_enhancements:cooked_fish_fillet minecraft:baked_potato" \
              "0 -50 food_enhancements:marshmallow minecraft:snowball minecraft:sugar food_enhancements:milk_bottle"; do
       read -r cx cy ingredients <<< "$c"
       echo "setblock $cx $((cy - 1)) 10 minecraft:chest"
@@ -294,7 +296,11 @@ check_line() { # <condition> <description>
                   "food_enhancements:green_apple #minecraft:horse_food" \
                   "food_enhancements:fish_fillet #minecraft:cat_food" \
                   "food_enhancements:fish_fillet #minecraft:ocelot_food" \
-                  "food_enhancements:roasted_beetroot #minecraft:pig_food")
+                  "food_enhancements:roasted_beetroot #minecraft:pig_food" \
+                  "food_enhancements:grated_carrot #minecraft:pig_food" \
+                  "food_enhancements:grated_carrot #minecraft:rabbit_food" \
+                  "food_enhancements:roasted_pumpkin_seeds #minecraft:chicken_food" \
+                  "food_enhancements:roasted_pumpkin_seeds #minecraft:parrot_food")
     case "$version" in
       26.*) animal_tests+=("food_enhancements:cooked_fish_fillet #minecraft:wolf_food") ;;
     esac
@@ -325,6 +331,8 @@ check_line() { # <condition> <description>
                 "food_enhancements:fish_stock #toughasnails:heating_consumed_items" \
                 "food_enhancements:baked_apple #c:foods" \
                 "food_enhancements:fish_skewer #c:foods" \
+                "food_enhancements:loaded_potato #c:foods" \
+                "food_enhancements:fish_and_chips #c:foods" \
                 "food_enhancements:ice_cream #toughasnails:cooling_consumed_items" \
                 "!food_enhancements:apple_cider #toughasnails:heating_consumed_items" \
                 "food_enhancements:mulled_cider #c:drinks/juice" \
@@ -414,6 +422,8 @@ check_line() { # <condition> <description>
     check_line "if data block 20 -41 10 Items[{id:\"minecraft:shears\"}]" "unbreakable shears aren't used up"
     check_line "if data block 24 -41 10 Items[{id:\"food_enhancements:apple_pie\"}]" "an apple, an egg and sugar craft into an apple pie"
     check_line "if data block 0 -41 10 Items[{id:\"food_enhancements:fish_skewer\"}]" "2 cooked fish fillets and a stick craft into a fish skewer"
+    check_line "if data block 4 -46 10 Items[{id:\"food_enhancements:loaded_potato\"}]" "a baked potato and cooked bacon craft into a loaded potato"
+    check_line "if data block 8 -46 10 Items[{id:\"food_enhancements:fish_and_chips\"}]" "a cooked fish fillet and a baked potato craft into fish and chips"
     for item in "${thawing[@]}"; do
       check_line "if data entity @e[tag=fe_smoke_frozen_$item,limit=1] TicksFrozen" "a fox is frozen before it has $item"
     done

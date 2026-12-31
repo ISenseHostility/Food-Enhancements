@@ -4,6 +4,7 @@ import com.isensehostility.food_enhancements.init.ItemRegistry;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.Parrot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -11,8 +12,9 @@ import net.minecraft.world.item.Items;
 
 /**
  * Lets animals eat the mod's food that is made of what they like: green apples for horses, fish fillets for
- * cats and ocelots, and roasted beetroot for pigs. Minecraft 1.20.1 keeps what animals eat in code instead of
- * in item tags, so the animal is given the vanilla item to eat, and what it eats is taken from the player's stack.
+ * cats and ocelots, roasted beetroot for pigs, grated carrot for pigs and rabbits, and roasted pumpkin seeds for
+ * chickens and parrots. Minecraft 1.20.1 keeps what animals eat in code instead of in item tags, so the animal
+ * is given the vanilla item to eat, and what it eats is taken from the player's stack.
  */
 public final class AnimalFeeding {
 
@@ -31,7 +33,8 @@ public final class AnimalFeeding {
             return false;
         }
         ItemStack standIn = new ItemStack(vanillaFood, held.getCount());
-        if (!animal.isFood(standIn)) {
+        // Seeds tame parrots but don't breed them, so the game doesn't count them as a parrot's food.
+        if (!animal.isFood(standIn) && !(animal instanceof Parrot && vanillaFood == Items.PUMPKIN_SEEDS)) {
             return false;
         }
 
@@ -59,6 +62,12 @@ public final class AnimalFeeding {
         }
         if (food.is(ItemRegistry.ROASTED_BEETROOT.get())) {
             return Items.BEETROOT;
+        }
+        if (food.is(ItemRegistry.GRATED_CARROT.get())) {
+            return Items.CARROT;
+        }
+        if (food.is(ItemRegistry.ROASTED_PUMPKIN_SEEDS.get())) {
+            return Items.PUMPKIN_SEEDS;
         }
         return Items.AIR;
     }
