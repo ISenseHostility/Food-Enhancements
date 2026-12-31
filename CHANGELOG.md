@@ -2,6 +2,24 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge and GitHub.
 
+## 26.4.12 · 26.1.11 · 21.1.12 · 20.1.12
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- More animals eat the mod's food:
+  - Pigs and rabbits eat grated carrot, like carrots. One carrot grates into 2, so it feeds two animals.
+  - Chickens eat roasted pumpkin seeds, like seeds, and wild parrots can be tamed with them.
+  - On 1.20.1, pigs, rabbits and chickens eat these from your hand, but holding them doesn't make the animals follow you.
+- Loaded potato: a baked potato with cooked bacon, filling 5 drumsticks with 13.0 saturation.
+- Fish and chips: a cooked fish fillet and a baked potato, filling 6 drumsticks with 14.4 saturation.
+
+### Compatibility
+
+- With Farmer's Delight, its cooked bacon goes on a loaded potato too, and its cooked cod and salmon slices into fish and chips.
+- Loaded potatoes and fish and chips are in `c:foods`. On 1.21.1 and newer, grated carrot is in `minecraft:pig_food` and `minecraft:rabbit_food`, and roasted pumpkin seeds in `minecraft:chicken_food` and `minecraft:parrot_food`.
+
 ## 26.4.11 · 26.1.10 · 21.1.11 · 20.1.11
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
