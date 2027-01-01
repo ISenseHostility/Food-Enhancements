@@ -18,12 +18,14 @@ public final class Compostables {
             Map.entry("cooked_mushroom", 0.65F),
             Map.entry("cake_slice", 0.85F),
             Map.entry("pancakes", 0.85F),
+            Map.entry("french_toast", 0.85F),
             Map.entry("roasted_beetroot", 0.65F),
             Map.entry("baked_apple", 0.65F),
             Map.entry("milk_and_honey_bread", 0.85F),
             Map.entry("apple_pie", 1.0F),
             Map.entry("sweet_berry_pie", 1.0F),
-            Map.entry("glow_berry_pie", 1.0F)
+            Map.entry("glow_berry_pie", 1.0F),
+            Map.entry("carrot_cake", 1.0F)
     );
 
     private Compostables() {

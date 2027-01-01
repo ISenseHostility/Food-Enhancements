@@ -30,6 +30,9 @@
     "food_enhancements:pancakes": {
       "chance": 0.85
     },
+    "food_enhancements:french_toast": {
+      "chance": 0.85
+    },
     "food_enhancements:roasted_beetroot": {
       "chance": 0.65
     },
@@ -46,6 +49,9 @@
       "chance": 1.0
     },
     "food_enhancements:glow_berry_pie": {
+      "chance": 1.0
+    },
+    "food_enhancements:carrot_cake": {
       "chance": 1.0
     }
   }

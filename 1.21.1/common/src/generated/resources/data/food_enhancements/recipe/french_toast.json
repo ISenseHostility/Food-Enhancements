@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "tag": "food_enhancements:eggs"
+    },
+    {
+      "tag": "food_enhancements:milk_bottles"
+    }
+  ],
+  "result": {
+    "id": "food_enhancements:french_toast"
+  }
+}

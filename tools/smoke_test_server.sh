@@ -26,7 +26,8 @@
 #     and newer);
 #   - a bowl of water hands the glass bottle back and isn't food, shears cut a porkchop into 2
 #     rashers, and sushi rolls, full breakfasts, s'mores, omelettes, mystery pies, pancakes,
-#     apple pies, fish skewers, loaded potatoes and fish and chips craft (1.21.1 and newer);
+#     apple pies, fish skewers, loaded potatoes, fish and chips, french toast and carrot cakes craft,
+#     and milk bottles do for the milk in cakes and milk and honey bread (1.21.1 and newer);
 #   - jelly, ice cream and caramel apples take their colour from the item tags, including from
 #     ingredients a data pack adds to them (1.21.1 and newer);
 #   - ice cream and jelly give the effect of their flavour (1.21.1 and newer: a fox that holds food
@@ -105,7 +106,7 @@ finish="$pack/data/fe_smoke/$functions/finish.mcfunction"
 flavour_effects=(regeneration jump_boost haste speed slow_falling cure health_boost fire_resistance)
 
 # Food a hopper feeds into a composter of its own, besides toast
-composted=(apple_pie sweet_berry_pie glow_berry_pie milk_and_honey_bread baked_apple)
+composted=(apple_pie sweet_berry_pie glow_berry_pie milk_and_honey_bread baked_apple french_toast carrot_cake)
 
 # What thaws whoever has it, and at the end a drink that doesn't
 thawing=(pumpkin_soup fish_soup spider_soup bat_soup fiery_stew fungi_stew fish_stock hot_cocoa mulled_cider apple_cider)
@@ -247,6 +248,10 @@ check_line() { # <condition> <description>
              "0 -40 minecraft:air minecraft:air food_enhancements:cooked_fish_fillet minecraft:air food_enhancements:cooked_fish_fillet minecraft:air minecraft:stick" \
              "4 -45 minecraft:baked_potato food_enhancements:cooked_bacon" \
              "8 -45 food_enhancements:cooked_fish_fillet minecraft:baked_potato" \
+             "12 -45 minecraft:bread $egg food_enhancements:milk_bottle" \
+             "16 -45 food_enhancements:grated_carrot food_enhancements:grated_carrot minecraft:wheat $egg minecraft:sugar" \
+             "20 -45 food_enhancements:milk_bottle food_enhancements:milk_bottle food_enhancements:milk_bottle minecraft:sugar $egg minecraft:sugar minecraft:wheat minecraft:wheat minecraft:wheat" \
+             "24 -45 food_enhancements:milk_bottle food_enhancements:milk_bottle food_enhancements:milk_bottle food_enhancements:honeyed_wheat food_enhancements:honeyed_wheat food_enhancements:honeyed_wheat" \
              "0 -50 food_enhancements:marshmallow minecraft:snowball minecraft:sugar food_enhancements:milk_bottle"; do
       read -r cx cy ingredients <<< "$c"
       echo "setblock $cx $((cy - 1)) 10 minecraft:chest"
@@ -333,6 +338,8 @@ check_line() { # <condition> <description>
                 "food_enhancements:fish_skewer #c:foods" \
                 "food_enhancements:loaded_potato #c:foods" \
                 "food_enhancements:fish_and_chips #c:foods" \
+                "food_enhancements:french_toast #c:foods" \
+                "food_enhancements:carrot_cake #c:foods" \
                 "food_enhancements:ice_cream #toughasnails:cooling_consumed_items" \
                 "!food_enhancements:apple_cider #toughasnails:heating_consumed_items" \
                 "food_enhancements:mulled_cider #c:drinks/juice" \
@@ -424,6 +431,13 @@ check_line() { # <condition> <description>
     check_line "if data block 0 -41 10 Items[{id:\"food_enhancements:fish_skewer\"}]" "2 cooked fish fillets and a stick craft into a fish skewer"
     check_line "if data block 4 -46 10 Items[{id:\"food_enhancements:loaded_potato\"}]" "a baked potato and cooked bacon craft into a loaded potato"
     check_line "if data block 8 -46 10 Items[{id:\"food_enhancements:fish_and_chips\"}]" "a cooked fish fillet and a baked potato craft into fish and chips"
+    check_line "if data block 12 -46 10 Items[{id:\"food_enhancements:french_toast\"}]" "bread, an egg and a milk bottle craft into french toast"
+    check_line "if data block 12 -46 10 Items[{id:\"minecraft:glass_bottle\",count:1}]" "french toast hands the glass bottle back"
+    check_line "if data block 16 -46 10 Items[{id:\"food_enhancements:carrot_cake\"}]" "grated carrot, wheat, an egg and sugar craft into a carrot cake"
+    check_line "if data block 20 -46 10 Items[{id:\"minecraft:cake\"}]" "3 milk bottles do for the milk in a cake"
+    check_line "if data block 20 -46 10 Items[{id:\"minecraft:glass_bottle\",count:3}]" "a cake hands the 3 glass bottles back"
+    check_line "if data block 24 -46 10 Items[{id:\"food_enhancements:milk_and_honey_bread\"}]" "3 milk bottles do for the milk in milk and honey bread"
+    check_line "if data block 24 -46 10 Items[{id:\"minecraft:glass_bottle\",count:3}]" "milk and honey bread hands the 3 glass bottles back"
     for item in "${thawing[@]}"; do
       check_line "if data entity @e[tag=fe_smoke_frozen_$item,limit=1] TicksFrozen" "a fox is frozen before it has $item"
     done

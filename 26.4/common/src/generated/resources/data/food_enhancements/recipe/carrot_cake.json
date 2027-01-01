@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "food_enhancements:grated_carrot",
+    "food_enhancements:grated_carrot",
+    "minecraft:wheat",
+    "#food_enhancements:eggs",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "food_enhancements:carrot_cake"
+  }
+}

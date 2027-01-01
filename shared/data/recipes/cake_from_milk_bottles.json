@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "$unless_mods": [
+    "farmersdelight"
+  ],
+  "$unlocked_by": [
+    "#food_enhancements:milk_bottles"
+  ],
+  "pattern": [
+    "mmm",
+    "ses",
+    "www"
+  ],
+  "key": {
+    "m": "#food_enhancements:milk_bottles",
+    "s": "minecraft:sugar",
+    "e": "#food_enhancements:eggs",
+    "w": "minecraft:wheat"
+  },
+  "result": {
+    "id": "minecraft:cake"
+  }
+}

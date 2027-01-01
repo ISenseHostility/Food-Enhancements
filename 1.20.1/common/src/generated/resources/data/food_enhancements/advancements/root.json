@@ -612,6 +612,16 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "carrot_cake": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:carrot_cake"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "glow_berry_wine": {
       "conditions": {
         "item": {
@@ -992,6 +1002,16 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "french_toast": {
+      "conditions": {
+        "item": {
+          "items": [
+            "food_enhancements:french_toast"
+          ]
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "loaded_potato": {
       "conditions": {
         "item": {
@@ -1115,6 +1135,7 @@
       "creamy_honey_toast",
       "glow_berry_pie",
       "mystery_pie",
+      "carrot_cake",
       "glow_berry_wine",
       "marshmallow",
       "marshmallow_on_a_stick",
@@ -1153,6 +1174,7 @@
       "full_breakfast",
       "mushroom_omelette",
       "pancakes",
+      "french_toast",
       "loaded_potato",
       "fish_and_chips",
       "apple_pie",

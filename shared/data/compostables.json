@@ -9,10 +9,12 @@
   "cooked_mushroom": 0.65,
   "cake_slice": 0.85,
   "pancakes": 0.85,
+  "french_toast": 0.85,
   "roasted_beetroot": 0.65,
   "baked_apple": 0.65,
   "milk_and_honey_bread": 0.85,
   "apple_pie": 1.0,
   "sweet_berry_pie": 1.0,
-  "glow_berry_pie": 1.0
+  "glow_berry_pie": 1.0,
+  "carrot_cake": 1.0
 }

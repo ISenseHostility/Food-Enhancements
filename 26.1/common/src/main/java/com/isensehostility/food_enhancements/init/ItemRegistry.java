@@ -68,6 +68,7 @@ public class ItemRegistry {
     public static Holder<Item> COOKED_BACON;
     public static Holder<Item> MUSHROOM_OMELETTE;
     public static Holder<Item> PANCAKES;
+    public static Holder<Item> FRENCH_TOAST;
     public static Holder<Item> LOADED_POTATO;
     public static Holder<Item> FISH_AND_CHIPS;
     public static Holder<Item> FULL_BREAKFAST;
@@ -76,6 +77,7 @@ public class ItemRegistry {
     public static Holder<Item> CREAMY_HONEY_TOAST;
     public static Holder<Item> GLOW_BERRY_PIE;
     public static Holder<Item> MYSTERY_PIE;
+    public static Holder<Item> CARROT_CAKE;
     public static Holder<Item> MARSHMALLOW;
     public static Holder<Item> BURNT_MARSHMALLOW;
     public static Holder<Item> CARAMEL;
@@ -214,6 +216,7 @@ public class ItemRegistry {
         COOKED_BACON = food("cooked_bacon", food(4, 0.8F));
         MUSHROOM_OMELETTE = food("mushroom_omelette", food(10, 0.6F));
         PANCAKES = food("pancakes", food(8, 0.6F));
+        FRENCH_TOAST = food("french_toast", food(10, 0.6F));
         LOADED_POTATO = food("loaded_potato", food(10, 0.65F));
         FISH_AND_CHIPS = food("fish_and_chips", food(12, 0.6F));
         FULL_BREAKFAST = food("full_breakfast", food(16, 0.625F), 16);
@@ -225,6 +228,7 @@ public class ItemRegistry {
         GLOW_BERRY_PIE = food("glow_berry_pie", food(7, 0.3F)
                 .effect(MobEffects.GLOWING, 600, 0, 1.0F));
         MYSTERY_PIE = register("mystery_pie", MysteryPieItem::new, properties -> food(7, 0.3F).apply(properties, Consumables.defaultFood()));
+        CARROT_CAKE = food("carrot_cake", food(9, 0.4F));
         MARSHMALLOW = food("marshmallow", food(3, 0.6F));
         BURNT_MARSHMALLOW = food("burnt_marshmallow", food(1, 0.33F)
                 .effect(MobEffects.BLINDNESS, 100, 0, 1.0F));

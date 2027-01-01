@@ -125,6 +125,12 @@ public final class SmokeChecks {
 
         crafts("1 loaded_potato", item("baked_potato"), food("cooked_bacon"));
         crafts("1 fish_and_chips", food("cooked_fish_fillet"), item("baked_potato"));
+        crafts("1 french_toast, leaves glass_bottle", item("bread"), item("egg"), food("milk_bottle"));
+        crafts("1 carrot_cake", food("grated_carrot"), food("grated_carrot"), item("wheat"), item("egg"), item("sugar"));
+        crafts("1 cake, leaves glass_bottle, leaves glass_bottle, leaves glass_bottle", food("milk_bottle"), food("milk_bottle"), food("milk_bottle"),
+                item("sugar"), item("egg"), item("sugar"), item("wheat"), item("wheat"), item("wheat"));
+        crafts("1 milk_and_honey_bread, leaves glass_bottle, leaves glass_bottle, leaves glass_bottle", food("milk_bottle"), food("milk_bottle"), food("milk_bottle"),
+                food("honeyed_wheat"), food("honeyed_wheat"), food("honeyed_wheat"));
         crafts("1 fish_skewer", ItemStack.EMPTY, ItemStack.EMPTY, food("cooked_fish_fillet"), ItemStack.EMPTY,
                 food("cooked_fish_fillet"), ItemStack.EMPTY, item("stick"));
 
@@ -224,6 +230,8 @@ public final class SmokeChecks {
         tagged(food("fish_skewer"), "c:foods");
         tagged(food("loaded_potato"), "c:foods");
         tagged(food("fish_and_chips"), "c:foods");
+        tagged(food("french_toast"), "c:foods");
+        tagged(food("carrot_cake"), "c:foods");
     }
 
     private void tagged(ItemStack stack, String tag) {

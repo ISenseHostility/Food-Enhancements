@@ -493,6 +493,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "carrot_cake": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:carrot_cake"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "glow_berry_wine": {
       "conditions": {
         "item": {
@@ -797,6 +805,14 @@
       },
       "trigger": "minecraft:consume_item"
     },
+    "french_toast": {
+      "conditions": {
+        "item": {
+          "items": "food_enhancements:french_toast"
+        }
+      },
+      "trigger": "minecraft:consume_item"
+    },
     "loaded_potato": {
       "conditions": {
         "item": {
@@ -1028,6 +1044,9 @@
       "mystery_pie"
     ],
     [
+      "carrot_cake"
+    ],
+    [
       "glow_berry_wine"
     ],
     [
@@ -1140,6 +1159,9 @@
     ],
     [
       "pancakes"
+    ],
+    [
+      "french_toast"
     ],
     [
       "loaded_potato"
