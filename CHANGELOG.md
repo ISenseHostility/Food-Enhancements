@@ -2,6 +2,23 @@
 
 Versions are numbered `<Minecraft minor>.<Minecraft patch>.<revision>`: 21.1.0 is the first release for Minecraft 1.21.1, 20.1.0 the first for 1.20.1. Minecraft 26.1 and later are numbered `<year>.<drop>.<hotfix>`, and the mod follows the year and drop: 26.1.0 is the first release for Minecraft 26.1, which also covers its 26.1.1 and 26.1.2 hotfixes. Each release workflow run uses the section whose heading names its version as the changelog on CurseForge and GitHub.
 
+## 26.4.13 · 26.1.12 · 21.1.13 · 20.1.13
+
+For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).
+
+### New
+
+- Milk bottles do for a milk bucket when you bake. You get the glass bottles back:
+  - Cake: 3 milk bottles in place of the 3 milk buckets.
+  - Milk and honey bread: 3 milk bottles in place of the milk bucket, with the same 3 honeyed wheat.
+- French toast: bread, an egg and a milk bottle, filling 5 drumsticks with 12.0 saturation. You get the glass bottle back. Composters take it like toast.
+- Carrot cake: 2 grated carrot, wheat, an egg and sugar, filling 4½ drumsticks with 7.2 saturation. Composters always add a layer for it, like a pumpkin pie.
+
+### Compatibility
+
+- With Farmer's Delight, a cake made with milk bottles comes from its own recipe, which takes the mod's milk bottles too, so the two mods don't give the same recipe twice.
+- French toast and carrot cake are in `c:foods`.
+
 ## 26.4.12 · 26.1.11 · 21.1.12 · 20.1.12
 
 For the LTS versions: 1.20.1, 1.21.1, 26.1 and 26.4 (with 26.4.1).

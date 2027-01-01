@@ -33,7 +33,7 @@
 - **🍬 Treats that change with the recipe:** a caramel apple shows which apple is under the coat, and jelly and ice cream take on the colour of their flavour and give an effect to match.
 - **🔥 Every cooking block matters:** a smoker fries an egg while a furnace boils it, a campfire toasts a marshmallow while a furnace burns it, rotten flesh dries into jerky in a smoker or over a campfire but not in a furnace, and a blast furnace strips fish down to the bones.
 - **🥣 You keep your dishes:** bowls, glass bottles and sticks come back when you finish eating, and drinks can be had even when you're full.
-- **♻️ Handy extras:** turn green apples into golden apples and nine pumpkin slices back into a pumpkin, milk a cow or goat straight into a glass bottle, drink the milk to clear your effects, and compost the scraps.
+- **♻️ Handy extras:** turn green apples into golden apples and nine pumpkin slices back into a pumpkin, milk a cow or goat straight into a glass bottle, drink the milk to clear your effects or bake a cake with it, and compost the scraps.
 - **🏆 Something to work towards:** an advancement tab with 12 advancements, from burning your first marshmallow to tasting everything on the menu.
 - **🔎 Know what you're eating:** a food's tooltip lists the effects it gives, how long they last and the chance of getting them.
 - **🤝 Plays nicely:** new drops are added to loot tables instead of replacing them, so datapacks and other mods keep their changes, and the food is in the common tags other mods read. Farmer's Delight gets cooking pot and cutting board recipes, recipe viewers list every colour and say where drops come from, and Diet and Tough As Nails know the food and drinks.
@@ -121,7 +121,7 @@ Two pieces of meat on a stick fill you up in one go, at least as much as eating 
 </details>
 
 <details>
-<summary><b>🍰 Sweets</b> (21 items)</summary>
+<summary><b>🍰 Sweets</b> (22 items)</summary>
 
 Caramel, jelly, ice cream, pies and other treats.
 
@@ -145,6 +145,7 @@ Caramel, jelly, ice cream, pies and other treats.
 | <img src="branding/items/glow_berry_pie.png" alt="" width="32" height="32"> **Glow Berry Pie** | 3½ | 4.2 | Glowing (0:30) | Glow Berries + Egg + Sugar |
 | <img src="branding/items/golden_berry_pie.png" alt="" width="32" height="32"> **Golden Berry Pie** | 3½ | 8.4 | Absorption II (0:30) | Golden Berries + Egg + Sugar |
 | <img src="branding/items/mystery_pie.png" alt="" width="32" height="32"> **Mystery Pie** | 3½ | 4.2 | One at random, good or bad | Illager Flesh + Red Mushroom + Wheat |
+| <img src="branding/items/carrot_cake.png" alt="" width="32" height="32"> **Carrot Cake** | 4½ | 7.2 | – | 2× Grated Carrot + Wheat + Egg + Sugar |
 | <img src="branding/items/golden_berries.png" alt="" width="32" height="32"> **Golden Berries** | 1 | 4.0 | Haste (0:10) | 8× Gold Nugget + Sweet Berries |
 | <img src="branding/items/cake_slice.png" alt="" width="32" height="32"> **Cake Slice** | 1 | 0.4 | – | Cake → 7, one per bite of a placed cake |
 | <img src="branding/items/cookie_crumbs.png" alt="" width="32" height="32"> **Cookie Crumbs** | ½ | 0.2 | – | Cookie → 2 |
@@ -152,7 +153,7 @@ Caramel, jelly, ice cream, pies and other treats.
 </details>
 
 <details>
-<summary><b>🍳 Snacks & mains</b> (30 items)</summary>
+<summary><b>🍳 Snacks & mains</b> (31 items)</summary>
 
 Breakfast, roasts and everything that comes out of the furnace.
 
@@ -161,11 +162,12 @@ Breakfast, roasts and everything that comes out of the furnace.
 | <img src="branding/items/toast.png" alt="" width="32" height="32"> **Toast** | 3 | 7.2 | – | Cook Bread (Furnace, Smoker, Campfire) |
 | <img src="branding/items/honey_toast.png" alt="" width="32" height="32"> **Honey Toast** | 4 | 12.8 | – | Toast + Honey Bottle |
 | <img src="branding/items/creamy_honey_toast.png" alt="" width="32" height="32"> **Creamy Honey Toast** | 4½ | 15.3 | – | Cook Milk and Honey Bread (Furnace, Smoker) |
-| <img src="branding/items/milk_and_honey_bread.png" alt="" width="32" height="32"> **Milk and Honey Bread** | 4 | 12.8 | – | Milk Bucket + 3× Honeyed Wheat |
+| <img src="branding/items/milk_and_honey_bread.png" alt="" width="32" height="32"> **Milk and Honey Bread** | 4 | 12.8 | – | Milk Bucket + 3× Honeyed Wheat<br>3× Milk Bottle + 3× Honeyed Wheat (you get the glass bottles back) |
 | <img src="branding/items/fried_egg.png" alt="" width="32" height="32"> **Fried Egg** | 2 | 4.8 | – | Cook Egg (Smoker); with Farmer's Delight installed, cooking an egg gives its fried egg instead |
 | <img src="branding/items/boiled_egg.png" alt="" width="32" height="32"> **Boiled Egg** | 1½ | 3.6 | – | Cook Egg (Furnace); Egg in a cooking pot with Farmer's Delight |
 | <img src="branding/items/full_breakfast.png" alt="" width="32" height="32"> **Full Breakfast** | 8 | 20.0 | – | Fried Egg + Toast + Cooked Bacon |
 | <img src="branding/items/pancakes.png" alt="" width="32" height="32"> **Pancakes** | 4 | 9.6 | – | 2× Wheat + Egg + Milk Bottle (you get the glass bottle back) |
+| <img src="branding/items/french_toast.png" alt="" width="32" height="32"> **French Toast** | 5 | 12.0 | – | Bread + Egg + Milk Bottle (you get the glass bottle back) |
 | <img src="branding/items/mushroom_omelette.png" alt="" width="32" height="32"> **Mushroom Omelette** | 5 | 12.0 | – | 2× Egg + Cooked Mushroom |
 | <img src="branding/items/loaded_potato.png" alt="" width="32" height="32"> **Loaded Potato** | 5 | 13.0 | – | Baked Potato + Cooked Bacon |
 | <img src="branding/items/honey_roasted_chicken.png" alt="" width="32" height="32"> **Honey Roasted Chicken** | 5 | 13.0 | – | Honey Bottle + Cooked Chicken + Spruce Leaves |
@@ -280,6 +282,7 @@ Villagers sell some of the food too. Like vanilla trades, each one is offered by
 | --- | --- |
 | Green Apple surrounded by 8 Gold Ingots | Golden Apple |
 | 9 Pumpkin Slices | Pumpkin |
+| 3 Milk Bottles, 2 Sugar, Egg and 3 Wheat, laid out like a cake with milk buckets | Cake, and the 3 glass bottles back |
 
 All recipes are ordinary data files under `data/food_enhancements`, so a datapack can change any of them. Jelly and ice cream take their flavours from one item tag per colour, `food_enhancements:flavours/red` to `flavours/fiery`, and caramel apples from `food_enhancements:apples/red` and `apples/green`: an ingredient added to one of them works in the recipe and gives that colour.
 
@@ -296,7 +299,7 @@ Download the mod from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/
 
 The 26.1 jar also runs on the 26.1.1 and 26.1.2 hotfixes, and the 26.4 jar on the 26.4.1 hotfix. Take the Balm build made for your Minecraft version. There is no Forge build for 26.2, because Balm was never released for Forge on that version.
 
-**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, mulled cider, omelettes, mystery pies, pancakes, apple pies, baked apples, fish skewers, loaded potatoes or fish and chips, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, horses, cats, pigs, rabbits, chickens and parrots don't eat the mod's food, a glass bottle doesn't milk cows or goats, soups and stews don't thaw you, and a suspicious substance still crafts into slime balls.
+**Long-term support:** the versions in bold (1.20.1, 1.21.1, 26.1 and 26.4) are the LTS versions, which get new features and fixes. 26.2 and 26.3 stay on their first release, without the changes since: there a pumpkin crafts into slices without shears, a slice crafts into pumpkin seeds, only pillagers, vindicators and evokers drop illager flesh, milk bottles, composting, the tooltips and the tags below are as they were, and there are no glow squid tentacles, jerky, roasted beetroot, beetroot salad, fungi stew, sushi rolls, bacon, full breakfasts, ice cream, s'mores, hot cocoa, mulled cider, omelettes, mystery pies, pancakes, apple pies, baked apples, fish skewers, loaded potatoes, fish and chips, french toast or carrot cakes, no village loot, trades or advancements, or support for Farmer's Delight, recipe viewers, Diet and Tough As Nails. Food keeps its old hunger, saturation and effects there, jelly gives no effects, a bowl of water can still be eaten and uses up the glass bottle, horses, cats, pigs, rabbits, chickens and parrots don't eat the mod's food, a glass bottle doesn't milk cows or goats, milk bottles don't go into cakes or milk and honey bread, soups and stews don't thaw you, and a suspicious substance still crafts into slime balls.
 
 For multiplayer, install it on the server and on every client. The mod only adds items, recipes, drops and advancements, so it's safe to add to an existing world.
 
@@ -309,10 +312,10 @@ For multiplayer, install it on the server and on every client. The mod only adds
 - **Milking:** the animals a glass bottle milks are in the `food_enhancements:gives_milk` entity tag, so a datapack or another mod can add its own. A bucket works on them as before, and baby animals give no milk.
 - **Common tags:** the food is in the `c:` tags other mods read, such as `c:foods/raw_meat`, `c:foods/cooked_fish`, `c:foods/soup`, `c:foods/pie`, `c:foods/golden` and `c:drinks/milk` (`c:foods` and the `forge:` food tags on 1.20.1).
 - **Ingredients from other mods:** recipes take eggs, milk bottles, pumpkin slices and cooked fish fillets from other mods, such as Farmer's Delight, and shears from other mods. The lists are the `food_enhancements:eggs`, `milk_bottles`, `pumpkin_slices`, `cooked_fish_fillets` and `shears` item tags.
-- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg and fungi stew come from the cooking pot only (its nether salad is crafted from the same fungi), so the two mods don't fight over the same recipe. Its recipes take the mod's milk bottles, eggs and fish fillets, its cooked cod and salmon slices go into fish soup and on fish skewers, its fried egg and cooked bacon into a full breakfast, its cooked bacon on a loaded potato too, and those cooked slices into fish and chips. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
+- **Farmer's Delight:** with it installed, there are cooking pot recipes for boiled eggs, fish stock, fish soup, spider soup, bat soup, fiery stew, fungi stew, mashed potatoes and pumpkin soup, and cutting board recipes for grated carrot, grated golden carrot and cookie crumbs. Cooking an egg in a furnace, smoker or campfire gives Farmer's Delight's fried egg, and the boiled egg and fungi stew come from the cooking pot only (its nether salad is crafted from the same fungi), so the two mods don't fight over the same recipe. A cake made with milk bottles comes from Farmer's Delight's own recipe, which takes the mod's milk bottles too. Its recipes take the mod's milk bottles, eggs and fish fillets, its cooked cod and salmon slices go into fish soup and on fish skewers, its fried egg and cooked bacon into a full breakfast, its cooked bacon on a loaded potato too, and those cooked slices into fish and chips. Each of these recipes carries Fabric's, Forge's and NeoForge's "only if Farmer's Delight is installed" condition side by side, so without Farmer's Delight they're skipped.
 - **Illagers from other mods** drop illager flesh too: every mob in the `food_enhancements:drops_illager_flesh` entity tag, which takes in `minecraft:illager` on 1.21.1 and newer.
 - **Piglins** love the golden foods, through the `minecraft:piglin_loved` item tag.
-- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot, baked apples, cake slices, pancakes, milk and honey bread, and apple, sweet berry and glow berry pies.
+- **Composters** take green apples, pumpkin slices, grated carrot, cookie crumbs, toast, roasted pumpkin seeds, honeyed wheat, cooked mushrooms, roasted beetroot, baked apples, cake slices, carrot cakes, pancakes, french toast, milk and honey bread, and apple, sweet berry and glow berry pies.
 - **Recipe viewers:** the recipes are regular crafting and cooking recipes, so mods like JEI, REI and EMI can show them. Every jelly and ice cream colour and both caramel apples are listed on their own, and their recipes show up for each of them. JEI, REI and EMI have an information page for each item that only drops from mobs and leaves, saying where to find it, and for the bowl of water and the milk bottle. Each recipe unlocks in the recipe book when you pick up one of its ingredients, so the `doLimitedCrafting` game rule works too.
 - **Diet:** the mob drops and jerky are in `diet:proteins`, fungi stew in `diet:vegetables` and green apples in `diet:fruits`; Diet works out the rest of the food from its recipes.
 - **Tough As Nails:** the 15 drinks quench thirst, through its `toughasnails:thirst/…` and `hydration/…` item tags, with values next to its own juices: apple cider like apple juice, cactus sap like cactus juice, and so on. A suspicious substance has a 25% chance of making you thirsty, like an unpurified bottle of water. Ice cream cools you down, and hot cocoa, mulled cider and the hot soups and stews warm you up, through its `toughasnails:cooling_consumed_items` and `heating_consumed_items` item tags.
